@@ -1,6 +1,6 @@
 // ==========================================
 // TUYẾN 1: MAI - NỮ NẠN NHÂN (CẤU TRÚC 7 MÀN ĐA TẦNG - 6 MINI-GAMES)
-// Tối ưu 60 FPS | Phối hợp toàn diện 5 Biểu cảm (Normal, Happy, Cry, Angry, Think)
+// Phiên bản chuẩn hóa Tâm lý Sư phạm THCS | Tối ưu 60 FPS | 5 Biểu cảm
 // ==========================================
 const DATA_MAI = {
     // ------------------------------------------
@@ -12,37 +12,37 @@ const DATA_MAI = {
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "worried",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Tối thứ 7, điện thoại Mai rung liên tục. Mở group chat 'A3 Bất Diệt', Mai sững sờ thấy bức ảnh chụp lén mình đang khóc trong nhà vệ sinh bị chỉnh sửa lố lăng kèm caption: 'Bé suy vãi ò'. Cả lớp đang ồ ạt thả haha và spam sticker chế giễu.",
+        story: "Tối thứ 7, điện thoại Mai rung liên tục. Mở nhóm chat của lớp, Mai sững sờ thấy một bức ảnh chụp lén mình lúc đang buồn bã bị cắt ghép trêu chọc kèm dòng chú thích thiếu tôn trọng. Nhiều bạn trong lớp đang thả biểu tượng cười và bình luận hùa theo.",
         choices: [
-            { text: "👉 Lập tức inbox cho Cô GVCN: 'Cô ơi bạn Hùng up ảnh bêu rếu em, cô xử lý giúp em với'.", nextScene: "mai_1_sai_a" },
-            { text: "👉 Nóng máu, nhắn thẳng vào group chửi: 'Tụi mày bị ảo ma à? Xóa ngay trước khi tao bung bét hết!'.", nextScene: "mai_1_sai_b" },
-            { text: "👉 Khoan nhắn gì vội. Nín thở cap màn hình tất cả tin nhắn, người thả haha để lưu bằng chứng trước khi nó bị gỡ.", nextScene: "mai_1_1" }
+            { text: "👉 Nhắn tin ngay cho Cô GVCN trong lúc hoảng loạn mà chưa kịp lưu lại hình ảnh làm minh chứng.", nextScene: "mai_1_sai_a" },
+            { text: "👉 Tức giận nhắn thẳng vào nhóm lời lẽ gay gắt để yêu cầu các bạn xóa ảnh ngay lập tức.", nextScene: "mai_1_sai_b" },
+            { text: "👉 Hít thở sâu, khoan phản hồi vào nhóm. Chụp màn hình toàn bộ tin nhắn và hình ảnh để lưu lại bằng chứng.", nextScene: "mai_1_1" }
         ]
     },
     "mai_1_sai_a": {
-        charName: "MAI (Cảnh 1: Cú lừa sách giáo khoa)",
+        charName: "MAI (Cảnh 1: Chưa đủ cơ sở)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - XỬ LÝ CỒNG KỀNH",
+        resultTitle: "CHƯA HIỆU QUẢ - THIẾU BẰNG CHỨNG XÁC MINH",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_1.webp",
-        story: "Cô GVCN đọc xong liền nhắn thẳng vào group: 'Hùng xóa ảnh! Mai vừa méc cô đây này'. Sự thiếu tinh tế của người lớn khiến Mai lập tức bị cả lớp gắn mác 'đồ mách lẻo', 'búp bê pha lê'. Bạo lực không dừng lại mà chuyển sang tẩy chay ngầm.",
+        story: "Khi cô giáo vào kiểm tra thì Hùng đã kịp thu hồi bức ảnh. Vì Mai chưa lưu lại hình ảnh minh chứng nên cô giáo khó xử lý triệt để, đồng thời một số bạn lại nảy sinh tâm lý e dè, xa lánh Mai. Hãy nhớ lưu bằng chứng trước khi báo cáo nhé.",
         choices: [{ text: "↺ Suy ngẫm và thử lại Màn 1", nextScene: "mai_man_1", isUndo: true }]
     },
     "mai_1_sai_b": {
-        charName: "MAI (Cảnh 1: Mất bình tĩnh)",
+        charName: "MAI (Cảnh 1: Phản ứng nóng vội)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Phẫn nộ vì mất kiểm soát
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - MẮC BẪY KHIÊU KHÍCH",
+        resultTitle: "CHƯA PHÙ HỢP - DỄ BỊ LỢI DỤNG CẢM XÚC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_1.webp",
-        story: "Kẻ bắt nạt chỉ chờ có thế! Hùng cap lại đoạn chửi thề của Mai, up lên Facebook trường: 'Góc bóc phốt: Nạn nhân hay con nhím độc?'. Mai bị cả trường ném đá vì thái độ toxic. Bạn tự biến mình thành kẻ phản diện.",
+        story: "Khi mất bình tĩnh và dùng lời lẽ gay gắt, những tin nhắn đó lại bị Hùng chụp lại và cắt ghép theo hướng bất lợi cho Mai. Việc đôi co trực tiếp lúc đang nóng giận thường làm mâu thuẫn leo thang thay vì giải quyết được vấn đề.",
         choices: [{ text: "↺ Thử lại Màn 1", nextScene: "mai_man_1", isUndo: true }]
     },
 
@@ -51,50 +51,50 @@ const DATA_MAI = {
         charName: "MAI (Cảnh 1.1: Trò Đùa Dai Dẳng)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Tập trung suy ngẫm giải pháp dập tin đồn
+        charEmotion: "think",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Sau khi cap màn hình an toàn. Mai thấy Hùng tiếp tục tag tên Mai: 'Ủa bé Mai dỗi rồi kìa, ra chuồng gà mà khóc nhé'. Một vài đứa khác bắt đầu bình luận hùa theo cực kỳ khó nghe.",
+        story: "Sau khi đã lưu lại ảnh chụp màn hình làm bằng chứng, Mai thấy Hùng vẫn tiếp tục gắn thẻ tên mình kèm những lời trêu chọc quá trớn. Một vài bạn khác cũng bắt đầu bình luận hùa theo.",
         
         minigame: {
             type: "cleaner",
             duration: 6,
             target: 7,
             title: "DẬP TẮT TIN ĐỒN",
-            description: "Chạm phản xạ thật nhanh vào ít nhất 7 tin nhắn độc hại để Report/Xóa trước khi chúng lan rộng trong group!",
+            description: "Chạm phản xạ thật nhanh vào ít nhất 7 tin nhắn độc hại để Báo cáo/Ẩn thông báo trước khi chúng ảnh hưởng đến tâm lý!",
             successScene: "mai_1_2",
             failScene: "mai_1_1_sai_b"
         },
 
         choices: [
-            { text: "👉 Đăng story Facebook chửi đổng: 'Sống lỗi thì coi chừng nghiệp quật nhé lũ khốn'.", nextScene: "mai_1_1_sai_a" },
-            { text: "👉 Lẳng lặng Out group lớp, block Facebook thằng Hùng để trốn tránh khỏi đống tin nhắn rác rưởi.", nextScene: "mai_1_1_sai_b" },
-            { text: "👉 Inbox nhờ Lan (lớp phó, có tiếng nói nhất lớp) vào group bênh vực để bẻ gãy 'hiệu ứng đám đông'.", nextScene: "mai_1_2" }
+            { text: "👉 Đăng trạng thái lên trang cá nhân với lời lẽ trách móc nặng nề để đáp trả.", nextScene: "mai_1_1_sai_a" },
+            { text: "👉 Tự rời khỏi nhóm lớp và chặn liên lạc với mọi người để không phải nhìn thấy tin nhắn nữa.", nextScene: "mai_1_1_sai_b" },
+            { text: "👉 Nhắn tin riêng cho Lan (lớp phó học tập) và Cô chủ nhiệm kèm ảnh chụp màn hình để nhờ can thiệp.", nextScene: "mai_1_2" }
         ]
     },
     "mai_1_1_sai_a": {
-        charName: "MAI (Cảnh 1.1: Trả đũa mạng)",
+        charName: "MAI (Cảnh 1.1: Trả đũa trên mạng)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Tức giận chửi bới
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - CHÂM DẦU VÀO LỬA",
+        resultTitle: "CHƯA HIỆU QUẢ - MÂU THUẪN LAN RỘNG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_7.webp",
-        story: "Đăng story chửi đổng vô tình kích hoạt lòng tự ái của cả lớp. Chúng lấy cớ đó để cô lập Mai mạnh tay hơn. Mạng xã hội không bao giờ là nơi giải quyết mâu thuẫn khôn ngoan!",
+        story: "Việc đăng bài trách móc công khai vô tình khiến nhiều người hiểu lầm và kéo theo các cuộc tranh cãi không đáng có. Mạng xã hội không phải là nơi an toàn để giải quyết mâu thuẫn bằng cảm xúc nóng giận.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_1_1", isUndo: true }]
     },
     "mai_1_1_sai_b": {
-        charName: "MAI (Cảnh 1.1: Né tránh)",
+        charName: "MAI (Cảnh 1.1: Thu mình né tránh)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - BỎ CHẠY LÀ NHƯỢNG BỘ",
+        resultTitle: "CHƯA AN TOÀN - MẤT KẾT NỐI HỖ TRỢ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_1.webp",
-        story: "Out group khiến Mai mất đi quyền kiểm soát thông tin. Bọn trong lớp càng có cớ để thêu dệt và nói xấu sau lưng Mai mà không ai phản bác. Bạn tự đẩy mình ra khỏi tập thể.",
+        story: "Rời nhóm lớp giúp Mai tạm thời không thấy tin nhắn trêu chọc, nhưng lại làm Mai mất kết nối thông tin học tập và chưa ngăn chặn được hành vi sai trái. Tìm kiếm sự hỗ trợ từ thầy cô và bạn bè tin cậy sẽ giúp giải quyết tận gốc vấn đề.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_1_1", isUndo: true }]
     },
 
@@ -102,39 +102,39 @@ const DATA_MAI = {
         charName: "MAI (Cảnh 1.2: Kẻ Nặc Danh Lên Tiếng)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Cân nhắc logic trước bài Confession
+        charEmotion: "think",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Nhờ Lan lên tiếng cứng rắn: 'Đùa nhạt lắm rồi đấy, xóa đi', một số bạn đã dừng lại. Hùng cay cú vì bị quê, liền lập một nick clone (ẩn danh), gửi bài lên trang Confession của trường vu khống Mai là 'trà xanh' cướp bồ.",
+        story: "Nhờ Lan lên tiếng nhắc nhở và cô giáo can thiệp, các bình luận trong nhóm lớp đã dừng lại. Tuy nhiên hôm sau, trên trang Confession tự phát của học sinh xuất hiện một bài đăng ẩn danh bịa đặt thông tin không đúng sự thật về Mai.",
         choices: [
-            { text: "👉 Dùng nick thật comment cãi tay đôi giải thích dưới bài Confession để mọi người hiểu.", nextScene: "mai_1_2_sai_a" },
-            { text: "👉 Bấm nút Report bài viết hàng loạt, hy vọng Facebook tự động xóa bài.", nextScene: "mai_1_2_sai_b" },
-            { text: "👉 Cùng Bố Mẹ mang bằng chứng lên gặp thẳng Hiệu trưởng, yêu cầu mời Admin trang Confession lên làm việc.", nextScene: "mai_1_3" }
+            { text: "👉 Dùng tài khoản cá nhân vào phần bình luận để tranh cãi với các tài khoản ẩn danh.", nextScene: "mai_1_2_sai_a" },
+            { text: "👉 Chỉ bấm nút báo cáo trên mạng xã hội rồi im lặng tự chịu đựng một mình.", nextScene: "mai_1_2_sai_b" },
+            { text: "👉 Chia sẻ sự việc với Bố Mẹ và cùng gia đình gửi toàn bộ bằng chứng lên Ban Giám Hiệu nhà trường.", nextScene: "mai_1_3" }
         ]
     },
     "mai_1_2_sai_a": {
-        charName: "MAI (Cảnh 1.2: Vô ích)",
+        charName: "MAI (Cảnh 1.2: Tranh cãi vô ích)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Cãi vã tay đôi trên mạng
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - CUỘC CHIẾN BÀN PHÍM",
+        resultTitle: "CHƯA HIỆU QUẢ - TĂNG TƯƠNG TÁC TIÊU CỰC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_7.webp",
-        story: "Giải thích trên mạng chỉ thu hút thêm những kẻ hiếu kỳ 'hóng drama'. Bạn càng cãi, bài viết càng tăng tương tác và nổi lên xu hướng. Đừng đôi co với những kẻ ẩn danh vô hình!",
+        story: "Việc tự mình tranh luận dưới bài đăng ẩn danh càng thu hút sự hiếu kỳ và làm bài viết hiển thị nhiều hơn. Khi đối diện với thông tin vu khống trên mạng, sự can thiệp của gia đình và nhà trường luôn hiệu quả hơn việc tự đôi co.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_1_2", isUndo: true }]
     },
     "mai_1_2_sai_b": {
-        charName: "MAI (Cảnh 1.2: Bị động)",
+        charName: "MAI (Cảnh 1.2: Chờ đợi thụ động)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - TRÔNG CHỜ PHÉP MÀU",
+        resultTitle: "CHƯA TRIỆT ĐỂ - CẦN SỰ HỖ TRỢ TỪ NGƯỜI LỚN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_1.webp",
-        story: "Facebook xử lý report rất chậm hoặc thường phớt lờ. Trong lúc chờ đợi, danh dự của Mai đã bị bôi nhọ khắp trường. Kẻ đứng sau vẫn nhởn nhơ cười cợt.",
+        story: "Hệ thống mạng xã hội thường mất nhiều thời gian để duyệt báo cáo tự động. Trong lúc đó, tin đồn vẫn gây ảnh hưởng tâm lý cho Mai. Đừng ngần ngại lên tiếng nhờ Bố Mẹ và Thầy Cô bảo vệ nhé.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_1_2", isUndo: true }]
     },
 
@@ -142,53 +142,53 @@ const DATA_MAI = {
         charName: "MAI (Cảnh 1.3: Vạch Trần Sự Thật)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Tư duy phản biện rành rọt trước Ban Giám Hiệu
+        charEmotion: "think",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Admin trang Confession bị Hiệu trưởng gọi lên. Tuy nhiên, cậu ta chối phăng: 'Em chỉ duyệt bài qua Google Form ẩn danh, em thề không biết ai là người gửi'. Hùng đứng ngoài cửa phòng BGH nhếch mép cười đắc ý.",
+        story: "Ban Giám Hiệu mời học sinh quản lý trang Confession lên làm việc. Bạn này trình bày rằng bài viết được gửi qua biểu mẫu ẩn danh nên không rõ người gửi. Thầy Hiệu trưởng quay sang hỏi ý kiến của Mai và gia đình.",
         choices: [
-            { text: "👉 Cảm thấy bất lực vì không có chứng cứ, xin bố mẹ rút hồ sơ chuyển trường.", nextScene: "mai_1_3_sai_a" },
-            { text: "👉 Chỉ thẳng mặt Hùng: 'Chính mày làm đúng không? Thầy ơi nó đấy!'.", nextScene: "mai_1_3_sai_b" },
-            { text: "👉 Yêu cầu Admin mở lịch sử Form trích xuất thời gian gửi, đối chiếu với camera hành lang lúc Hùng cầm điện thoại.", nextScene: "mai_1_thanh_cong" }
+            { text: "👉 Cảm thấy nản lòng và xin bố mẹ cho nghỉ học vài ngày để né tránh.", nextScene: "mai_1_3_sai_a" },
+            { text: "👉 Nóng vội kết tội ngay một bạn trong lớp khi chưa đưa ra dữ liệu đối chứng.", nextScene: "mai_1_3_sai_b" },
+            { text: "👉 Cung cấp các ảnh chụp màn hình đã lưu từ trước để nhà trường đối chiếu thời gian và xác minh theo quy định.", nextScene: "mai_1_thanh_cong" }
         ]
     },
     "mai_1_3_sai_a": {
-        charName: "MAI (Cảnh 1.3: Bỏ cuộc)",
+        charName: "MAI (Cảnh 1.3: Bỏ dở quá trình)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - BỎ CUỘC TRƯỚC VẠCH ĐÍCH",
+        resultTitle: "CHƯA GIẢI QUYẾT TRIỆT ĐỂ VẤN ĐỀ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Chuyển trường với một vết nhơ chưa được gột rửa sẽ khiến Mai bị ám ảnh tâm lý mãi mãi. Kẻ ác vĩnh viễn không bị trừng phạt và sẽ tiếp tục hại người khác.",
+        story: "Nghỉ học lúc này khiến việc học của Mai bị gián đoạn trong khi hiểu lầm vẫn chưa được làm sáng tỏ. Khi đã có gia đình và nhà trường đồng hành, hãy kiên trì cung cấp thông tin để thầy cô xử lý tận gốc.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_1_3", isUndo: true }]
     },
     "mai_1_3_sai_b": {
-        charName: "MAI (Cảnh 1.3: Tình ngay lý gian)",
+        charName: "MAI (Cảnh 1.3: Thiếu cơ sở)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Nóng giận chỉ trích thiếu chứng cứ
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - KẾT TỘI KHÔNG BẰNG CHỨNG",
+        resultTitle: "CHƯA PHÙ HỢP - CẦN DỰA TRÊN BẰNG CHỨNG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Chỉ trích không có bằng chứng khiến Hùng đóng vai nạn nhân ngược lại: 'Vu khống tao à?'. Mai từ người đúng trở thành kẻ hành xử vô lý trong mắt thầy cô.",
+        story: "Việc chỉ mặt kết tội khi chưa đưa ra bằng chứng cụ thể khiến cuộc làm việc trở nên căng thẳng và thiếu thuyết phục. Hãy để những bằng chứng bạn đã thu thập lên tiếng một cách khách quan.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_1_3", isUndo: true }]
     },
     "mai_1_thanh_cong": {
         charName: "MAI (Kết Quả Màn 1)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "victory", // 👉 Nụ cười chiến thắng rực rỡ
+        charEmotion: "victory",
         bgTheme: "border-emerald-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - BẢN LĨNH & LOGIC",
+        resultTitle: "THÀNH CÔNG - BÌNH TĨNH & ĐÚNG QUY TRÌNH",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_1_Scene_2.webp",
-        story: "Dữ liệu thời gian trên Google Form trùng khớp hoàn toàn với lúc Hùng lén lút bấm điện thoại ngoài hành lang bị camera ghi lại. Hùng cạn lời, bị đình chỉ học tập, trang Confession bị đánh sập. Công lý cần một cái đầu lạnh!",
-        choices: [{ text: "➔ Chuyển sang Màn 2: Trấn lột tinh vi", nextScene: "mai_man_2" }]
+        story: "Từ các ảnh chụp màn hình của Mai và dữ liệu thời gian trên biểu mẫu, nhà trường đã xác minh được người đăng bài là Hùng. Bài viết sai sự thật bị gỡ bỏ, Hùng phải nhận hình thức kỷ luật và xin lỗi Mai theo quy định nhà trường!",
+        choices: [{ text: "➔ Chuyển sang Màn 2: Ứng phó trấn lột", nextScene: "mai_man_2" }]
     },
 
     // ------------------------------------------
@@ -201,1120 +201,1122 @@ const DATA_MAI = {
         charEmotion: "worried",
         sfx: "sfx_heartbeat",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Giờ tan học tại nhà để xe tối tăm, một chị đại khối 9 tên Vy chặn xe Mai. Vy nắm cổ áo Mai đe dọa: 'Mai mang 500k nộp quỹ bảo kê, không thì đừng hòng dắt xe ra khỏi trường. Méc ai tao rạch mặt'.",
+        story: "Giờ tan học tại khu vực nhà xe vắng người, một học sinh khối trên tên Vy chặn xe Mai lại. Vy giữ tay lái xe và yêu cầu: 'Ngày mai phải mang 200 nghìn nộp cho tụi chị, nếu báo cho ai biết sẽ không yên đâu'.",
         choices: [
-            { text: "👉 Vứt xe chạy ngược lên phòng Giám thị kêu cứu.", nextScene: "mai_2_sai_a" },
-            { text: "👉 Rút điện thoại ra quay phim thẳng mặt Vy để đe dọa lại.", nextScene: "mai_2_sai_b" },
-            { text: "👉 Giả vờ run rẩy đồng ý: 'Dạ mai em đưa, chị tha cho em về', để bảo toàn tính mạng lúc đó.", nextScene: "mai_2_1" }
+            { text: "👉 Cố giằng co đẩy Vy ra để lấy xe chạy đi ngay lúc đang có một mình.", nextScene: "mai_2_sai_a" },
+            { text: "👉 Rút điện thoại ra giơ lên trước mặt Vy dọa sẽ quay video lại.", nextScene: "mai_2_sai_b" },
+            { text: "👉 Giữ bình tĩnh, khéo léo nói lời trì hoãn để rời khỏi khu vực vắng người về nơi an toàn trước.", nextScene: "mai_2_1" }
         ]
     },
     "mai_2_sai_a": {
-        charName: "MAI (Cảnh 2: Nóng vội)",
+        charName: "MAI (Cảnh 2: Rủi ro va chạm)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - XỬ LÝ THIẾU TÍNH TOÁN",
+        resultTitle: "CHƯA AN TOÀN - NGUY CƠ XÔ XÁT",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_3.webp",
-        story: "Giám thị chạy xuống nhưng không bắt tận tay được Vy đang cầm tiền. Vy chối phăng. Hôm sau, trên đường đi học về (ngoài trường), Vy kéo hội chặn đánh Mai bầm dập vì tội mách lẻo.",
+        story: "Khi đang ở khu vực vắng người và bất lợi về sức lực, việc giằng co trực tiếp dễ dẫn đến xô xát gây thương tích. Ưu tiên hàng đầu trong tình huống này là bình tĩnh thoát khỏi điểm nguy hiểm để tìm người lớn hỗ trợ.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_2", isUndo: true }]
     },
     "mai_2_sai_b": {
-        charName: "MAI (Cảnh 2: Nguy hiểm)",
+        charName: "MAI (Cảnh 2: Hành động mạo hiểm)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - MANH ĐỘNG TỰ SÁT",
+        resultTitle: "CHƯA AN TOÀN - KÍCH ĐỘNG ĐỐI PHƯƠNG",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_5.webp",
-        story: "Giơ điện thoại ra khi đang ở thế yếu trong không gian hẹp khiến Vy điên tiết. Vy giật nát điện thoại của Mai, tiện tay tát Mai ngay tại chỗ mà không ai hay biết.",
+        story: "Việc giơ điện thoại quay trực diện khi đang bị chặn ở góc khuất khiến đối phương nổi nóng, giật lấy điện thoại và gây nguy hiểm cho bản thân. Không nên tự mình thu thập bằng chứng trong tình thế đối đầu trực tiếp.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_2", isUndo: true }]
     },
 
     "mai_2_1": {
-        charName: "MAI (Cảnh 2.1: Cuộc Gọi Cầu Cứu)",
+        charName: "MAI (Cảnh 2.1: Tìm Kiếm Sự Trợ Giúp)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Cân nhắc liên hệ Tổng đài bảo vệ trẻ em 111
+        charEmotion: "think",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Về đến nhà an toàn, Mai định tâm sự với bố mẹ nhưng thấy hai người đang cãi nhau căng thẳng chuyện nợ nần. Mai không dám mở lời báo tin.",
+        story: "Về đến nhà an toàn, Mai thấy bố mẹ đang bận giải quyết công việc gia đình căng thẳng nên hơi ngại mở lời. Tuy nhiên, tối đó tài khoản của Vy lại nhắn tin thúc giục chuyện nộp tiền vào sáng mai.",
         choices: [
-            { text: "👉 Nói dối là cần đóng tiền quỹ lớp để lén xin 500k đưa cho Vy ngày mai.", nextScene: "mai_2_1_sai_a" },
-            { text: "👉 Lấy dao rọc giấy bỏ vào balo, quyết tâm ngày mai sống chết với Vy.", nextScene: "mai_2_1_sai_b" },
-            { text: "👉 Gọi điện thoại ẩn danh cho Tổng đài Bảo vệ Trẻ em (111) xin tư vấn cách giăng bẫy bắt quả tang.", nextScene: "mai_2_2" }
+            { text: "👉 Tự lấy tiền tiết kiệm hoặc nói dối xin tiền bố mẹ để mang nộp cho Vy.", nextScene: "mai_2_1_sai_a" },
+            { text: "👉 Tìm vật sắc nhọn bỏ vào cặp để ngày mai tự mình đối phó nếu bị chặn đường.", nextScene: "mai_2_1_sai_b" },
+            { text: "👉 Gọi Tổng đài Quốc gia Bảo vệ Trẻ em (111) để được tư vấn và quyết định báo cho Bố Mẹ, Thầy Cô.", nextScene: "mai_2_2" }
         ]
     },
     "mai_2_1_sai_a": {
-        charName: "MAI (Cảnh 2.1: Trượt dốc)",
+        charName: "MAI (Cảnh 2.1: Thỏa hiệp sai cách)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - CÁI HỐ KHÔNG ĐÁY",
+        resultTitle: "CHƯA HIỆU QUẢ - KÉO DÀI SỰ VIỆC",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_3.webp",
-        story: "Nộp tiền không bao giờ làm kẻ ác dừng lại. Tuần sau, Vy đòi 1 triệu. Mai rơi vào trầm cảm vì vừa sợ hãi trên trường, vừa lừa dối bòn rút tiền của gia đình.",
+        story: "Việc âm thầm đưa tiền không làm chấm dứt sự việc mà còn khiến người bắt nạt tiếp tục đòi hỏi nhiều hơn ở những tuần sau, gây áp lực tâm lý kéo dài cho Mai. Hãy tìm kiếm sự bảo vệ từ người lớn ngay từ đầu.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_2_1", isUndo: true }]
     },
     "mai_2_1_sai_b": {
-        charName: "MAI (Cảnh 2.1: Cực đoan)",
+        charName: "MAI (Cảnh 2.1: Vi phạm nội quy)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Cực đoan, muốn mang hung khí trả thù
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - TỰ ĐÀO MỒ CHÔN MÌNH",
+        resultTitle: "NGUY HIỂM - VI PHẠM QUY ĐỊNH AN TOÀN",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_5.webp",
-        story: "Mang hung khí đến trường là vi phạm pháp luật hình sự. Dù chưa kịp rút ra, Mai bị bạn mách, Giám thị xét cặp phát hiện và đuổi học ngay lập tức.",
+        story: "Mang vật sắc nhọn đến trường là hành vi vi phạm nghiêm trọng nội quy an toàn trường học và có thể gây nguy hiểm lớn cho chính mình cũng như người khác. Mọi sự việc đe dọa cần được giao cho nhà trường và gia đình xử lý.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_2_1", isUndo: true }]
     },
 
-    // [MINI-GAME 2: TIMING - CHỚP THỜI CƠ GHI HÌNH]
+    // [MINI-GAME 2: TIMING - CHỚP THỜI CƠ LƯU BẰNG CHỨNG AN TOÀN]
     "mai_2_2": {
-        charName: "MAI (Cảnh 2.2: Kế Hoạch Hoàn Hảo)",
+        charName: "MAI (Cảnh 2.2: Phối Hợp Cùng Nhà Trường)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Giữ sự bình tĩnh tuyệt đối để giăng bẫy
+        charEmotion: "think",
         sfx: "sfx_heartbeat",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Được tổng đài 111 tư vấn, Mai báo bí mật cho thầy Giám thị. Thầy dặn: 'Cứ mang một xấp tiền lẻ bọc polyme ra đúng chỗ hẹn, thầy sẽ nấp ở góc quay video'. Hôm sau, Vy xuất hiện giật lấy xấp tiền.",
+        story: "Nhờ lời khuyên từ Tổng đài 111, Mai đã mạnh dạn kể cho Bố Mẹ và báo cáo sớm cho thầy Giám thị. Thầy dặn Mai tuyệt đối không tự đi gặp Vy một mình ở góc khuất, mà hãy lưu lại các tin nhắn đòi tiền Vy vừa gửi để thầy và nhà trường trực tiếp giải quyết.",
         
         minigame: {
             type: "timing",
             duration: 8,
             target: 3,
-            title: "CHỚP THỜI CƠ GHI ÂM",
-            description: "Canh chuẩn xác thời điểm bấm nút GHI HÌNH đúng lúc con trỏ đi qua vùng sáng mục tiêu 3 lần liên tiếp!",
+            title: "SAO LƯU BẰNG CHỨNG",
+            description: "Canh chuẩn xác thời điểm bấm nút SAO LƯU đúng lúc con trỏ đi qua vùng sáng mục tiêu 3 lần liên tiếp để trích xuất tin nhắn cho thầy Giám thị!",
             successScene: "mai_2_3",
             failScene: "mai_2_2_sai_a"
         },
 
         choices: [
-            { text: "👉 Bỏ chạy thục mạng khi Vy vừa chạm tay vào tiền.", nextScene: "mai_2_2_sai_a" },
-            { text: "👉 Hét to lên: 'Trảo tao tiền đây con ăn cướp!' để gây chú ý.", nextScene: "mai_2_2_sai_b" },
-            { text: "👉 Cố tình nói to rành mạch: 'Em nộp 500k tiền bảo kê tháng này như chị ép buộc rồi nhé, chị đếm đi'.", nextScene: "mai_2_3" }
+            { text: "👉 Lo lắng quá nên xóa hết lịch sử trò chuyện trước khi đưa điện thoại cho thầy xem.", nextScene: "mai_2_2_sai_a" },
+            { text: "👉 Tự ý ra nhà xe gặp riêng Vy để nói chuyện phải trái trước khi thầy Giám thị tới.", nextScene: "mai_2_2_sai_b" },
+            { text: "👉 Ngồi tại phòng Giám thị an toàn, cung cấp đầy đủ tin nhắn và thời gian camera nhà xe cho thầy.", nextScene: "mai_2_3" }
         ]
     },
     "mai_2_2_sai_a": {
-        charName: "MAI (Cảnh 2.2: Thiếu logic)",
+        charName: "MAI (Cảnh 2.2: Mất dữ liệu)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - BẰNG CHỨNG MƠ HỒ",
+        resultTitle: "CHƯA HIỆU QUẢ - MẤT MINH CHỨNG QUAN TRỌNG",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Chạy quá nhanh khiến clip thầy Giám thị quay không ghi lại được âm thanh đe dọa. Vy lật lọng chối là 'Em thấy Mai làm rơi tiền nên nhặt dùm thôi'.",
+        story: "Việc xóa đi các tin nhắn đe dọa làm nhà trường mất đi căn cứ quan trọng để làm rõ sự việc. Khi đã ở nơi an toàn cùng thầy cô, việc giữ nguyên vẹn lịch sử tin nhắn là điều rất cần thiết.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_2_2", isUndo: true }]
     },
     "mai_2_2_sai_b": {
-        charName: "MAI (Cảnh 2.2: Bứt dây động rừng)",
+        charName: "MAI (Cảnh 2.2: Tự ý đối đầu)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 La hét kích động làm bứt dây động rừng
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - MẤT BÌNH TĨNH",
+        resultTitle: "CHƯA AN TOÀN - RỦI RO KHI ĐI MỘT MÌNH",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "La hét quá sớm khiến Vy nhận ra có bẫy, vứt tiền xuống cống và bỏ chạy trước khi thầy Giám thị kịp có bằng chứng rõ ràng.",
+        story: "Việc tự ý ra gặp người đang đe dọa mình khi không có người lớn đi kèm khiến Mai rơi vào tình huống nguy hiểm không đáng có. Hãy luôn tuân thủ hướng dẫn an toàn của thầy cô.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_2_2", isUndo: true }]
     },
 
     "mai_2_3": {
-        charName: "MAI (Cảnh 2.3: Lời Điêu Trá Cuối Cùng)",
+        charName: "MAI (Cảnh 2.3: Làm Rõ Sự Việc)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "normal",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Thầy Giám thị bước ra bắt quả tang. Vy tái mặt nhưng rất ranh mãnh, òa khóc diễn kịch: 'Thầy ơi em bị oan, con Mai nó mượn tiền em từ tháng trước, nay em tới đòi nợ chứ em có biết bảo kê gì đâu!'.",
+        story: "Thầy Giám thị trích xuất camera khu vực nhà xe chiều qua và mời Vy cùng phụ huynh lên làm việc. Ban đầu, Vy tìm cách chối quanh: 'Thưa thầy, em chỉ hỏi mượn tiền bạn Mai thôi chứ không hề ép buộc bạn ấy'.",
         choices: [
-            { text: "👉 Uất ức quá, lao vào túm áo Vy: 'Mày là con lừa đảo, dám đổi trắng thay đen!'.", nextScene: "mai_2_3_sai_a" },
-            { text: "👉 Khóc lóc giải thích yếu ớt: 'Thầy ơi bạn ấy xạo đó, thầy phải tin em'.", nextScene: "mai_2_3_sai_b" },
-            { text: "👉 Bình tĩnh mở điện thoại: 'Thầy mở ghi âm cuộc gọi em bật tự động hôm qua sẽ rõ ai nợ tiền ai'.", nextScene: "mai_2_thanh_cong" }
+            { text: "👉 Bức xúc đứng dậy lớn tiếng cãi tay đôi với Vy ngay trong phòng Giám thị.", nextScene: "mai_2_3_sai_a" },
+            { text: "👉 Lo lắng quá không dám trình bày thêm, chỉ biết khóc và mong thầy tự hiểu.", nextScene: "mai_2_3_sai_b" },
+            { text: "👉 Bình tĩnh nhờ thầy Giám thị đối chiếu tin nhắn ép nộp tiền mà Mai đã sao lưu với hình ảnh trên camera.", nextScene: "mai_2_thanh_cong" }
         ]
     },
     "mai_2_3_sai_a": {
-        charName: "MAI (Cảnh 2.3: Nóng giận)",
+        charName: "MAI (Cảnh 2.3: Mất bình tĩnh)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Lao vào túm áo vì phẫn nộ
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - RƠI VÀO BẪY KHIÊU KHÍCH",
+        resultTitle: "CHƯA PHÙ HỢP - GIẢM HIỆU QUẢ BUỔI LÀM VIỆC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Chỉ một hành động túm áo thiếu kiểm soát trước mặt thầy giáo, Mai lập tức bị quy tội hành hung bạn học. Vy thành công biến mình thành nạn nhân.",
+        story: "Việc lớn tiếng đôi co trong phòng làm việc khiến buổi giải quyết bị gián đoạn và làm Mai mất đi sự điềm tĩnh cần thiết. Khi đã có mặt thầy cô và phụ huynh, hãy trình bày sự việc một cách rõ ràng, lịch sự.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_2_3", isUndo: true }]
     },
     "mai_2_3_sai_b": {
-        charName: "MAI (Cảnh 2.3: Yếu thế)",
+        charName: "MAI (Cảnh 2.3: Thiếu thông tin)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - LỜI NÓI KHÔNG TRỌNG LƯỢNG",
+        resultTitle: "CHƯA HIỆU QUẢ - CẦN TRÌNH BÀY RÕ BẰNG CHỨNG",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Không có bằng chứng thép, vụ án rơi vào ngõ cụt 'tình ngay lý gian'. Vy chỉ bị phạt cảnh cáo nhẹ còn Mai tiếp tục sống trong nơm nớp lo sợ bị trả thù.",
+        story: "Nếu Mai không đưa ra các tin nhắn đã lưu, nhà trường sẽ khó bác bỏ ngay lời biện minh của Vy. Hãy mạnh dạn cung cấp đầy đủ thông tin khi có sự bảo vệ của thầy cô và gia đình.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_2_3", isUndo: true }]
     },
     "mai_2_thanh_cong": {
         charName: "MAI (Kết Quả Màn 2)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "victory", // 👉 Nụ cười chiến thắng đắc thắng
+        charEmotion: "victory",
         bgTheme: "border-emerald-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - HẠ ĐO VÁN BẰNG CHỨNG",
+        resultTitle: "THÀNH CÔNG - AN TOÀN & ĐÚNG HƯỚNG",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_1_Scene_4.webp",
-        story: "Đoạn ghi âm cuộc gọi đe dọa hôm trước là mảnh ghép hoàn hảo kết hợp với video bắt quả tang. Vy hết đường chối cãi và bị đưa lên Công an phường xử lý hình sự vì tội cưỡng đoạt tài sản. Quá bản lĩnh!",
-        choices: [{ text: "➔ Chuyển sang Màn 3: Bạo Lực Thể Chất", nextScene: "mai_man_3" }]
+        story: "Hình ảnh từ camera nhà xe kết hợp với tin nhắn đòi tiền đã giúp nhà trường làm rõ toàn bộ sự việc mà Mai không cần phải mạo hiểm đối đầu. Gia đình Vy phải cam kết giáo dục và nhà trường áp dụng biện pháp kỷ luật nghiêm khắc để bảo vệ sự an toàn cho Mai!",
+        choices: [{ text: "➔ Chuyển sang Màn 3: Ứng phó nguy cơ xô xát", nextScene: "mai_man_3" }]
     },
 
     // ------------------------------------------
     // MÀN 3: BẠO LỰC THỂ CHẤT (HÀNH LANG)
     // ------------------------------------------
     "mai_man_3": {
-        charName: "MAI (Cảnh 3: Bạo Lực Hành Lang)",
+        charName: "MAI (Cảnh 3: Tình Huống Ở Hành Lang)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "worried",
         sfx: "sfx_heartbeat",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Trên đường ra canteen, Mai bị nhóm của Thảo dồn vào góc hành lang vắng. 2 đứa giữ chặt tay Mai, Thảo đứng trước giơ tay chuẩn bị tát để con bạn quay clip đăng TikTok câu view.",
+        story: "Trên đường đi qua dãy hành lang vắng, Mai bị nhóm của Thảo chặn đường. Một bạn giữ balo của Mai lại, trong khi Thảo tiến tới lớn tiếng bắt ép Mai phải xin lỗi vì một hiểu lầm trước đó để bạn khác quay video.",
         choices: [
-            { text: "👉 Khóc lóc van xin các bạn tha cho mình.", nextScene: "mai_3_sai_a" },
-            { text: "👉 Chửi rủa: 'Mày ngon thì đánh tao đi, tao méc bố mẹ tao!'.", nextScene: "mai_3_sai_b" },
-            { text: "👉 Bất ngờ cắn mạnh vào tay đứa đang giữ mình, vùng vẫy la hét thật to để thoát ra.", nextScene: "mai_3_1" }
+            { text: "👉 Đứng im tại góc khuất chịu đựng và không tìm cách gọi người hỗ trợ.", nextScene: "mai_3_sai_a" },
+            { text: "👉 Lớn tiếng thách thức, dùng lời lẽ nặng nề để đôi co với cả nhóm.", nextScene: "mai_3_sai_b" },
+            { text: "👉 Dứt khoát tuột quai balo ra để thoát khỏi tay bạn kia, vừa lùi nhanh về hướng cầu thang đông người vừa hô lớn.", nextScene: "mai_3_1" }
         ]
     },
     "mai_3_sai_a": {
-        charName: "MAI (Cảnh 3: Cam chịu)",
+        charName: "MAI (Cảnh 3: Ở lại điểm nguy hiểm)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - SỰ YẾU ĐUỐI THẢM HẠI",
+        resultTitle: "CHƯA AN TOÀN - KÉO DÀI TÌNH HUỐNG RỦI RO",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_5.webp",
-        story: "Sự van xin chỉ làm tăng thú tính của kẻ bắt nạt. Thảo tát Mai liên tiếp. Đoạn clip Mai khóc lóc nhục nhã bị phát tán rộng rãi khiến Mai tổn thương tâm lý trầm trọng.",
+        story: "Việc đứng yên chịu đựng ở khu vực vắng người khiến nhóm của Thảo tiếp tục lấn tới và quay lại hình ảnh không hay. Trong tình huống có nguy cơ bị xâm hại thể chất, ưu tiên số một là nhanh chóng thoát ra khu vực có đông người hoặc có thầy cô.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_3", isUndo: true }]
     },
     "mai_3_sai_b": {
-        charName: "MAI (Cảnh 3: Thách thức)",
+        charName: "MAI (Cảnh 3: Khiêu khích trực diện)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Thách thức chửi rủa khi ở thế yếu
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - KÍCH THÍCH BẠO LỰC",
+        resultTitle: "CHƯA AN TOÀN - LÀM TĂNG NGUY CƠ XÔ XÁT",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_5.webp",
-        story: "Lời thách thức khiến Thảo điên tiết, dùng giày đạp mạnh vào bụng Mai. Trong hoàn cảnh yếu thế hoàn toàn, khiêu khích đối thủ là quyết định thiếu an toàn nhất.",
+        story: "Khi đang ở thế bất lợi và vắng người, lời lẽ thách thức sẽ kích động đối phương hành động mất kiểm soát. Giữ an toàn cho bản thân bằng cách thoát khỏi hiện trường luôn quan trọng hơn việc hơn thua bằng lời nói.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_3", isUndo: true }]
     },
 
-    // [MINI-GAME 3: TAP-TAP - CHẠY NƯỚC RÚT]
+    // [MINI-GAME 3: TAP-TAP - DI CHUYỂN NHANH VỀ NƠI AN TOÀN]
     "mai_3_1": {
-        charName: "MAI (Cảnh 3.1: Cuộc Đuổi Bắt)",
+        charName: "MAI (Cảnh 3.1: Thoát Khỏi Góc Khuất)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Canh đường chạy về nơi có camera
+        charEmotion: "think",
         sfx: "sfx_heartbeat",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Đứa bị cắn la oai oái và buông tay. Mai vùng chạy được một đoạn nhưng luống cuống nên bị vấp ngã. Nhóm Thảo lao tới đuổi kịp, định túm tóc Mai kéo lại.",
+        story: "Nhờ tháo balo bất ngờ, Mai thoát ra được và chạy về phía đầu hành lang nhưng không may bị vấp chân. Nhóm của Thảo vẫn đang bước nhanh đuổi theo phía sau.",
         
         minigame: {
             type: "taptap",
             duration: 5,
             target: 30,
-            title: "CHẠY NƯỚC RÚT",
-            description: "Nhấp liên tục tốc độ cao vào nút hành động để bứt tốc thoát khỏi nhóm Thảo trước khi hết giờ!",
+            title: "DI CHUYỂN VỀ NƠI AN TOÀN",
+            description: "Nhấp liên tục tốc độ cao vào nút hành động để nhanh chóng đứng dậy và chạy ra khu vực sảnh chính có thầy cô!",
             successScene: "mai_3_2",
             failScene: "mai_3_1_sai_a"
         },
 
         choices: [
-            { text: "👉 Nằm gục xuống sàn nhắm mắt chịu trận vì nghĩ không thoát được nữa.", nextScene: "mai_3_1_sai_a" },
-            { text: "👉 Vớ lấy cục gạch ở bồn cây gần đó phang thẳng vào đầu Thảo.", nextScene: "mai_3_1_sai_b" },
-            { text: "👉 Trườn nhanh tới bám vào lan can cầu thang (nơi có camera), gào lên: 'CHÁY! CÓ CHÁY KÌA!'.", nextScene: "mai_3_2" }
+            { text: "👉 Ngồi im tại chỗ chờ đợi mà không hô hoán tìm người giúp.", nextScene: "mai_3_1_sai_a" },
+            { text: "👉 Nhặt vật cứng gần đó ném lại về phía nhóm của Thảo.", nextScene: "mai_3_1_sai_b" },
+            { text: "👉 Nhanh chóng đứng dậy chạy ra lan can cầu thang chính (nơi có camera) và hô to gọi thầy Giám thị.", nextScene: "mai_3_2" }
         ]
     },
     "mai_3_1_sai_a": {
-        charName: "MAI (Cảnh 3.1: Bỏ cuộc)",
+        charName: "MAI (Cảnh 3.1: Chậm trễ)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - TUYỆT VỌNG",
+        resultTitle: "CHƯA AN TOÀN - CẦN HÔ HOÁN TRỢ GIÚP",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_5.webp",
-        story: "Nằm chờ đòn nghĩa là bạn đã tự bỏ rơi chính mình. Mai bị túm tóc lôi ngược lại và chịu một trận đòn hội đồng tàn nhẫn.",
+        story: "Khi gặp nguy hiểm trong khuôn viên trường học, việc im lặng sẽ làm mất đi cơ hội được thầy cô và các bạn xung quanh phát hiện, giải vây kịp thời.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_3_1", isUndo: true }]
     },
     "mai_3_1_sai_b": {
-        charName: "MAI (Cảnh 3.1: Mất kiểm soát)",
+        charName: "MAI (Cảnh 3.1: Hành động gây nguy hiểm)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Nóng giận dùng gạch trả đũa
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - VI PHẠM PHÁP LUẬT",
+        resultTitle: "NGUY HIỂM - GÂY THƯƠNG TÍCH VÀ VI PHẠM KỶ LUẬT",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Đập gạch vào đầu người khác là hành vi cố ý gây thương tích nghiêm trọng. Thảo bị chảy máu nhập viện, Mai từ nạn nhân biến thành thủ phạm hình sự.",
+        story: "Sử dụng vật cứng ném vào người khác có thể gây chấn thương nghiêm trọng và biến sự việc thành hành vi bạo lực từ cả hai phía. Hãy luôn ưu tiên rút lui về nơi có người lớn để được bảo vệ.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_3_1", isUndo: true }]
     },
 
     "mai_3_2": {
-        charName: "MAI (Cảnh 3.2: Đám Đông Chú Ý)",
+        charName: "MAI (Cảnh 3.2: Tìm Đến Nơi An Toàn)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "normal",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Tiếng la 'Cháy' cực lớn đánh động tâm lý sợ hãi, khiến học sinh các lớp lân cận chạy ào ra hành lang xem. Nhóm Thảo giật mình lùi lại vì thấy đông người.",
+        story: "Tiếng hô lớn của Mai khiến học sinh từ các lớp gần đó chạy ra hành lang quan sát. Thấy có đông người và khu vực có gắn camera, nhóm của Thảo lập tức khựng lại và tản ra.",
         choices: [
-            { text: "👉 Lợi dụng lúc lộn xộn, lén chạy thục mạng về lớp trốn, không dám nói với ai.", nextScene: "mai_3_2_sai_a" },
-            { text: "👉 Ngồi bệt tại chỗ khóc ăn vạ, la lối 'Nó đánh tao'.", nextScene: "mai_3_2_sai_b" },
-            { text: "👉 Lách qua đám đông, chạy thẳng vào phòng Giám thị gần đó, đẩy cửa vào và chốt lại.", nextScene: "mai_3_3" }
+            { text: "👉 Thấy nhóm Thảo đã dừng lại nên tự đi về lớp và giấu kín chuyện vừa xảy ra.", nextScene: "mai_3_2_sai_a" },
+            { text: "👉 Đứng lại ở hành lang tiếp tục to tiếng cãi nhau với nhóm Thảo trước đám đông.", nextScene: "mai_3_2_sai_b" },
+            { text: "👉 Đi thẳng vào phòng Giám thị ngay gần đó để trình báo sự việc và nhờ thầy cô bảo vệ.", nextScene: "mai_3_3" }
         ]
     },
     "mai_3_2_sai_a": {
-        charName: "MAI (Cảnh 3.2: Trốn tránh)",
+        charName: "MAI (Cảnh 3.2: Chưa báo cáo)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - HIỂM HỌA RÌNH RẬP",
+        resultTitle: "CHƯA TRIỆT ĐỂ - NGUY CƠ TÁI DIỄN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_1.webp",
-        story: "Trốn về lớp không giải quyết được nguồn gốc vấn đề. Nhóm Thảo biết Mai hèn nhát nên tan học đã tổ chức chặn cổng trường để trả thù dữ dội hơn.",
+        story: "Việc bỏ qua và không báo cáo cho thầy cô khiến hành vi chặn đường của nhóm Thảo không được ngăn chặn kịp thời, làm tăng nguy cơ sự việc lặp lại sau giờ học.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_3_2", isUndo: true }]
     },
     "mai_3_2_sai_b": {
-        charName: "MAI (Cảnh 3.2: Mất bình tĩnh)",
+        charName: "MAI (Cảnh 3.2: Đôi co trước đám đông)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Ăn vạ, la lối khóc lóc mất kiểm soát
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - HÌNH ẢNH MÉO MÓ",
+        resultTitle: "CHƯA PHÙ HỢP - GÂY MẤT TRẬT TỰ",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Ăn vạ giữa đám đông khi chưa có vết thương rõ ràng khiến mọi người nghĩ Mai đang diễn kịch làm lố. Nhóm Thảo nhân cơ hội nói Mai bị 'thần kinh'.",
+        story: "Đứng lại cãi vã giữa đám đông không giúp giải quyết vấn đề mà còn dễ dẫn đến xô xát tập thể. Đi thẳng đến phòng Giám thị là lựa chọn an toàn và đúng đắn nhất.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_3_2", isUndo: true }]
     },
 
     "mai_3_3": {
-        charName: "MAI (Cảnh 3.3: Lời Khai Quyết Định)",
+        charName: "MAI (Cảnh 3.3: Trình Báo Sự Việc)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Nhớ lại tọa độ camera để chỉ điểm
+        charEmotion: "think",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Trong phòng Giám thị, thầy đang ngơ ngác hỏi: 'Em làm sao thế? Có chuyện gì mà ngoài kia nhốn nháo lên vậy?'. Qua khe cửa sổ, Mai thấy Thảo đang lượn lờ dòm vào, giơ nắm đấm dằn mặt.",
+        story: "Trong phòng Giám thị, thầy ân cần hỏi: 'Em bình tĩnh kể lại cho thầy nghe có chuyện gì vừa xảy ra ngoài hành lang vậy?'.",
         choices: [
-            { text: "👉 Sợ Thảo trả thù, Mai cúi mặt: 'Dạ không có gì, em trượt chân ngã thôi ạ'.", nextScene: "mai_3_3_sai_a" },
-            { text: "👉 Nói vống lên: 'Bạn Thảo mang dao định giết em thầy ơi!'.", nextScene: "mai_3_3_sai_b" },
-            { text: "👉 Chỉ tay thẳng ra cửa sổ: 'Bạn Thảo và 2 bạn kia chặn đánh em ở hành lang B. Thầy trích xuất camera góc đó ngay bây giờ sẽ thấy rõ ạ!'.", nextScene: "mai_3_thanh_cong" }
+            { text: "👉 Ngại rắc rối nên trả lời: 'Dạ không có gì đâu ạ, em chỉ vô tình vấp ngã thôi'.", nextScene: "mai_3_3_sai_a" },
+            { text: "👉 Phóng đại thêm các chi tiết không có thật để thầy phạt nhóm Thảo nặng hơn.", nextScene: "mai_3_3_sai_b" },
+            { text: "👉 Trình bày trung thực sự việc, nêu rõ vị trí hành lang B và thời gian để thầy kiểm tra camera.", nextScene: "mai_3_thanh_cong" }
         ]
     },
     "mai_3_3_sai_a": {
-        charName: "MAI (Cảnh 3.3: Hèn nhát)",
+        charName: "MAI (Cảnh 3.3: Giấu thông tin)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - TỰ TƯỚC QUYỀN BẢO VỆ",
+        resultTitle: "CHƯA HIỆU QUẢ - BỎ LỠ SỰ BẢO VỆ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Cơ hội tốt nhất để tố cáo kẻ ác đã bị Mai bỏ lỡ vì nỗi sợ hãi nhất thời. Thảo cười đắc ý bỏ đi và sự ức hiếp sẽ tiếp tục diễn ra trong bóng tối.",
+        story: "Khi bạn giấu kín sự việc, thầy cô sẽ không có cơ sở để can thiệp và bảo vệ bạn. Chia sẻ trung thực với giáo viên là quyền lợi chính đáng để giữ an toàn cho bản thân.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_3_3", isUndo: true }]
     },
     "mai_3_3_sai_b": {
-        charName: "MAI (Cảnh 3.3: Nói dối)",
+        charName: "MAI (Cảnh 3.3: Thông tin sai lệch)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - LỜI KHAI THIẾU TRUNG THỰC",
+        resultTitle: "CHƯA PHÙ HỢP - CẦN TRUNG THỰC KHI TRÌNH BÁO",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Thầy Giám thị check camera không thấy có dao. Sự thổi phồng sự thật của Mai bị quy thành tội 'Vu khống bạn học'. Mai mất đi sự tín nhiệm của giáo viên.",
+        story: "Khi thầy Giám thị kiểm tra camera sẽ nhận ra những chi tiết được thổi phồng, làm giảm đi độ tin cậy trong lời nói của Mai. Sự thật khách quan luôn là bằng chứng có sức thuyết phục cao nhất.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_3_3", isUndo: true }]
     },
     "mai_3_thanh_cong": {
         charName: "MAI (Kết Quả Màn 3)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "victory", // 👉 Nụ cười chiến thắng
+        charEmotion: "victory",
         bgTheme: "border-emerald-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - SỰ BÌNH TĨNH CỨU MẠNG",
+        resultTitle: "THÀNH CÔNG - KỸ NĂNG THOÁT HIỂM AN TOÀN",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_1_Scene_6.webp",
-        story: "Camera hành lang ghi lại trọn vẹn cảnh Thảo dồn ép và có ý định đánh Mai. Việc chỉ đích danh và cung cấp mốc thời gian giúp Giám thị xử lý triệt để nhóm Thảo. Sự thông minh, dũng cảm đã cứu Mai một bàn thua trông thấy!",
-        choices: [{ text: "➔ Chuyển sang Màn 4: Tẩy chay trong bài Tập Nhóm", nextScene: "mai_man_4" }]
+        story: "Camera hành lang đã ghi lại rõ cảnh nhóm Thảo chặn đường và giữ cặp của Mai. Nhờ kỹ năng thoát khỏi góc khuất về nơi đông người và báo cáo trung thực, kịp thời cho thầy Giám thị, sự việc đã được nhà trường xử lý nghiêm minh!",
+        choices: [{ text: "➔ Chuyển sang Màn 4: Ứng phó cô lập nhóm", nextScene: "mai_man_4" }]
     },
 
     // ------------------------------------------
     // MÀN 4: TẨY CHAY (BÀI TẬP NHÓM)
     // ------------------------------------------
     "mai_man_4": {
-        charName: "MAI (Cảnh 4: Nỗi Đau Hắt Hủi)",
+        charName: "MAI (Cảnh 4: Bị Cô Lập Trong Nhóm)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "worried",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Môn Văn yêu cầu chia nhóm 5 người. Do bị 'trưởng nhóm quyền lực' trong lớp lan truyền nói xấu, không ai chịu nhận Mai. Cuối cùng Cô giáo phải ép nhóm của My nhận Mai. Ngay tối đó, My lập một group Zalo mới không add Mai để bàn bài.",
+        story: "Môn Ngữ văn yêu cầu làm bài tập nhóm 5 người. Cô giáo phân công Mai vào nhóm của My. Tuy nhiên, tối đó My tự lập một nhóm trao đổi riêng trên mạng mà cố tình không thêm Mai vào để bàn bạc công việc.",
         choices: [
-            { text: "👉 Khóc lóc xin Cô cho làm bài 1 mình vì 'các bạn không thích em'.", nextScene: "mai_4_sai_a" },
-            { text: "👉 Đăng Facebook: 'Làm việc nhóm mà tính toxic thì có cái nịt nhé'.", nextScene: "mai_4_sai_b" },
-            { text: "👉 Nhắn tin trực tiếp cho My: 'Mình được cô phân vào nhóm, bạn chia phần nội dung cho mình làm nhé'.", nextScene: "mai_4_1" }
+            { text: "👉 Tự ái bỏ cuộc, không hỏi han gì và mặc kệ bài tập của nhóm.", nextScene: "mai_4_sai_a" },
+            { text: "👉 Đăng bài lên mạng xã hội trách móc nhóm của My làm việc thiếu công bằng.", nextScene: "mai_4_sai_b" },
+            { text: "👉 Chủ động nhắn tin lịch sự cho My: 'Mình được cô phân vào nhóm, bạn gửi phân công nhiệm vụ để mình hoàn thành phần việc nhé'.", nextScene: "mai_4_1" }
         ]
     },
     "mai_4_sai_a": {
-        charName: "MAI (Cảnh 4: Trốn tránh)",
+        charName: "MAI (Cảnh 4: Tự tách biệt)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - SỰ NHƯỢNG BỘ ĐÁNG THƯƠNG",
+        resultTitle: "CHƯA HIỆU QUẢ - ẢNH HƯỞNG KẾT QUẢ HỌC TẬP",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_7.webp",
-        story: "Tách ra làm một mình nghĩa là Mai chấp nhận bị tẩy chay và đánh mất kỹ năng hòa nhập. Nhóm My đạt điểm cao và hả hê vì đã loại bỏ thành công 'kẻ đáng ghét'.",
+        story: "Nếu Mai im lặng bỏ cuộc, đến hạn nộp bài cô giáo sẽ đánh giá Mai không tham gia hoạt động nhóm. Chủ động liên hệ bằng văn bản sẽ giúp Mai bảo vệ quyền lợi học tập của mình.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_4", isUndo: true }]
     },
     "mai_4_sai_b": {
-        charName: "MAI (Cảnh 4: Khịa mạng)",
+        charName: "MAI (Cảnh 4: Phản ứng trên mạng)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Đăng status chửi đổng toxic
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - TỰ TẠO SỰ THÙ GHÉT",
+        resultTitle: "CHƯA PHÙ HỢP - GÂY BẤT LỢI CHO BẢN THÂN",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_7.webp",
-        story: "Dòng status đá đểu biến Mai thành kẻ hẹp hòi. My chụp màn hình gửi Cô giáo, đóng vai nạn nhân bảo 'Bạn Mai chưa làm gì đã lên mạng chửi bọn em'. Mai bị Cô khiển trách.",
+        story: "Việc đăng bài chỉ trích trên mạng xã hội không giúp giải quyết việc chia bài mà còn bị My chụp lại để báo với cô giáo rằng Mai thiếu tinh thần hợp tác.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_4", isUndo: true }]
     },
 
     "mai_4_1": {
-        charName: "MAI (Cảnh 4.1: Sự Ép Buộc Ác Ý)",
+        charName: "MAI (Cảnh 4.1: Sự Phân Công Bất Hợp Lý)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "normal",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "My seen tin nhắn rất lâu rồi rep một cách trịch thượng: 'Bọn tao làm xong hết nội dung rồi, mày không cần làm gì đâu, đến hôm đó lên đứng bấm slide cho bọn tao là được'.",
+        story: "My xem tin nhắn khá lâu rồi trả lời: 'Nhóm làm xong hết nội dung rồi, cậu không cần viết gì đâu, hôm thuyết trình lên đứng bấm chuyển slide là được'.",
         choices: [
-            { text: "👉 Thấy nhàn quá nên gật đầu đồng ý luôn, đỡ phải thức đêm làm bài.", nextScene: "mai_4_1_sai_a" },
-            { text: "👉 Tức giận chửi lại: 'Mày coi thường tao à con kia? Tao không thèm'.", nextScene: "mai_4_1_sai_b" },
-            { text: "👉 Lịch sự đáp: 'Mình sẽ tự chuẩn bị một phần nội dung độc lập và gửi email nhóm. Điểm của mình mình tự chịu trách nhiệm'.", nextScene: "mai_4_2" }
+            { text: "👉 Đồng ý luôn mà không chuẩn bị nội dung gì thêm cho buổi báo cáo.", nextScene: "mai_4_1_sai_a" },
+            { text: "👉 Nhắn tin cãi nhau gay gắt với My vì thái độ coi thường thành viên.", nextScene: "mai_4_1_sai_b" },
+            { text: "👉 Phản hồi lịch sự: 'Mình vẫn sẽ soạn phần phân tích theo đúng sườn bài của cô và gửi qua email cho nhóm để đảm bảo trách nhiệm học tập'.", nextScene: "mai_4_2" }
         ]
     },
     "mai_4_1_sai_a": {
-        charName: "MAI (Cảnh 4.1: Ham lợi nhỏ)",
+        charName: "MAI (Cảnh 4.1: Thiếu chủ động)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - SẬP BẪY 'KẺ ĂN BÁM'",
+        resultTitle: "CHƯA AN TOÀN - RỦI RO MẤT ĐIỂM ĐÁNH GIÁ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Ngày thuyết trình, My công khai báo cáo trước Cô giáo: 'Mai không làm bất cứ gì thưa cô'. Cả lớp cười ồ lên khinh bỉ. Mai lãnh trọn điểm 0 và sự nhục nhã ê chề.",
+        story: "Đến buổi thuyết trình, My báo cáo với cô giáo rằng Mai không đóng góp nội dung nào. Vì không có sản phẩm lưu lại, Mai bị đánh giá điểm thấp một cách đáng tiếc.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_4_1", isUndo: true }]
     },
     "mai_4_1_sai_b": {
-        charName: "MAI (Cảnh 4.1: Mất bình tĩnh)",
+        charName: "MAI (Cảnh 4.1: Tranh cãi qua tin nhắn)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Chửi lại qua tin nhắn
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - HÀNH XỬ THIẾU VĂN MINH",
+        resultTitle: "CHƯA PHÙ HỢP - LÀM CĂNG THẲNG MỐI QUAN HỆ",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "My tiếp tục dùng đoạn chat chửi bới này làm bằng chứng nói Mai vô văn hóa, không ai muốn hợp tác chung. Lỗ hổng cảm xúc khiến bạn luôn ở cửa dưới.",
+        story: "Tranh cãi nặng lời qua tin nhắn chỉ làm mất thời gian và khiến Mai bị cuốn vào mâu thuẫn cá nhân thay vì hoàn thành tốt nhiệm vụ học tập của mình.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_4_1", isUndo: true }]
     },
 
     "mai_4_2": {
-        charName: "MAI (Cảnh 4.2: Tẩy Chay Hiện Thực)",
+        charName: "MAI (Cảnh 4.2: Tình Huống Bất Ngờ)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Cân nhắc tự lưu bản in riêng dự phòng
+        charEmotion: "think",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Mai thức khuya hoàn thành một phần phân tích rất xuất sắc và gửi qua mail cho My. Tuy nhiên, đến ngày thuyết trình, khi file bật lên, Mai phát hiện My đã cố tình XÓA SẠCH phần nội dung và tên của Mai trên Slide.",
+        story: "Mai hoàn thành phần phân tích rất kỹ lưỡng, gửi qua email cho nhóm và cẩn thận in sẵn một bản giấy. Đến ngày báo cáo, khi mở bài chiếu lên, Mai nhận thấy My đã không đưa phần nội dung và tên của Mai vào slide chung.",
         choices: [
-            { text: "👉 Uất ức phát khóc ngay giữa lớp, chạy ào ra ngoài.", nextScene: "mai_4_2_sai_a" },
-            { text: "👉 Đứng trơ ra như phỗng, nhắm mắt cắn răng đứng bấm slide cho tụi nó nói.", nextScene: "mai_4_2_sai_b" },
-            { text: "👉 Điềm tĩnh bước lên bục, cầm theo bản in giấy cứng hoặc điện thoại để tự thuyết trình phần mình.", nextScene: "mai_4_3" }
+            { text: "👉 Quá tủi thân nên bật khóc và tự ý bỏ ra khỏi lớp giữa tiết học.", nextScene: "mai_4_2_sai_a" },
+            { text: "👉 Im lặng chịu thiệt thòi, không dám báo với cô giáo về phần bài mình đã làm.", nextScene: "mai_4_2_sai_b" },
+            { text: "👉 Giữ bình tĩnh chờ nhóm trình bày xong, sau đó lễ phép giơ tay xin phép cô giáo trình bày phần chuẩn bị của mình.", nextScene: "mai_4_3" }
         ]
     },
     "mai_4_2_sai_a": {
-        charName: "MAI (Cảnh 4.2: Sụp đổ)",
+        charName: "MAI (Cảnh 4.2: Bỏ tiết học)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - NHƯỢNG BỘ NƯỚC MẮT",
+        resultTitle: "CHƯA PHÙ HỢP - VI PHẠM NỘI QUY LỚP HỌC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_1.webp",
-        story: "Giọt nước mắt của bạn là chiến thắng của kẻ thao túng. Mai bị nhận 0 điểm vì vắng mặt không lý do giữa buổi kiểm tra. Nỗi uất ức không được giải quyết.",
+        story: "Tự ý chạy ra khỏi lớp khi chưa xin phép giáo viên vừa không giải quyết được nỗi ấm ức, vừa làm gián đoạn tiết học. Hãy bình tĩnh nhờ cô giáo lắng nghe và phân xử.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_4_2", isUndo: true }]
     },
     "mai_4_2_sai_b": {
-        charName: "MAI (Cảnh 4.2: Nhẫn nhịn)",
+        charName: "MAI (Cảnh 4.2: Tự bỏ quyền lợi)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - KẺ NÔ LỆ",
+        resultTitle: "CHƯA HIỆU QUẢ - ĐÁNH MẤT CÔNG SỨC HỌC TẬP",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Bạn đã chấp nhận vào vai một kẻ hầu hạ hèn nhát đúng như kịch bản của My. Công sức của bạn đổ sông đổ bể và bạn tự chà đạp lên lòng tự tôn của chính mình.",
+        story: "Nếu Mai im lặng, cô giáo sẽ không biết được những nỗ lực nghiên cứu bài học mà Mai đã chuẩn bị. Bảo vệ thành quả lao động chính đáng của mình một cách lịch sự là điều rất cần thiết.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_4_2", isUndo: true }]
     },
 
     "mai_4_3": {
-        charName: "MAI (Cảnh 4.3: Khoảnh Khắc Lật Ngược)",
+        charName: "MAI (Cảnh 4.3: Bảo Vệ Thành Quả Học Tập)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "normal",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Thấy Mai tự tin thuyết trình không cần slide chung. Cô giáo nhíu mày hỏi: 'Ủa sao phần của Mai cô không thấy trên màn hình và trong danh sách nhóm?'. My đứng kế bên tủm tỉm cười đắc ý.",
+        story: "Cô giáo ngạc nhiên hỏi: 'Sao phần của Mai cô chưa thấy trong slide tổng hợp của nhóm?'. My đứng bên cạnh tỏ vẻ lúng túng.",
         choices: [
-            { text: "👉 Dằn mặt My: 'Tại bạn My chơi dơ, cố tình xóa phần em cô ạ'.", nextScene: "mai_4_3_sai_a" },
-            { text: "👉 Lúng túng bao che: 'Dạ... chắc file bị lỗi nên mất cô ạ'.", nextScene: "mai_4_3_sai_b" },
-            { text: "👉 Cười nhẹ đáp: 'Dạ chắc các bạn chốt file gấp nên quên phần em. Em đã in sẵn bản báo cáo hoàn chỉnh gửi Cô xem rồi ạ'.", nextScene: "mai_4_thanh_cong" }
+            { text: "👉 Lớn tiếng trách móc My cố tình chơi xấu mình ngay giữa lớp.", nextScene: "mai_4_3_sai_a" },
+            { text: "👉 Ngại va chạm nên nói dối cô là do mình quên chưa làm bài.", nextScene: "mai_4_3_sai_b" },
+            { text: "👉 Lễ phép thưa cô: 'Dạ em đã gửi bài qua email từ tối qua, có thể khi tổng hợp các bạn bị sót. Em có chuẩn bị sẵn bản in gửi cô đánh giá ạ'.", nextScene: "mai_4_thanh_cong" }
         ]
     },
     "mai_4_3_sai_a": {
-        charName: "MAI (Cảnh 4.3: Chỉ trích cá nhân)",
+        charName: "MAI (Cảnh 4.3: Tranh cãi trên bục giảng)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Dằn mặt cãi vã giữa buổi thuyết trình
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - ẢNH HƯỞNG TIẾT HỌC",
+        resultTitle: "CHƯA PHÙ HỢP - ẢNH HƯỞNG KHÔNG KHÍ LỚP HỌC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Cãi vã, chỉ trích cá nhân giữa buổi báo cáo thể hiện sự thiếu chuyên nghiệp. Cô giáo không quan tâm ai đúng ai sai, chỉ thấy nhóm làm mất thời gian và cho cả nhóm điểm kém.",
+        story: "Việc lớn tiếng chỉ trích cá nhân trong giờ thuyết trình làm mất thời gian chung của lớp. Đưa ra minh chứng lịch sử gửi bài và bản in một cách điềm đạm sẽ thuyết phục hơn rất nhiều.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_4_3", isUndo: true }]
     },
     "mai_4_3_sai_b": {
-        charName: "MAI (Cảnh 4.3: Bao che)",
+        charName: "MAI (Cảnh 4.3: Nhận lỗi thay)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - SỰ NHÂN NHƯỢNG VÔ LÝ",
+        resultTitle: "CHƯA PHÙ HỢP - KHÔNG PHẢN ÁNH ĐÚNG SỰ THẬT",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Bao che cho kẻ bắt nạt là tự chôn vùi công lý của mình. My hả hê vì sự hèn nhát của Mai và tiếp tục coi thường Mai trong các dịp sau.",
+        story: "Nhận lỗi khi mình không làm sai vừa khiến Mai bị điểm kém oan uổng, vừa làm các bạn trong nhóm không nhận ra được trách nhiệm hợp tác công bằng.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_4_3", isUndo: true }]
     },
     "mai_4_thanh_cong": {
         charName: "MAI (Kết Quả Màn 4)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "victory", // 👉 Chiến thắng nụ cười tự tin
+        charEmotion: "victory",
         bgTheme: "border-emerald-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - SỰ CHUYÊN NGHIỆP TỎA SÁNG",
+        resultTitle: "THÀNH CÔNG - BẢN LĨNH VÀ CHU ĐÁO",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_1_Scene_8.webp",
-        story: "Câu trả lời thông minh, vừa bảo vệ được thành quả cá nhân, vừa không gây mất trật tự lớp. Cô giáo đánh giá rất cao bản in của Mai. Nhóm của My tự thấy bẽ mặt vì trò trẻ con đê hèn của mình. Mai đạt điểm cao nhất lớp!",
-        choices: [{ text: "➔ Chuyển sang Màn 5: Miệt thị Ngoại hình", nextScene: "mai_man_5" }]
+        story: "Cách ứng xử lịch sự, có chuẩn bị sẵn bản in và minh chứng gửi email của Mai được cô giáo đánh giá rất cao. Mai nhận được điểm số xứng đáng, đồng thời cô giáo cũng nghiêm khắc nhắc nhở My về tinh thần tôn trọng thành viên khi làm việc nhóm!",
+        choices: [{ text: "➔ Chuyển sang Màn 5: Ứng phó trêu chọc ngoại hình", nextScene: "mai_man_5" }]
     },
 
     // ------------------------------------------
-    // MÀN 5: BODY SHAMING (MIỆT THỊ NGOẠI HÌNH)
+    // MÀN 5: BODY SHAMING (TRÊU CHỌC NGOẠI HÌNH)
     // ------------------------------------------
     "mai_man_5": {
-        charName: "MAI (Cảnh 5: Bức Ảnh Chế Giễu)",
+        charName: "MAI (Cảnh 5: Trò Đùa Quá Trớn)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Mai có vóc dáng hơi tròn trịa. Gần đây, nhóm nam sinh hay gọi Mai là 'Bé Heo'. Đỉnh điểm là hôm nay, chúng in một bức hình ghép mặt Mai vào thân một con heo mập đang ăn cám, dán chình ình lên bảng đen.",
+        story: "Mai có vóc dáng hơi mũm mĩm. Gần đây, một vài bạn nam trong lớp hay đặt biệt danh trêu chọc ngoại hình của Mai. Sáng nay vào lớp, Mai thấy trên góc bảng phụ có dán một tờ giấy vẽ hình minh họa kèm biệt danh trêu chọc mình.",
         choices: [
-            { text: "👉 Khóc lén lút, vội vàng xé bức ảnh vứt đi rồi giả vờ như không có gì.", nextScene: "mai_5_sai_a" },
-            { text: "👉 Lấy bút đỏ vẽ bậy bạ lên mặt mấy đứa con trai để trả thù.", nextScene: "mai_5_sai_b" },
-            { text: "👉 Khoan gỡ vội, lấy điện thoại chụp lại tấm ảnh trên bảng và ghi âm tiếng cợt nhả của bọn chúng.", nextScene: "mai_5_1" }
+            { text: "👉 Âm thầm gỡ tờ giấy vứt đi, tự buồn bã rồi nhịn ăn sáng dẫn đến mệt mỏi.", nextScene: "mai_5_sai_a" },
+            { text: "👉 Viết lại những lời lẽ chê bai ngoại hình các bạn nam đó lên bảng để trả đũa.", nextScene: "mai_5_sai_b" },
+            { text: "👉 Chụp ảnh lại tờ giấy trên bảng làm minh chứng, sau đó gỡ xuống và báo cho Cô chủ nhiệm.", nextScene: "mai_5_1" }
         ]
     },
     "mai_5_sai_a": {
-        charName: "MAI (Cảnh 5: Chịu đựng)",
+        charName: "MAI (Cảnh 5: Tự làm hại sức khỏe)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - NUỐT NƯỚC MẮT VÀO TRONG",
+        resultTitle: "CHƯA PHÙ HỢP - ẢNH HƯỞNG SỨC KHỎE BẢN THÂN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_9.webp",
-        story: "Sự đau khổ âm thầm của bạn chính là phần thưởng của kẻ bắt nạt. Việc vứt ảnh đi tiêu hủy luôn cả bằng chứng, khiến Mai ôm nỗi tự ti tột độ, dẫn đến việc nhịn ăn cực đoan gây suy nhược cơ thể.",
+        story: "Việc âm thầm chịu đựng và nhịn ăn tiêu cực chỉ làm ảnh hưởng xấu đến sức khỏe của Mai, trong khi các bạn trêu chọc vẫn chưa nhận thức được hành vi sai của mình. Hãy trân trọng cơ thể và nhờ thầy cô can thiệp.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_5", isUndo: true }]
     },
     "mai_5_sai_b": {
-        charName: "MAI (Cảnh 5: Lấy độc trị độc)",
+        charName: "MAI (Cảnh 5: Trả đũa tương tự)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Phẫn nộ vẽ bậy bạ trả đũa
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - TRỞ THÀNH KẺ XẤU",
+        resultTitle: "CHƯA PHÙ HỢP - LẶP LẠI HÀNH VI TRÊU CHỌC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Body shaming lại người khác không làm bạn đẹp hơn. Lớp học biến thành cái chợ chửi bới ngoại hình lẫn nhau. Hành vi này hoàn toàn làm mất đi sự tôn trọng của thầy cô dành cho bạn.",
+        story: "Dùng lời lẽ chê bai ngoại hình để đáp trả lại người khác khiến cả hai bên cùng vi phạm nội quy tôn trọng bạn bè và làm không khí lớp học thêm căng thẳng.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_5", isUndo: true }]
     },
 
-    // [MINI-GAME 4: HOLD - GỒNG TÂM LÝ GIỮ BÌNH TĨNH]
+    // [MINI-GAME 4: HOLD - GIỮ BÌNH TĨNH VÀ TỰ TIN]
     "mai_5_1": {
-        charName: "MAI (Cảnh 5.1: Đối Diện Đám Đông)",
+        charName: "MAI (Cảnh 5.1: Tiết Sinh Hoạt Chuyên Đề)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Suy tính cách lật ngược bài thuyết trình
+        charEmotion: "think",
         sfx: "sfx_heartbeat",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Hôm sau có tiết thuyết trình môn Giáo dục Công dân chủ đề 'Tôn trọng người khác'. Lên bục giảng, Mai bất ngờ chiếu chính bức ảnh con heo ghép mặt mình lên màn hình lớn. Cả lớp ồ lên, cười khúc khích.",
+        story: "Sau khi tiếp nhận phản ánh của Mai, cô giáo đã kết hợp lồng ghép chuyên đề 'Tôn trọng sự khác biệt' vào tiết Giáo dục Công dân hôm sau và khuyến khích Mai lên chia sẻ góc nhìn. Khi Mai bước lên bục giảng, nhóm bạn nam ở dưới vẫn còn xì xào bàn tán.",
         
         minigame: {
             type: "hold",
             duration: 7,
+            target: 100,
             title: "GIỮ BÌNH TĨNH",
-            description: "Nhấn GIỮ CHẶT nút hành động để gồng thanh tâm lý lên 100%, kiên cường vượt qua tiếng cười cợt của lớp!",
+            description: "Nhấn GIỮ CHẶT nút hành động để điều hòa nhịp thở lên 100%, giữ vững sự tự tin trước khi bắt đầu bài chia sẻ!",
             successScene: "mai_5_2",
             failScene: "mai_5_1_sai_a"
         },
 
         choices: [
-            { text: "👉 Xấu hổ quá, giọng run rẩy rồi òa khóc chạy xuống chỗ.", nextScene: "mai_5_1_sai_a" },
-            { text: "👉 Đập bàn quát lớn: 'Bọn mày im hết đi, có gì đáng cười hả lũ vô học?'.", nextScene: "mai_5_1_sai_b" },
-            { text: "👉 Mỉm cười, chờ lớp cười xong rồi rành rọt nói: 'Đây là tác phẩm mình nhận được hôm qua. Các bạn thấy hài hước đúng không?'.", nextScene: "mai_5_2" }
+            { text: "👉 Mất tự tin, xin phép cô bỏ dở phần trình bày để đi về chỗ ngồi.", nextScene: "mai_5_1_sai_a" },
+            { text: "👉 Nóng giận đập tay xuống bàn, lớn tiếng trách mắng các bạn đang xì xào ở dưới.", nextScene: "mai_5_1_sai_b" },
+            { text: "👉 Hít thở sâu, giữ phong thái đĩnh đạc và bắt đầu bài thuyết trình về tác hại của việc miệt thị ngoại hình.", nextScene: "mai_5_2" }
         ]
     },
     "mai_5_1_sai_a": {
-        charName: "MAI (Cảnh 5.1: Sụp đổ)",
+        charName: "MAI (Cảnh 5.1: Bỏ lỡ cơ hội)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - ĐÁNH MẤT SỰ TỰ TIN",
+        resultTitle: "ĐÁNG TIẾC - CHƯA THỂ HIỆN ĐƯỢC TIẾNG NÓI",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Cú vấp ngã tâm lý khiến Mai không thể hoàn thành bài thi. Đám đông vô tâm tiếp tục coi Mai là trò tiêu khiển yếu ớt.",
+        story: "Sự e ngại làm Mai bỏ lỡ cơ hội tốt để nói lên suy nghĩ chính đáng của mình dưới sự đồng hành của cô giáo. Hãy hít thở sâu và tin tưởng vào sự chuẩn bị của bản thân nhé.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_5_1", isUndo: true }]
     },
     "mai_5_1_sai_b": {
-        charName: "MAI (Cảnh 5.1: Kích động)",
+        charName: "MAI (Cảnh 5.1: Mất kiểm soát cảm xúc)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Đập bàn quát tháo phẫn nộ
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - PHÁ HOẠI TIẾT HỌC",
+        resultTitle: "CHƯA PHÙ HỢP - LÀM GIÁN ĐOẠN TIẾT HỌC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Sự tức giận đã phá hỏng bài thuyết trình. Việc chửi thề trên bục giảng trước mặt giáo viên khiến Mai bị mời ra ngoài và nhận hạnh kiểm kém.",
+        story: "Việc lớn tiếng quát tháo trên bục giảng làm mất đi tính thuyết phục của bài chia sẻ. Sự điềm tĩnh và lập luận rõ ràng luôn có sức mạnh cảm hóa lớn hơn sự tức giận.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_5_1", isUndo: true }]
     },
 
     "mai_5_2": {
-        charName: "MAI (Cảnh 5.2: Phản Đòn Bằng Trí Tuệ)",
+        charName: "MAI (Cảnh 5.2: Lan Tỏa Thông Điệp)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "normal",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Sự bình tĩnh kỳ lạ của Mai khiến cả lớp im bặt, ngơ ngác. Không gian chùng xuống.",
+        story: "Phong thái bình tĩnh và tự tin của Mai khiến cả lớp dần im lặng lắng nghe. Không khí lớp học trở nên nghiêm túc hơn.",
         choices: [
-            { text: "👉 Chuyển sang than thở: 'Tại vì mình xấu nên luôn bị xã hội chà đạp...'.", nextScene: "mai_5_2_sai_a" },
-            { text: "👉 Chỉ thẳng mặt thằng đã ghép ảnh: 'Thằng Tuấn kia, mày đứng lên xin lỗi tao ngay!'.", nextScene: "mai_5_2_sai_b" },
-            { text: "👉 Tiếp tục thuyết trình: 'Nhưng đằng sau nụ cười này là tội danh Làm nhục người khác theo Điều 155 Bộ luật Hình sự. Body shaming không phải là một trò đùa'.", nextScene: "mai_5_3" }
+            { text: "👉 Chuyển sang tự trách bản thân về ngoại hình để mong các bạn thương cảm.", nextScene: "mai_5_2_sai_a" },
+            { text: "👉 Chỉ đích danh bạn Tuấn giữa lớp và tự ý yêu cầu bạn phải chịu kỷ luật ngay.", nextScene: "mai_5_2_sai_b" },
+            { text: "👉 Phân tích rõ: 'Việc lấy ngoại hình người khác ra trêu chọc gây tổn thương tâm lý nặng nề và vi phạm nội quy học đường cũng như quy định pháp luật về bảo vệ danh dự cá nhân'.", nextScene: "mai_5_3" }
         ]
     },
     "mai_5_2_sai_a": {
-        charName: "MAI (Cảnh 5.2: Bi lụy)",
+        charName: "MAI (Cảnh 5.2: Tự ti)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - TỰ HẠ THẤP BẢN THÂN",
+        resultTitle: "CHƯA PHÙ HỢP - CẦN Tôn TRỌNG GIÁ TRỊ BẢN THÂN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_9.webp",
-        story: "Đừng bao giờ xin sự thương hại từ những kẻ bắt nạt. Việc tự chê bai bản thân chỉ khiến giá trị của bạn tiếp tục lao dốc.",
+        story: "Mỗi người đều có nét đẹp và giá trị riêng. Bạn không có lỗi gì về ngoại hình của mình nên không cần phải tự trách bản thân trước mặt người khác.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_5_2", isUndo: true }]
     },
     "mai_5_2_sai_b": {
-        charName: "MAI (Cảnh 5.2: Công kích)",
+        charName: "MAI (Cảnh 5.2: Công kích cá nhân)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Chỉ thẳng mặt quát tháo
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - LẠC ĐỀ MÔN HỌC",
+        resultTitle: "CHƯA PHÙ HỢP - BIẾN BÀI HỌC THÀNH TRANH CÃI",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Biến bục giảng thành nơi đòi nợ cá nhân làm mất đi sự tôn nghiêm của tiết học. Bạn đã để cảm xúc chi phối hoàn toàn lý trí.",
+        story: "Việc công kích đích danh trong lúc thuyết trình dễ kích động tâm lý chống đối của bạn học. Phần xử lý vi phạm cụ thể đã có cô giáo chủ nhiệm đảm nhận sau khi nhận bằng chứng của bạn.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_5_2", isUndo: true }]
     },
 
     "mai_5_3": {
-        charName: "MAI (Cảnh 5.3: Lời Cảnh Tỉnh)",
+        charName: "MAI (Cảnh 5.3: Thông Điệp Cốt Lõi)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Ánh mắt sắc lẹm, dứt khoát dằn mặt kẻ xúc phạm
+        charEmotion: "think",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Tuấn (đứa ghép ảnh) tái mặt tột độ, đứng lên ấp úng cãi cùn: 'Làm gì căng thế, tao giỡn xíu thôi mà, có làm gì mày đâu'.",
+        story: "Nghe xong phần trình bày và lời nhắc nhở nghiêm khắc của cô giáo, Tuấn (bạn đã vẽ hình trêu chọc) đứng dậy ấp úng phân trần: 'Thưa cô và các bạn, lúc đó mình chỉ nghĩ là đùa cho vui thôi chứ không cố ý làm bạn buồn'.",
         choices: [
-            { text: "👉 'Giỡn cái đầu mày, tao gọi công an bắt mày!'.", nextScene: "mai_5_3_sai_a" },
-            { text: "👉 Quay sang cầu cứu Cô giáo: 'Cô ơi bạn ấy còn cãi kìa, cô phạt bạn ấy đi'.", nextScene: "mai_5_3_sai_b" },
-            { text: "👉 Ánh mắt sắc lẹm, đáp trả: 'Ranh giới giữa ĐÙA và VÔ VĂN HÓA nằm ở sự đồng thuận. Mình không thấy vui, nên nó là bạo lực!'.", nextScene: "mai_5_thanh_cong" }
+            { text: "👉 Đáp trả gay gắt bằng lời lẽ thiếu lịch sự trước mặt cô giáo và cả lớp.", nextScene: "mai_5_3_sai_a" },
+            { text: "👉 Im lặng không nói rõ ranh giới của mình để các bạn hiểu.", nextScene: "mai_5_3_sai_b" },
+            { text: "👉 Điềm đạm chia sẻ: 'Một trò đùa chỉ thực sự vui khi tất cả mọi người cùng thấy thoải mái. Khi người khác cảm thấy tổn thương, chúng ta cần dừng lại và tôn trọng nhau'.", nextScene: "mai_5_thanh_cong" }
         ]
     },
     "mai_5_3_sai_a": {
-        charName: "MAI (Cảnh 5.3: Đe dọa rỗng)",
+        charName: "MAI (Cảnh 5.3: Lời lẽ gay gắt)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Chửi thề đe dọa kém sang
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - NGÔN TỪ KÉM SANG",
+        resultTitle: "CHƯA PHÙ HỢP - LÀM GIẢM GIÁ TRỊ BÀI CHIA SẺ",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_7.webp",
-        story: "Việc chửi bậy và đe dọa không thực tế làm mất đi toàn bộ khí chất và sự trưởng thành mà Mai vừa cất công xây dựng.",
+        story: "Khi bạn học đã bắt đầu nhận ra lỗi, việc dùng ngôn từ gay gắt để mắng lại sẽ làm mất đi ý nghĩa giáo dục và sự chín chắn mà Mai vừa thể hiện.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_5_3", isUndo: true }]
     },
     "mai_5_3_sai_b": {
-        charName: "MAI (Cảnh 5.3: Dựa dẫm)",
+        charName: "MAI (Cảnh 5.3: Chưa rõ thông điệp)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - ĐÁNH MẤT UY LỰC",
+        resultTitle: "CHƯA TRỌN VẸN - CẦN XÁC LẬP RANH GIỚI TÔN TRỌNG",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Hãy tự kết thúc trận chiến mà mình làm chủ. Việc vội vàng núp bóng giáo viên khiến sức mạnh phản biện của Mai giảm sút trầm trọng.",
+        story: "Đây là thời điểm rất tốt để Mai khẳng định ranh giới giữa 'trêu đùa vô tư' và 'làm tổn thương người khác', giúp cả lớp rút ra bài học chung sâu sắc hơn.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_5_3", isUndo: true }]
     },
     "mai_5_thanh_cong": {
         charName: "MAI (Kết Quả Màn 5)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "victory", // 👉 Nụ cười kiêu hãnh chiến thắng
+        charEmotion: "victory",
         bgTheme: "border-emerald-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - SỨC MẠNH CỦA TRI THỨC",
+        resultTitle: "THÀNH CÔNG - TỰ TIN XÁC LẬP RANH GIỚI",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_1_Scene_10.webp",
-        story: "Cả lớp vỗ tay rầm rộ. Tuấn xấu hổ cúi gầm mặt không dám nói thêm lời nào. Cô giáo cho Mai 10 điểm tuyệt đối vì phần liên hệ thực tế xuất sắc. Khi bạn trân trọng bản thân, người khác tự khắc phải học cách tôn trọng bạn!",
-        choices: [{ text: "➔ Chuyển sang Màn 6: Bẫy Vu Khống", nextScene: "mai_man_6" }]
+        story: "Cả lớp vỗ tay đồng tình với chia sẻ văn minh, sâu sắc của Mai. Dưới sự hướng dẫn của cô giáo, Tuấn và nhóm bạn đã nhận lỗi và chân thành xin lỗi Mai. Sự tự tin cùng sự đồng hành của giáo viên đã giúp hóa giải định kiến một cách tích cực!",
+        choices: [{ text: "➔ Chuyển sang Màn 6: Ứng phó hiểu lầm mất đồ", nextScene: "mai_man_6" }]
     },
 
     // ------------------------------------------
     // MÀN 6: VU KHỐNG ĂN CẮP (GÀI BẪY)
     // ------------------------------------------
     "mai_man_6": {
-        charName: "MAI (Cảnh 6: Hiện Trường Bị Cài Cắm)",
+        charName: "MAI (Cảnh 6: Hiểu Lầm Sau Giờ Thể Dục)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "worried",
         sfx: "sfx_heartbeat",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Hết giờ Thể dục, cả lớp lên phòng. Một con bé hotgirl la toáng lên: 'Mất cái iPhone 15 Promax rồi!'. Nó cùng đám bạn lao thẳng xuống chỗ Mai: 'Hồi nãy tao thấy Mai lảng vảng ở đây. Lục cặp nó nhanh!'.",
+        story: "Hết giờ Thể dục, cả lớp quay lại phòng học. Một bạn nữ hô lớn: 'Mình bị mất điện thoại rồi!'. Nhóm bạn đó đi thẳng xuống bàn của Mai và lớn tiếng: 'Lúc nãy thấy Mai lên lớp lấy bình nước, mở balo ra cho tụi này kiểm tra ngay!'.",
         choices: [
-            { text: "👉 Sợ quá nên tự mở toang balo ra để chứng minh sự trong sạch.", nextScene: "mai_6_sai_a" },
-            { text: "👉 Giằng co, chửi bới không cho đứa nào đụng vào cặp mình.", nextScene: "mai_6_sai_b" },
-            { text: "👉 Nắm chặt quai cặp, lùi lại và dõng dạc nói: 'Các cậu không có quyền khám cặp mình. Hãy mời Cô Giám thị lên đây'.", nextScene: "mai_6_1" }
+            { text: "👉 Lo lắng quá nên tự mở balo cho nhóm bạn tự ý lục soát đồ đạc.", nextScene: "mai_6_sai_a" },
+            { text: "👉 Xô đẩy, cãi vã kịch liệt với nhóm bạn ngay tại chỗ.", nextScene: "mai_6_sai_b" },
+            { text: "👉 Giữ khoảng cách an toàn và nói rõ: 'Các bạn không được tự ý lục đồ cá nhân. Hãy báo thầy Giám thị và cô chủ nhiệm lên giải quyết theo đúng quy định'.", nextScene: "mai_6_1" }
         ]
     },
     "mai_6_sai_a": {
-        charName: "MAI (Cảnh 6: Mắc bẫy)",
+        charName: "MAI (Cảnh 6: Thiếu sự giám sát)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - SẬP KẾ ĐIỆU HỔ LY SƠN",
+        resultTitle: "CHƯA AN TOÀN - THIẾU NGƯỜI LỚN CHỨNG KIẾN",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Vừa mở cặp ra, chiếc iPhone 15 rơi ngay xuống đất. Mai chết đứng. Cả lớp ồ lên chỉ trích. Bằng chứng rành rành khiến Mai không thể cãi được lời nào.",
+        story: "Khi mở cặp mà không có sự chứng kiến và giám sát của giáo viên, chiếc điện thoại bị ai đó lén bỏ vào từ trước rơi ra ngoài, khiến đám đông ồn ào quy chụp và Mai rất khó giải thích ngay lúc đó.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_6", isUndo: true }]
     },
     "mai_6_sai_b": {
-        charName: "MAI (Cảnh 6: Kích động)",
+        charName: "MAI (Cảnh 6: Xô xát mất trật tự)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Giằng co cãi bới kích động
+        charEmotion: "angry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - TÌNH NGAY LÝ GIAN",
+        resultTitle: "CHƯA PHÙ HỢP - DỄ GÂY HIỂU LẦM",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Sự giằng co hoảng loạn bị đám đông quy chụp là 'Có tật giật mình nên mới không dám cho khám cặp'. Mai rơi vào thế bị động và mất hình ảnh tồi tệ.",
+        story: "Việc giằng co, to tiếng khi chưa có mặt thầy cô làm tình hình lớp học hỗn loạn và dễ khiến các bạn xung quanh hiểu lầm. Hãy luôn yêu cầu sự có mặt của giáo viên trong các vụ việc mất đồ.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_6", isUndo: true }]
     },
 
-    // [MINI-GAME 5: QTE - PHẢN XẠ SINH TỬ KHÔNG CHẠM VÂN TAY]
+    // [MINI-GAME 5: QTE - GIỮ NGUYÊN HIỆN TRƯỜNG CHỜ GIÁO VIÊN]
     "mai_6_1": {
-        charName: "MAI (Cảnh 6.1: Khủng Hoảng Tâm Lý)",
+        charName: "MAI (Cảnh 6.1: Giữ Nguyên Hiện Trường)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Nhảy bén phản xạ tránh chạm tay vào iPhone
+        charEmotion: "think",
         sfx: "sfx_heartbeat",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Dù Mai nói vậy, bọn nó vẫn xông vào giật mạnh balo. Khóa kéo đứt tung, đồ đạc rơi vãi tung tóe, và CÁI IPHONE RƠI RA THẬT. Bọn nó hét lên: 'Đấy! Rõ ràng ăn trộm nhé!'.",
+        story: "Dù Mai đã yêu cầu chờ thầy cô, một bạn vẫn cố tình kéo mạnh làm chiếc balo trên bàn rơi xuống đất. Khóa kéo bung ra và chiếc điện thoại bị mất bất ngờ trượt ra ngoài sàn lớp học. Cả lớp xôn xao bàn tán.",
         
         minigame: {
             type: "qte",
             duration: 2.5,
-            title: "PHẢN XẠ SINH TỬ",
-            description: "Chiếc iPhone rơi ra khỏi cặp! Phản xạ chớp nhoáng bấm ngay vào hành động AN TOÀN NHẤT!",
+            title: "BẢO VỆ HIỆN TRƯỜNG",
+            description: "Chiếc điện thoại rơi ra khỏi cặp! Phản xạ nhanh bấm ngay vào hành động ĐÚNG QUY TRÌNH NHẤT để chờ thầy cô xác minh!",
             qteOptions: [
-              { text: "NHẶT LÊN ĐƯA TRẢ NÓ", correct: false },
-              { text: "LÙI LẠI (KHÔNG CHẠM TAY VÀO)", correct: true },
-              { text: "HOẢNG SỢ BỎ CHẠY", correct: false }
+              { text: "VỘI VÀNG NHẶT LÊN ĐƯA CHO BẠN", correct: false },
+              { text: "LÙI LẠI GIỮ NGUYÊN HIỆN TRƯỜNG CHỜ THẦY CÔ", correct: true },
+              { text: "HOẢNG SỢ CHẠY RA KHỎI LỚP", correct: false }
             ],
             successScene: "mai_6_2",
             failScene: "mai_6_1_sai_b"
         },
 
         choices: [
-            { text: "👉 Hoảng sợ tột độ, bỏ chạy khỏi lớp học.", nextScene: "mai_6_1_sai_a" },
-            { text: "👉 Vội vàng nhặt cái iPhone lên đưa lại cho bọn nó: 'Mình không lấy thật mà'.", nextScene: "mai_6_1_sai_b" },
-            { text: "👉 Lùi lại, tuyệt đối không chạm tay vào cái điện thoại đang nằm trên sàn.", nextScene: "mai_6_2" }
+            { text: "👉 Quá hoảng loạn nên tự ý chạy ra khỏi lớp học.", nextScene: "mai_6_1_sai_a" },
+            { text: "👉 Vội vàng cầm chiếc điện thoại lên để giải thích với đám đông.", nextScene: "mai_6_1_sai_b" },
+            { text: "👉 Lùi lại giữ nguyên vị trí đồ vật trên sàn và yêu cầu lớp trưởng đi mời thầy Giám thị lên ngay.", nextScene: "mai_6_2" }
         ]
     },
     "mai_6_1_sai_a": {
-        charName: "MAI (Cảnh 6.1: Bỏ trốn)",
+        charName: "MAI (Cảnh 6.1: Rời khỏi lớp)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - NGẦM NHẬN TỘI",
+        resultTitle: "CHƯA PHÙ HỢP - GÂY BẤT LỢI KHI XÁC MINH",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Chạy trốn được hiểu là ngầm thừa nhận tội lỗi. Hành động này tước đi mọi cơ hội minh hoan sau này của bạn.",
+        story: "Việc bỏ chạy khỏi lớp học lúc này khiến mọi người càng thêm hiểu lầm và làm Mai mất cơ hội trực tiếp trình bày sự việc với thầy Giám thị.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_6_1", isUndo: true }]
     },
     "mai_6_1_sai_b": {
-        charName: "MAI (Cảnh 6.1: Dấu vân tay)",
+        charName: "MAI (Cảnh 6.1: Làm xáo trộn hiện trường)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - HỦY HOẠI HIỆN TRƯỜNG",
+        resultTitle: "CHƯA HỢP LÝ - XÁO TRỘN HIỆN TRƯỜNG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Sai lầm chết người! Vừa chạm tay vào, dấu vân tay của Mai đã in đầy lên chiếc điện thoại. Bây giờ thì Công an cũng không thể cứu được bạn khỏi tội ăn cắp.",
+        story: "Việc vội vàng cầm chiếc điện thoại lên giữa lúc đám đông đang kích động dễ dẫn đến giằng co làm hỏng tài sản và gây khó khăn cho thầy cô khi làm rõ nguyên nhân.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_6_1", isUndo: true }]
     },
 
     "mai_6_2": {
-        charName: "MAI (Cảnh 6.2: Đối Chất Với Giáo Viên)",
+        charName: "MAI (Cảnh 6.2: Trình Bày Với Giáo Viên)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "normal",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Giám thị bước vào. Đám bạn nhao nhao: 'Thầy ơi bắt được quả tang Mai ăn cắp điện thoại!'. Thầy cau mày nhìn Mai nghiêm khắc.",
+        story: "Thầy Giám thị bước vào lớp và yêu cầu mọi người giữ trật tự. Nhóm bạn kia liền nói: 'Thưa thầy, điện thoại bị mất rơi từ trong cặp của bạn Mai ra ạ!'. Thầy Giám thị quay sang nhìn Mai để lắng nghe ý kiến.",
         choices: [
-            { text: "👉 Gào khóc nức nở: 'Em bị oan, nó tự nhét vào cặp em thầy ơi!'.", nextScene: "mai_6_2_sai_a" },
-            { text: "👉 Đổ tội ngược lại: 'Chắc tụi nó muốn hại em nên tự bỏ vào đó'.", nextScene: "mai_6_2_sai_b" },
-            { text: "👉 Chỉ vào chiếc điện thoại trên sàn: 'Thưa thầy, em yêu cầu mời Công an đến lấy dấu vân tay trên máy. Nếu em ăn cắp, chắc chắn sẽ có vân tay của em'.", nextScene: "mai_6_3" }
+            { text: "👉 Chỉ biết khóc nức nở mà không trình bày được các mốc thời gian của mình.", nextScene: "mai_6_2_sai_a" },
+            { text: "👉 Nóng nảy chỉ trích lại cả nhóm bạn mà không đưa ra đề xuất xác minh cụ thể.", nextScene: "mai_6_2_sai_b" },
+            { text: "👉 Bình tĩnh thưa với thầy: 'Thưa thầy, em không hề cầm chiếc máy này. Xin thầy kiểm tra camera lớp học trong giờ Thể dục để xem ai đã đến gần bàn của em ạ'.", nextScene: "mai_6_3" }
         ]
     },
     "mai_6_2_sai_a": {
-        charName: "MAI (Cảnh 6.2: Yếu đuối)",
+        charName: "MAI (Cảnh 6.2: Lúng túng)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - NƯỚC MẮT KHÔNG THAY ĐƯỢC BẰNG CHỨNG",
+        resultTitle: "CHƯA HIỆU QUẢ - CẦN CUNG CẤP THÔNG TIN RÕ RÀNG",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Sự khóc lóc trong lúc dầu sôi lửa bỏng không thuyết phục được ai. Thầy Giám thị vẫn phải lập biên bản đình chỉ học tập chờ điều tra.",
+        story: "Nếu chỉ khóc mà không trình bày rõ các chi tiết và yêu cầu kiểm tra camera, thầy Giám thị sẽ mất nhiều thời gian hơn để tìm ra manh mối minh oan cho bạn.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_6_2", isUndo: true }]
     },
     "mai_6_2_sai_b": {
-        charName: "MAI (Cảnh 6.2: Vu khống ngược)",
+        charName: "MAI (Cảnh 6.2: Tranh cãi thiếu căn cứ)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Cãi bới đổ lỗi vội vàng
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - THIẾU LOGIC TRẦM TRỌNG",
+        resultTitle: "CHƯA PHÙ HỢP - CẦN DỰA TRÊN XÁC MINH THỰC TẾ",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Cãi lý khi không có cơ sở chỉ làm mọi người thấy bạn đang 'cùn'. Tụi nó vặn lại: 'Tụi tao điên à đem iPhone 15 đi hại mày?'. Mai hoàn toàn thất thế.",
+        story: "Việc cãi vã qua lại giữa các học sinh không giúp làm sáng tỏ sự thật. Đề nghị thầy Giám thị trích xuất hệ thống camera và kiểm tra lịch sử ra vào lớp là cách làm khách quan nhất.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_6_2", isUndo: true }]
     },
 
     "mai_6_3": {
-        charName: "MAI (Cảnh 6.3: Đòn Chốt Hạ)",
+        charName: "MAI (Cảnh 6.3: Làm Rõ Minh Bạch)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Tư duy pháp luật sắc bén dồn ép đối phương
+        charEmotion: "think",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Nghe đến từ 'Công an lấy dấu vân tay', đứa bày mưu bắt đầu run rẩy, lắp bắp: 'Thôi thầy... chắc bạn Mai trót dại, em xin lại máy không truy cứu nữa đâu ạ'.",
+        story: "Nghe thầy Giám thị đồng ý đưa sự việc lên văn phòng để trích xuất camera góc lớp và mời phụ huynh làm việc, bạn học sinh bày trò gài bẫy bắt đầu lo lắng, ấp úng nói: 'Dạ thôi thầy ơi... chắc lúc nãy em để quên nhầm vào cặp bạn Mai, em xin nhận lại máy không kiện cáo gì nữa đâu ạ'.",
         choices: [
-            { text: "👉 Đồng ý cho qua chuyện vì cũng sợ rắc rối dính dáng tới Công an.", nextScene: "mai_6_3_sai_a" },
-            { text: "👉 Cười khẩy: 'Sợ rồi à? Biết ngay là tụi mày xạo mà'.", nextScene: "mai_6_3_sai_b" },
-            { text: "👉 Kiên quyết: 'Không được! Việc vu khống ăn cắp là xúc phạm danh dự. Em đồng ý làm lớn chuyện này để chứng minh sự trong sạch'.", nextScene: "mai_6_thanh_cong" }
+            { text: "👉 Đồng ý bỏ qua ngay tại chỗ mà không cần thầy Giám thị làm rõ trước lớp.", nextScene: "mai_6_3_sai_a" },
+            { text: "👉 Dùng lời lẽ mỉa mai, chế giễu lại bạn đó trước mặt thầy Giám thị.", nextScene: "mai_6_3_sai_b" },
+            { text: "👉 Lễ phép đề nghị thầy Giám thị vẫn lập biên bản làm rõ sự việc để trả lại sự trong sạch cho mình trước tập thể lớp.", nextScene: "mai_6_thanh_cong" }
         ]
     },
     "mai_6_3_sai_a": {
-        charName: "MAI (Cảnh 6.3: Cả nể)",
+        charName: "MAI (Cảnh 6.3: Chưa làm rõ hiểu lầm)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - BỎ QUA CƠ HỘI VÀNG",
+        resultTitle: "CHƯA TRIỆT ĐỂ - DỄ ĐỂ LẠI TIN ĐỒN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Sự nhân nhượng của bạn khiến sự việc kết thúc lửng lơ. Dù không bị phạt, cả trường vẫn đồn đại Mai là đứa ăn cắp được tha tội.",
+        story: "Nếu sự việc dừng lại một cách mập mờ, nhiều bạn trong lớp vẫn có thể hiểu lầm về sự trung thực của Mai. Việc nhờ thầy cô xác minh rõ ràng là cần thiết để bảo vệ danh dự cá nhân.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_6_3", isUndo: true }]
     },
     "mai_6_3_sai_b": {
-        charName: "MAI (Cảnh 6.3: Kêu ngạo)",
+        charName: "MAI (Cảnh 6.3: Thái độ thiếu kiềm chế)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Cười khẩy khiêu khích
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - MẤT ĐIỂM TRONG MẮT THẦY CÔ",
+        resultTitle: "CHƯA PHÙ HỢP - CẦN GIỮ THÁI ĐỘ ĐÚNG MỰC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_7.webp",
-        story: "Cười khẩy và dùng từ ngữ thô tục khiến Thầy Giám thị ác cảm. Kẻ thù tuy sợ nhưng sẽ tìm cách đâm sau lưng bạn thâm độc hơn vào lần sau.",
+        story: "Dùng lời lẽ chế giễu trước mặt thầy giáo làm giảm đi hình ảnh lịch sự của Mai. Hãy để thầy cô thực hiện quy trình xử lý kỷ luật đối với người làm sai.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_6_3", isUndo: true }]
     },
     "mai_6_thanh_cong": {
         charName: "MAI (Kết Quả Màn 6)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "victory", // 👉 Nụ cười kiên cường trong sạch
+        charEmotion: "victory",
         bgTheme: "border-emerald-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - SỰ TRONG SẠCH TUYỆT ĐỐI",
+        resultTitle: "THÀNH CÔNG - MINH BẠCH VÀ ĐÚNG QUY TRÌNH",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_1_Scene_12.webp",
-        story: "Thái độ cứng rắn và quyết tâm dùng pháp luật/khoa học làm bằng chứng của Mai đã bẻ gãy hoàn toàn âm mưu vu khống. Đám bạn sợ hãi khai nhận tự bỏ điện thoại vào cặp Mai. Sự thật được phơi bày rực rỡ!",
-        choices: [{ text: "➔ Chuyển sang Màn 7 (Cảnh Cuối): Cuộc Chiến Sống Còn", nextScene: "mai_man_7" }]
+        story: "Qua kiểm tra camera hành lang và làm việc với thầy Giám thị, nhóm bạn kia đã phải thừa nhận hành vi tự bỏ điện thoại vào cặp Mai để gây hiểu lầm. Sự bình tĩnh giữ nguyên hiện trường và tin tưởng vào sự phân xử của nhà trường đã giúp Mai bảo vệ trọn vẹn danh dự!",
+        choices: [{ text: "➔ Chuyển sang Màn 7 (Cảnh Cuối): Bảo vệ an toàn trên mạng", nextScene: "mai_man_7" }]
     },
 
     // ------------------------------------------
-    // MÀN 7: DEEPFAKE TỐNG TIỀN (TRẬN CHIẾN CUỐI CÙNG)
+    // MÀN 7: ẢNH CẮT GHÉP & ĐE DỌA TRÊN MẠNG (TRẬN CHIẾN CUỐI CÙNG)
     // ------------------------------------------
     "mai_man_7": {
-        charName: "MAI (Cảnh 7: Ám Ảnh Không Gian Mạng)",
+        charName: "MAI (Cảnh 7: Đe Dọa Từ Tài Khoản Lạ)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         sfx: "sfx_heartbeat",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Cay cú vì liên tục thất bại, nhóm bạo lực dở trò hèn hạ nhất. Chúng dùng AI ghép mặt Mai vào các bức ảnh nhạy cảm 18+. Chúng nhắn ẩn danh: 'Chuẩn bị 5 triệu, nếu không ngày mai cả trường và bố mẹ mày sẽ xem phim HD'.",
+        story: "Một tài khoản nặc danh bất ngờ gửi cho Mai bức ảnh khuôn mặt của Mai bị công cụ chỉnh sửa cắt ghép vào một hình ảnh phản cảm nhằm bôi nhọ danh dự. Kẻ ẩn danh đe dọa: 'Phải chuyển tiền theo yêu cầu, nếu không sẽ phát tán bức ảnh giả mạo này cho mọi người'.",
         choices: [
-            { text: "👉 Sợ hãi, nhắn tin van xin chúng đừng gửi rồi tính chuyện bán xe đạp lấy tiền.", nextScene: "mai_7_sai_a" },
-            { text: "👉 Hoảng loạn, có ý định uống thuốc ngủ để kết thúc mọi đau khổ.", nextScene: "mai_7_sai_b" },
-            { text: "👉 Chạy ngay vào phòng, đưa toàn bộ tin nhắn tống tiền cho Bố Mẹ xem và xin giúp đỡ.", nextScene: "mai_7_1" }
+            { text: "👉 Sợ hãi làm theo yêu cầu, tự tìm cách gom tiền chuyển cho tài khoản lạ.", nextScene: "mai_7_sai_a" },
+            { text: "👉 Hoảng loạn khóa kín cửa phòng, tắt điện thoại và tự chịu đựng một mình mà không dám nói với ai.", nextScene: "mai_7_sai_b" },
+            { text: "👉 Giữ nguyên tin nhắn làm bằng chứng, lập tức sang phòng báo cho Bố Mẹ biết toàn bộ sự việc để cùng giải quyết.", nextScene: "mai_7_1" }
         ]
     },
     "mai_7_sai_a": {
-        charName: "MAI (Cảnh 7: Thỏa hiệp)",
+        charName: "MAI (Cảnh 7: Thỏa hiệp với kẻ xấu)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - NÔ LỆ TÀI CHÍNH",
+        resultTitle: "CHƯA AN TOÀN - KHÔNG THỂ TỰ GIẢI QUYẾT BẰNG TIỀN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_3.webp",
-        story: "Bọn tội phạm mạng không bao giờ giữ lời hứa. Sau khi lấy 5 triệu, chúng tiếp tục tống tiền 10 triệu, 20 triệu. Mai rơi vào hố sâu nợ nần và tuyệt vọng.",
+        story: "Việc tự ý chuyển tiền không làm kẻ xấu xóa ảnh mà còn khiến chúng tiếp tục uy hiếp nhiều lần hơn. Khi gặp sự cố đe dọa trên không gian mạng, học sinh tuyệt đối không tự thỏa hiệp mà cần báo ngay cho gia đình.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_man_7", isUndo: true }]
     },
     "mai_7_sai_b": {
-        charName: "MAI (Cảnh 7: Bế tắc)",
+        charName: "MAI (Cảnh 7: Cô lập bản thân)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - BI KỊCH ĐAU LÒNG KHÔNG THỂ VÃN HỒI",
+        resultTitle: "CẦN TÌM KIẾM SỰ HỖ TRỢ NGAY LẬP TỨC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Tự hại bản thân là quyết định đau đớn nhất. Bức ảnh là ảo, sự hèn hạ của bọn chúng là thật, cớ sao bạn phải trả giá bằng mạng sống vô giá của mình? Hãy thức tỉnh!",
-        choices: [{ text: "↺ Quay lại thời điểm sáng suốt nhất", nextScene: "mai_man_7", isUndo: true }]
+        story: "Bức ảnh cắt ghép là giả mạo và người làm ra nó mới là người vi phạm pháp luật, Mai hoàn toàn không có lỗi. Việc im lặng chịu đựng một mình chỉ làm bạn thêm lo âu. Hãy mở lòng chia sẻ với Bố Mẹ, Thầy Cô hoặc gọi Tổng đài 111 để được bảo vệ ngay nhé!",
+        choices: [{ text: "↺ Quay lại lựa chọn tìm người lớn hỗ trợ", nextScene: "mai_man_7", isUndo: true }]
     },
 
     "mai_7_1": {
-        charName: "MAI (Cảnh 7.1: Sóng Gió Gia Đình)",
+        charName: "MAI (Cảnh 7.1: Điểm Tựa Gia Đình)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Lý trí chỉ ra dấu vết lỗi AI trên ảnh
+        charEmotion: "think",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Bố mẹ sốc nặng khi thấy ảnh. Bọn chúng còn tinh vi dùng số lạ nhắn cho Bố Mai: 'Con gái ông bà sống buông thả thế à?'. Bố tức giận quát: 'Mày làm cái trò gì ở trường thế này hả Mai?'.",
+        story: "Khi mới nhìn thấy bức ảnh và tin nhắn từ số lạ gửi tới, Bố Mẹ Mai vô cùng bất ngờ và lo lắng hỏi: 'Chuyện này là thế nào hả con? Sao lại có những hình ảnh và tin nhắn như vậy?'.",
         choices: [
-            { text: "👉 Tức tưởi khóc to: 'Bố mẹ không tin con thì con đi chết cho rảnh nợ!'.", nextScene: "mai_7_1_sai_a" },
-            { text: "👉 Câm nín, cắm mặt xuống sàn chịu đòn roi vì nghĩ không giải thích được.", nextScene: "mai_7_1_sai_b" },
-            { text: "👉 Ôm lấy tay Mẹ, nói chắc nịch: 'Bố mẹ hãy nhìn kỹ góc viền bức ảnh, nó rành rành là AI cắt ghép. Con đang bị tống tiền!'.", nextScene: "mai_7_2" }
+            { text: "👉 Tủi thân bật khóc lớn tiếng và chạy về phòng đóng cửa lại, không giải thích rõ.", nextScene: "mai_7_1_sai_a" },
+            { text: "👉 Sợ bố mẹ mắng nên im lặng cúi đầu không dám nói rõ sự thật.", nextScene: "mai_7_1_sai_b" },
+            { text: "👉 Bình tĩnh nắm tay Mẹ và giải thích rõ: 'Bố mẹ nhìn kỹ các chi tiết bị làm mờ nhé, đây là ảnh bị kẻ xấu cắt ghép để đe dọa con. Con rất cần bố mẹ giúp đỡ!'.", nextScene: "mai_7_2" }
         ]
     },
     "mai_7_1_sai_a": {
-        charName: "MAI (Cảnh 7.1: Xung đột)",
+        charName: "MAI (Cảnh 7.1: Ngắt kết nối với bố mẹ)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Quát tháo bố mẹ kích động
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - ĐẨY LÙI YÊU THƯƠNG",
+        resultTitle: "CHƯA HIỆU QUẢ - CẦN BÌNH TĨNH GIẢI THÍCH",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Phản ứng chống đối khi Bố Mẹ đang sốc chỉ khiến mâu thuẫn gia đình leo thang. Bạn tự cắt đứt đường dây cứu viện duy nhất của đời mình.",
+        story: "Bố mẹ hỏi vì đang rất lo lắng cho sự an toàn của con. Việc bỏ về phòng đóng cửa khiến bố mẹ chưa hiểu rõ đầu đuôi sự việc để kịp thời bảo vệ Mai.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_7_1", isUndo: true }]
     },
     "mai_7_1_sai_b": {
-        charName: "MAI (Cảnh 7.1: Oan ức)",
+        charName: "MAI (Cảnh 7.1: Thiếu sự chia sẻ)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - SỰ CHỊU ĐỰNG VÔ LÝ",
+        resultTitle: "CHƯA HIỆU QUẢ - ĐỪNG NGẠI NÓI RÕ SỰ THẬT",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_5.webp",
-        story: "Sự im lặng của bạn khiến Bố Mẹ tin rằng bức ảnh là thật. Nỗi oan ức gặm nhấm tâm can và kẻ tống tiền vẫn cười hả hê.",
+        story: "Sự im lặng dễ làm bố mẹ hiểu lầm và mất thời gian xác minh. Hãy trình bày rõ rằng hình ảnh đó là sản phẩm cắt ghép để gia đình cùng đưa ra phương án xử lý nhanh nhất.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_7_1", isUndo: true }]
     },
 
-    // [MINI-GAME 6: HOLD - CÂU GIỜ TRUY VẾT IP TỘI PHẠM MẠNG]
+    // [MINI-GAME 6: HOLD - GIỮ BÌNH TĨNH LẬP HỒ SƠ TRÌNH BÁO]
     "mai_7_2": {
-        charName: "MAI (Cảnh 7.2: Kế Hoạch Bủa Lưới)",
+        charName: "MAI (Cảnh 7.2: Trình Báo Cơ Quan Chức Năng)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "think", // 👉 Tập trung cao độ câu giờ truy vết IP
+        charEmotion: "think",
         sfx: "sfx_heartbeat",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Bố Mẹ bình tĩnh lại, nhận ra sự thật và lập tức đưa Mai lên Công an An ninh mạng. Chú Công an hướng dẫn Mai phải nhắn tin 'câu giờ' với kẻ tống tiền để đội kỹ thuật dò theo dấu vết IP (vị trí mạng).",
+        story: "Bố Mẹ lập tức hiểu ra vấn đề, động viên Mai và đưa con đến trình báo tại cơ quan Công an, đồng thời thông báo cho Ban Giám Hiệu nhà trường. Cán bộ tiếp nhận hướng dẫn Mai và gia đình giữ nguyên trạng thái tài khoản, sao lưu toàn bộ đường dẫn (link) và lịch sử tin nhắn để bộ phận chuyên môn xác minh.",
         
         minigame: {
             type: "hold",
             duration: 6,
-            title: "CÂU GIỜ TRUY VẾT IP",
-            description: "Nhấn GIỮ CHẶT ngón tay không buông để giữ bình tĩnh nhắn tin câu giờ, hỗ trợ lực lượng An ninh mạng định vị chính xác vị trí kẻ tống tiền!",
+            target: 100,
+            title: "SAO LƯU HỒ SƠ SỐ",
+            description: "Nhấn GIỮ CHẶT nút hành động để hoàn tất trích xuất toàn bộ đường dẫn tài khoản và lịch sử tin nhắn bàn giao cho cơ quan chức năng!",
             successScene: "mai_7_3",
             failScene: "mai_7_2_sai_a"
         },
 
         choices: [
-            { text: "👉 Sợ quá, nói với chú Công an: 'Cháu không dám chat với nó đâu, chú tự làm đi'.", nextScene: "mai_7_2_sai_a" },
-            { text: "👉 Nhắn tin dằn mặt: 'Tao đang ở đồn Công an, tụi mày nộp mạng đi lũ ngu!'.", nextScene: "mai_7_2_sai_b" },
-            { text: "👉 Rep tin nhắn tỏ vẻ sợ hãi: 'Mình xin lỗi, mình sợ lắm. Mình chưa xoay kịp 5 triệu, hẹn gặp đưa tiền mặt được không?'.", nextScene: "mai_7_3" }
+            { text: "👉 Lo lắng quá nên tự tay xóa tài khoản và toàn bộ tin nhắn trước khi trích xuất dữ liệu.", nextScene: "mai_7_2_sai_a" },
+            { text: "👉 Tự ý nhắn tin khiêu khích lại kẻ ẩn danh trên mạng.", nextScene: "mai_7_2_sai_b" },
+            { text: "👉 Thực hiện đúng hướng dẫn: Bàn giao đầy đủ dữ liệu tin nhắn cho cơ quan chức năng và ngắt liên lạc với kẻ xấu.", nextScene: "mai_7_3" }
         ]
     },
     "mai_7_2_sai_a": {
-        charName: "MAI (Cảnh 7.2: Hèn nhát)",
+        charName: "MAI (Cảnh 7.2: Mất dữ liệu số)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - BỎ LỠ THỜI CƠ",
+        resultTitle: "CHƯA HIỆU QUẢ - LÀM MẤT DẤU VẾT ĐIỀU TRA",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Kẻ tống tiền rất cảnh giác, nếu thấy tin nhắn ngưng lại quá lâu, chúng sẽ xóa tài khoản ẩn danh và phát tán ảnh ra toàn trường.",
+        story: "Việc xóa tin nhắn và tài khoản quá sớm sẽ làm mất các thông tin kỹ thuật quan trọng giúp cơ quan chức năng xác minh danh tính người gửi.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_7_2", isUndo: true }]
     },
     "mai_7_2_sai_b": {
-        charName: "MAI (Cảnh 7.2: Kích động)",
+        charName: "MAI (Cảnh 7.2: Tự ý liên lạc)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Đe dọa bứt dây động rừng
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - RỨT DÂY ĐỘNG RỪNG",
+        resultTitle: "CHƯA PHÙ HỢP - CẢN TRỞ QUÁ TRÌNH XỬ LÝ",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_7.webp",
-        story: "Hành động dọa dẫm khiến bọn chúng hoảng sợ hủy sim, xóa nick và trốn biệt tích. Việc điều tra rơi vào ngõ cụt và nguy cơ ảnh bị lộ vẫn hiện hữu.",
+        story: "Tự ý nhắn tin đôi co với đối tượng ẩn danh có thể khiến chúng xóa dấu vết hoặc có hành động tiêu cực hơn. Hãy để người lớn và cơ quan có thẩm quyền xử lý hoàn toàn.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_7_2", isUndo: true }]
     },
 
     "mai_7_3": {
-        charName: "MAI (Cảnh 7.3: Kéo Lưới)",
+        charName: "MAI (Cảnh 7.3: Bảo Vệ An Toàn Tuyệt Đối)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "normal",
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
-        story: "Kẻ tống tiền cắn câu: 'Ok, 5h chiều nay ra bãi đất trống sau trường giao tiền, không có đủ thì liệu hồn'.",
+        story: "Trong lúc cơ quan chức năng và nhà trường đang phối hợp xác minh, tài khoản ẩn danh kia vẫn gửi thêm một tin nhắn yêu cầu Mai chiều nay phải tự ra khu vực cổng sau trường để nói chuyện riêng.",
         choices: [
-            { text: "👉 Lấy con dao rọc giấy bỏ vào túi quần rồi tự một mình ra bãi đất trống gặp chúng.", nextScene: "mai_7_3_sai_a" },
-            { text: "👉 Sợ hãi không dám ra chỗ hẹn, block số và vứt luôn điện thoại.", nextScene: "mai_7_3_sai_b" },
-            { text: "👉 Đưa luôn tin nhắn đó cho các chú Công an nghiệp vụ để dàn trận mai phục.", nextScene: "mai_7_thanh_cong" }
+            { text: "👉 Tự mình đi ra cổng sau trường gặp người đó để nói chuyện cho rõ.", nextScene: "mai_7_3_sai_a" },
+            { text: "👉 Giấu Bố Mẹ về tin nhắn hẹn gặp mới này vì sợ mọi người lo lắng thêm.", nextScene: "mai_7_3_sai_b" },
+            { text: "👉 Tuyệt đối không tự đi gặp, chuyển ngay tin nhắn mới này cho Bố Mẹ và cơ quan chức năng để người lớn trực tiếp xử lý.", nextScene: "mai_7_thanh_cong" }
         ]
     },
     "mai_7_3_sai_a": {
-        charName: "MAI (Cảnh 7.3: Mạo hiểm)",
+        charName: "MAI (Cảnh 7.3: Hành động nguy hiểm)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "angry", // 👉 Mạo hiểm cầm hung khí tự phán xét
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - BƯỚC ĐI TỬ THẦN",
+        resultTitle: "RẤT NGUY HIỂM - TUYỆT ĐỐI KHÔNG TỰ ĐI GẶP",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_1_Scene_13.webp",
-        story: "Tự mình đóng vai anh hùng trong đời thực là điều tồi tệ nhất. Bọn chúng đông và hung hãn, dao của bạn bị tước đi và bạn bị hành hung dã man.",
+        story: "Học sinh tuyệt đối không được tự mình đi đến điểm hẹn của kẻ đe dọa dưới bất kỳ hình thức nào. Sự an toàn của bản thân luôn phải đặt lên trên hết.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_7_3", isUndo: true }]
     },
     "mai_7_3_sai_b": {
-        charName: "MAI (Cảnh 7.3: Trốn tránh)",
+        charName: "MAI (Cảnh 7.3: Giấu thông tin mới)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_1.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - NỖI SỢ HÃI ÁM ẢNH",
+        resultTitle: "CHƯA HIỆU QUẢ - CẦN CẬP NHẬT CHO NGƯỜI LỚN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_1_Scene_11.webp",
-        story: "Vắng mặt tại điểm hẹn khiến chúng nổi điên phát tán mọi hình ảnh. Dù Công an đang vào cuộc, nhưng cú sốc tinh thần đối với bạn là không thể vãn hồi.",
+        story: "Mọi tin nhắn phát sinh từ đối tượng đe dọa đều là thông tin quan trọng giúp cơ quan chức năng nhanh chóng xác định và ngăn chặn hành vi sai trái. Đừng giấu Bố Mẹ bất kỳ chi tiết nào nhé.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "mai_7_3", isUndo: true }]
     },
     "mai_7_thanh_cong": {
         charName: "MAI (Kết Quả Cuối Cùng)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_1.webp",
-        charEmotion: "victory", // 👉 Chiến thắng cuối cùng tự hào và bản lĩnh
+        charEmotion: "victory",
         bgTheme: "border-emerald-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "CHIẾN THẮNG RỰC RỠ!",
+        resultTitle: "HOÀN THÀNH XUẤT SẮC - AN TOÀN VÀ VỮNG VÀNG!",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_1_Scene_14.webp",
-        story: "Lực lượng Công an mặc thường phục đã tóm gọn nhóm bắt nạt ngay lúc chúng nhận bọc tiền giả từ tay Mai. Hành vi ghép ảnh 18+ tống tiền bị khởi tố hình sự. Bạo lực học đường đã bị nhổ tận gốc bằng pháp luật và sự dũng cảm tuyệt vời của bạn!",
+        story: "Nhờ sự tin tưởng chia sẻ kịp thời với Bố Mẹ và cung cấp đầy đủ bằng chứng cho nhà trường cùng cơ quan chức năng, danh tính người tạo tài khoản ẩn danh đã được làm rõ và xử lý nghiêm theo quy định pháp luật. Toàn bộ hình ảnh giả mạo bị buộc gỡ bỏ. Mai luôn được bảo vệ an toàn khi biết dựa vào gia đình, thầy cô và pháp luật!",
         choices: [{ text: "🏆 Chúc mừng bạn hoàn thành Tuyến MAI", nextScene: "RESET_GAME" }]
     }
 };

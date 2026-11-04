@@ -1,6 +1,6 @@
 // ==========================================
 // TUYẾN 2: MINH - NAM NẠN NHÂN (CẤU TRÚC 7 MÀN ĐA TẦNG - 6 MINI-GAMES HARDCORE)
-// Tối ưu 60 FPS | Phối hợp toàn diện 5 Biểu cảm (Normal, Happy, Cry, Angry, Think)
+// Phiên bản chuẩn hóa Tâm lý Sư phạm THCS | Tối ưu 60 FPS | 5 Biểu cảm
 // ==========================================
 const DATA_MINH = {
     // ------------------------------------------
@@ -12,37 +12,37 @@ const DATA_MINH = {
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "worried",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Giờ ra chơi, Minh và các bạn đang ném bóng rổ thì nhóm của Long 'đại ca' khối 9 đi tới. Long giật quả bóng trên tay Minh ném ra xa, hất hàm: 'Sân này giờ của bọn tao. Mấy thằng oắt con biến ra chỗ khác chơi'.",
+        story: "Giờ ra chơi, Minh và các bạn đang ném bóng rổ thì nhóm của Long khối 9 đi tới. Long giành quả bóng trên tay Minh ném ra xa, yêu cầu: 'Sân này giờ để bọn anh tập. Mấy em nhường sân đi'.",
         choices: [
-            { text: "👉 Cay máu lao vào đẩy Long: 'Sân trường chung, anh cậy lớn ức hiếp ai?'.", nextScene: "minh_1_sai_a" },
-            { text: "👉 Sợ hãi cúi gầm mặt, bảo bạn bè nhường sân rồi cay đắng bỏ đi.", nextScene: "minh_1_sai_b" },
-            { text: "👉 Dừng chơi, giữ khoảng cách và nói: 'Tụi em đăng ký lịch sân này với Thầy Thể chất rồi'.", nextScene: "minh_1_1" }
+            { text: "👉 Bức xúc lao tới xô đẩy Long: 'Sân trường là của chung, sao anh lại ép người khác?'.", nextScene: "minh_1_sai_a" },
+            { text: "👉 Không nói lời nào, bảo bạn bè nhường sân rồi cam chịu bỏ đi.", nextScene: "minh_1_sai_b" },
+            { text: "👉 Giữ khoảng cách an toàn và bình tĩnh đáp: 'Tụi em đã đăng ký mượn sân này với Thầy Thể chất từ trước rồi ạ'.", nextScene: "minh_1_1" }
         ]
     },
     "minh_1_sai_a": {
-        charName: "MINH (Cảnh 1: Thất bại)",
+        charName: "MINH (Cảnh 1: Xung đột thể chất)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "cry",
+        charEmotion: "angry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - KÍCH THÍCH BẠO LỰC",
+        resultTitle: "CHƯA AN TOÀN - NGUY CƠ VA CHẠM THỂ CHẤT",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_1.webp",
-        story: "Hành động đẩy người của Minh là cái cớ hoàn hảo để Long và đồng bọn lao vào đánh hội đồng. Việc manh động khi chênh lệch lực lượng chỉ khiến bạn nhận lấy hậu quả đau đớn về thể xác.",
+        story: "Hành động xô đẩy khi đang ở thế bất lợi về thể hình dễ dẫn đến xô xát không đáng có. Ưu tiên hàng đầu là giữ an toàn và báo cáo sự việc cho giáo viên.",
         choices: [{ text: "↺ Suy ngẫm và thử lại", nextScene: "minh_man_1", isUndo: true }]
     },
     "minh_1_sai_b": {
-        charName: "MINH (Cảnh 1: Thất bại)",
+        charName: "MINH (Cảnh 1: Im lặng nhượng bộ)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - SỰ NHƯỢNG BỘ HÈN NHÁT",
+        resultTitle: "CHƯA HIỆU QUẢ - BỎ QUA QUYỀN LỢI BẢN THÂN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_1.webp",
-        story: "Sự nhường nhịn vô lý khiến nhóm Long coi Minh là kẻ dễ bắt nạt. Hôm sau chúng tiếp tục cướp sân, thậm chí còn trấn lột tiền mua nước của các thành viên trong đội Minh.",
+        story: "Sự nhường nhịn vô lý khiến nhóm Long cho rằng họ có thể tiếp tục chiếm dụng sân. Bạn cần học cách lên tiếng bảo vệ quyền lợi của mình một cách khéo léo.",
         choices: [{ text: "↺ Lấy lại bản lĩnh và thử lại", nextScene: "minh_man_1", isUndo: true }]
     },
 
@@ -50,145 +50,145 @@ const DATA_MINH = {
         charName: "MINH (Cảnh 1.1: Trả Đũa Sau Lưng)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Cân nhắc phương án xử lý hành vi phá hoại tài sản
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Nghe nhắc đến Thầy, Long hậm hực bỏ đi nhưng ném lại câu: 'Mày giỏi méc lắm, chiều về cẩn thận cái giò'. Cuối giờ học, Minh ra nhà xe thì thấy lốp xe đạp điện của mình bị xì hết hơi, yên xe bị rạch nát.",
+        story: "Nghe nhắc đến Thầy giáo, Long bực bội bỏ đi nhưng để lại lời đe dọa. Cuối giờ học, Minh ra nhà xe thì phát hiện lốp xe đạp điện của mình bị xì hơi và làm hỏng van.",
         choices: [
-            { text: "👉 Đăng đàn Facebook chửi: 'Thằng hèn nào rạch xe tao ra mặt đi!'.", nextScene: "minh_1_1_sai_a" },
-            { text: "👉 Lẳng lặng dắt xe đi bộ về, nuốt cục tức vào trong vì sợ bị đánh thật.", nextScene: "minh_1_1_sai_b" },
-            { text: "👉 Để nguyên hiện trường, nhờ chú bảo vệ trích xuất camera nhà xe ngay lập tức.", nextScene: "minh_1_2" }
+            { text: "👉 Đăng đàn trên nhóm trường với lời lẽ gay gắt để tìm người làm hỏng xe.", nextScene: "minh_1_1_sai_a" },
+            { text: "👉 Lẳng lặng tự dắt xe đi sửa, không dám kể lại sự việc với người lớn.", nextScene: "minh_1_1_sai_b" },
+            { text: "👉 Báo ngay cho chú bảo vệ trường và nhờ trích xuất camera khu vực nhà xe.", nextScene: "minh_1_2" }
         ]
     },
     "minh_1_1_sai_a": {
-        charName: "MINH (Cảnh 1.1: Thất bại)",
+        charName: "MINH (Cảnh 1.1: Phản ứng mạng xã hội)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Phẫn nộ chửi bới trên MXH
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - ANH HÙNG BÀN PHÍM",
+        resultTitle: "CHƯA HIỆU QUẢ - KHÔNG GIẢI QUYẾT ĐƯỢC VẤN ĐỀ",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_3.webp",
-        story: "Chửi đổng trên mạng không tìm ra hung thủ mà còn biến bạn thành trò cười. Long dùng nick clone vào mỉa mai, kích động đám đông cười cợt sự bất lực của Minh.",
+        story: "Đăng bài bức xúc trên mạng không giúp tìm ra người phá hoại mà còn khiến môi trường trường học thêm căng thẳng. Việc báo cáo cho nhân viên an ninh là giải pháp đúng đắn nhất.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_1_1", isUndo: true }]
     },
     "minh_1_1_sai_b": {
-        charName: "MINH (Cảnh 1.1: Thất bại)",
+        charName: "MINH (Cảnh 1.1: Che giấu sự việc)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - XÓA BỎ BẰNG CHỨNG",
+        resultTitle: "CHƯA PHÙ HỢP - ĐÁNH MẤT CƠ HỘI XỬ LÝ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_3.webp",
-        story: "Việc dắt xe đi làm hỏng hiện trường sự việc. Bạn mất đi cơ hội tố cáo kẻ phá hoại tài sản và phải tự bỏ tiền túi ra đền bố mẹ.",
+        story: "Việc dắt xe đi ngay làm mất hiện trường và khiến nhà trường khó nắm bắt tình hình để có biện pháp ngăn chặn hành vi phá hoại tài sản.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_1_1", isUndo: true }]
     },
 
     "minh_1_2": {
-        charName: "MINH (Cảnh 1.2: Góc Chết Camera)",
+        charName: "MINH (Cảnh 1.2: Đối Diện Kẻ Gây Rối)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Tư duy pháp luật phản đòn thủ phạm
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Bảo vệ check camera nhưng xe của Minh nằm ở góc khuất, chỉ thấy bóng lưng một nam sinh xẹt qua. Không đủ chứng cứ kết tội Long. Cùng lúc đó, Long đi ngang qua huýt sáo trêu chọc: 'Xe xẹp lốp hả em trai? Tội nghiệp chưa'.",
+        story: "Tuy camera bị khuất một phần, nhưng chú bảo vệ đã nhận diện được nhóm của Long qua trang phục. Lúc đó, Long quay lại lấy xe và cười cợt: 'Xe hỏng rồi hả em? Cần anh giúp dắt về không?'.",
         choices: [
-            { text: "👉 Cầm mũ bảo hiểm lao vào phang Long vì biết chắc chắn 100% là nó làm.", nextScene: "minh_1_2_sai_a" },
-            { text: "👉 Tìm cơ hội lén rạch lại xe của Long để 'ăn miếng trả miếng'.", nextScene: "minh_1_2_sai_b" },
-            { text: "👉 Mỉm cười đáp trả: 'Không sao anh, phá hoại tài sản trên 2 triệu là khởi tố hình sự. Em vừa báo Công an phường xuống lấy dấu vân tay trên yên xe rồi'.", nextScene: "minh_1_3" }
+            { text: "👉 Nóng giận ném mũ bảo hiểm xuống đất và lớn tiếng đôi co với Long.", nextScene: "minh_1_2_sai_a" },
+            { text: "👉 Lén tìm cách làm hỏng lại xe của Long để trả đũa.", nextScene: "minh_1_2_sai_b" },
+            { text: "👉 Bình tĩnh phản hồi: 'Hành vi phá hoại tài sản trong trường học sẽ bị xử lý kỷ luật. Em và chú bảo vệ đang mời thầy Giám thị ra giải quyết'.", nextScene: "minh_1_3" }
         ]
     },
     "minh_1_2_sai_a": {
-        charName: "MINH (Cảnh 1.2: Thất bại)",
+        charName: "MINH (Cảnh 1.2: Đôi co mất kiểm soát)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Nổi điên cầm vũ khí phang người
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - TÌNH NGAY LÝ GIAN",
+        resultTitle: "CHƯA HIỆU QUẢ - DỄ LÀM MÂU THUẪN LEO THANG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Đánh người khi chưa có bằng chứng rành rành khiến Minh bị bảo vệ bắt giữ. Long lập tức ăn vạ đòi đền bù thương tích. Từ người bị hại, Minh thành kẻ cố ý gây thương tích.",
+        story: "Mất bình tĩnh và đôi co trực tiếp trước mặt bảo vệ khiến hình ảnh của bạn trở nên thiếu kiểm soát. Hãy để người có trách nhiệm đứng ra giải quyết.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_1_2", isUndo: true }]
     },
     "minh_1_2_sai_b": {
-        charName: "MINH (Cảnh 1.2: Thất bại)",
+        charName: "MINH (Cảnh 1.2: Trả đũa sai cách)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - LẤY ĐỘC TRỊ ĐỘC",
+        resultTitle: "CHƯA PHÙ HỢP - TRỞ THÀNH NGƯỜI VI PHẠM",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Minh lén rạch xe Long nhưng xui xẻo xe Long nằm ngay góc camera nét nhất. Minh bị mời phụ huynh lên bồi thường và bị đình chỉ học thuật. Kế hoạch thất bại thảm hại.",
+        story: "Việc trả đũa bằng hành vi tương tự biến Minh từ người bị hại thành người vi phạm kỷ luật nhà trường. Cả hai đều sẽ phải chịu trách nhiệm.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_1_2", isUndo: true }]
     },
 
-    // 🌟 [GAME MINH 1]: TIMING - CANH CHUẨN KẾT NỐI CUỘC GỌI CÔNG AN
+    // 🌟 [GAME MINH 1]: TIMING - KẾT NỐI CUỘC GỌI
     "minh_1_3": {
-        charName: "MINH (Cảnh 1.3: Đòn Cân Não)",
+        charName: "MINH (Cảnh 1.3: Cú Điện Thoại Quyết Định)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dùng lý trí và pháp luật tạo sức ép tâm lý
+        charEmotion: "think", 
         sfx: "sfx_heartbeat",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Nghe từ 'Công an lấy dấu vân tay', Long hơi tái mặt nhưng vẫn cố gồng: 'Mày dọa ai? Làm như Cảnh sát rảnh lắm mà xuống trường khám nghiệm cái yên xe rách của mày'.",
+        story: "Nghe đến việc mời Giám thị, Long có vẻ nao núng nhưng vẫn nói cứng: 'Làm gì có bằng chứng mà đổ thừa? Chú bảo vệ không làm gì được cháu đâu'.",
         
         minigame: {
             type: "timing",
             duration: 8,
             target: 3,
-            title: "KẾT NỐI CUỘC GỌI",
-            description: "Canh chuẩn thời điểm bấm nút GHI HÌNH đúng lúc con trỏ đi qua vùng sáng mục tiêu 3 lần để gọi Công an Phường trước mặt Long!",
+            title: "KẾT NỐI HỖ TRỢ",
+            description: "Canh chuẩn thời điểm bấm nút GỌI đúng lúc con trỏ đi qua vùng sáng mục tiêu 3 lần để kết nối liên lạc với thầy Giám thị!",
             successScene: "minh_1_thanh_cong",
             failScene: "minh_1_3_sai_a"
         },
 
         choices: [
-            { text: "👉 Thấy nó không sợ nên chùn bước, lùi lại và im lặng.", nextScene: "minh_1_3_sai_a" },
-            { text: "👉 Bốc phét thêm: 'Tao có ông chú làm Giám đốc Công an tỉnh, mày tiêu rồi con'.", nextScene: "minh_1_3_sai_b" },
-            { text: "👉 Dứt khoát lấy điện thoại bấm gọi số máy bàn của Công an Phường bật loa ngoài trước mặt Long và chú bảo vệ.", nextScene: "minh_1_thanh_cong" }
+            { text: "👉 Thấy Long thái độ thách thức nên rụt rè im lặng, không dám làm gì thêm.", nextScene: "minh_1_3_sai_a" },
+            { text: "👉 Cố tình bịa chuyện: 'Camera đã quay lại hết rồi, cậu cứ chờ đi'.", nextScene: "minh_1_3_sai_b" },
+            { text: "👉 Nhờ chú bảo vệ giữ liên lạc và trực tiếp bấm gọi số điện thoại của thầy Giám thị nhờ xuống hỗ trợ.", nextScene: "minh_1_thanh_cong" }
         ]
     },
     "minh_1_3_sai_a": {
-        charName: "MINH (Cảnh 1.3: Thất bại)",
+        charName: "MINH (Cảnh 1.3: Thiếu quyết đoán)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - ĐÒN TÂM LÝ NỬA VỜI",
+        resultTitle: "CHƯA HIỆU QUẢ - BỎ QUA CƠ HỘI XỬ LÝ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_3.webp",
-        story: "Sự nao núng của Minh khiến Long nhận ra đó chỉ là lời dọa suông. Long đắc ý bỏ đi và sự ức hiếp sẽ còn tiếp tục bủa vây Minh trong những ngày tới.",
+        story: "Sự chùn bước của Minh khiến Long nghĩ rằng hành vi bắt nạt có thể tiếp tục. Việc dứt khoát nhờ nhà trường can thiệp là cần thiết.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_1_3", isUndo: true }]
     },
     "minh_1_3_sai_b": {
-        charName: "MINH (Cảnh 1.3: Thất bại)",
+        charName: "MINH (Cảnh 1.3: Thông tin không chính xác)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Bốc phét, nói xạo bị bóc mẽ
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - DỐI TRÁ TRẺ CON",
+        resultTitle: "CHƯA TẾ NHỊ - SỬ DỤNG THÔNG TIN KHÔNG CÓ THẬT",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Sự bốc phét thái quá chỉ làm Minh trở nên lố bịch. Chú bảo vệ lắc đầu ngán ngẩm, Long thì ôm bụng cười nhạo. Bạn tự làm mất đi sự nghiêm túc của vụ việc.",
+        story: "Sử dụng thông tin không xác thực làm giảm tính nghiêm túc của sự việc. Hãy hành động một cách minh bạch.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_1_3", isUndo: true }]
     },
     "minh_1_thanh_cong": {
         charName: "MINH (Kết Quả Màn 1)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "victory", // 👉 Nụ cười chiến thắng đắc thắng
+        charEmotion: "victory", 
         bgTheme: "border-indigo-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - SỨC MẠNH LUẬT PHÁP",
+        resultTitle: "THÀNH CÔNG - SỰ CAN THIỆP ĐÚNG LÚC",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_4_Scene_2.webp",
-        story: "Thấy Minh gọi Công an phường thật sự, Long hoảng loạn lao tới can lại, ấp úng xin lỗi và hứa đền tiền cái yên xe. Khi đối mặt với kẻ lưu manh, sự quyết đoán và luật pháp là vũ khí sắc bén nhất!",
+        story: "Sự có mặt kịp thời của thầy Giám thị đã giúp làm rõ vấn đề. Gia đình Long được mời lên trường để thống nhất việc bồi thường sửa xe. Bằng cách dựa vào nội quy và thầy cô, Minh đã giải quyết xung đột một cách an toàn!",
         choices: [{ text: "➔ Chuyển sang Màn 2: Bạo lực mạng trong Game", nextScene: "minh_man_2" }]
     },
 
@@ -196,189 +196,189 @@ const DATA_MINH = {
     // MÀN 2: BẠO LỰC MẠNG TRONG GAME LỚP
     // ------------------------------------------
     "minh_man_2": {
-        charName: "MINH (Cảnh 2: Tổ Đội Độc Hại)",
+        charName: "MINH (Cảnh 2: Trò Chơi Mạng Độc Hại)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "worried",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Đêm qua Minh chơi Liên Quân cùng nhóm con trai trong lớp. Do mạng lag, Minh lỡ feed vài mạng. Thằng Huy bật mic chửi Minh bằng những từ ngữ tục tĩu nhất, sau đó nó cap lịch sử đấu up lên nhóm lớp: 'Thằng Minh là thứ rác rưởi phế vật, game còn chơi không xong thì làm được tích sự gì'.",
+        story: "Đêm qua Minh chơi một trận game đồng đội cùng nhóm bạn trong lớp. Do kết nối mạng không tốt, Minh thao tác không hiệu quả. Huy bực tức, dùng lời lẽ rất khó nghe với Minh và sau đó chụp màn hình kết quả trận đấu đăng lên nhóm lớp kèm những bình luận bôi nhọ.",
         choices: [
-            { text: "👉 Lên cơn cay cú, gõ một bài chửi dài 3 trang A4 trong group lớp để giải thích và chửi lại Huy.", nextScene: "minh_2_sai_a" },
-            { text: "👉 Tự ti, đập chuột máy tính rồi xin mẹ mai nghỉ học vì sợ quê với các bạn.", nextScene: "minh_2_sai_b" },
-            { text: "👉 Out game, tắt thông báo group lớp, chụp màn hình bài phốt của Huy để đó rồi đi ngủ.", nextScene: "minh_2_1" }
+            { text: "👉 Tức giận soạn một tin nhắn thật dài vào nhóm lớp để phản pháo và chỉ trích lại Huy.", nextScene: "minh_2_sai_a" },
+            { text: "👉 Cảm thấy xấu hổ, buồn bã và xin nghỉ học ngày hôm sau vì ngại gặp các bạn.", nextScene: "minh_2_sai_b" },
+            { text: "👉 Chụp màn hình bài viết của Huy để lưu minh chứng, thoát khỏi nhóm chat và tắt máy tính nghỉ ngơi.", nextScene: "minh_2_1" }
         ]
     },
     "minh_2_sai_a": {
-        charName: "MINH (Cảnh 2: Thất bại)",
+        charName: "MINH (Cảnh 2: Đôi co trên mạng)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Cay cú chửi lại qua tin nhắn
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - CUỘC CHIẾN BÙN LẦY",
+        resultTitle: "CHƯA HIỆU QUẢ - TRANH CÃI KHÔNG ĐI ĐẾN ĐÂU",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_3.webp",
-        story: "Việc cãi nhau vì một trận game trên group học tập khiến Minh bị GVCN đánh giá là thiếu ý thức. Huy tiếp tục mỉa mai: 'Gà còn hay cãi'. Minh ôm cục tức không thể xả được.",
+        story: "Việc cãi vã trong nhóm học tập khiến vấn đề nhỏ trong game biến thành xung đột lớp học, đồng thời cả hai bạn đều vi phạm quy tắc ứng xử trên mạng.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_man_2", isUndo: true }]
     },
     "minh_2_sai_b": {
-        charName: "MINH (Cảnh 2: Thất bại)",
+        charName: "MINH (Cảnh 2: Tự tạo áp lực)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - TỰ TRỪNG PHẠT BẢN THÂN",
+        resultTitle: "CHƯA PHÙ HỢP - ĐỂ CẢM XÚC TIÊU CỰC CHI PHỐI",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Tại sao bạn phải đập phá đồ đạc của mình và bỏ dở việc học chỉ vì những lời vô văn hóa của kẻ khác? Hành động này minh chứng cho sự yếu đuối và tự hủy hoại bản thân.",
+        story: "Việc nghỉ học vì một cuộc tranh luận trong game cho thấy bạn đang để không gian mạng ảnh hưởng quá lớn đến cuộc sống thực. Bạn cần giữ khoảng cách với những năng lượng tiêu cực đó.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_man_2", isUndo: true }]
     },
 
     // 🌟 [GAME MINH 2]: CLEANER - GẠT BỎ ĐỘC TỐ TÂM LÝ
     "minh_2_1": {
-        charName: "MINH (Cảnh 2.1: Sức Ép Sáng Hôm Sau)",
+        charName: "MINH (Cảnh 2.1: Sức Ép Mạng Xã Hội)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dùng sự điềm tĩnh và lý trí gạt bỏ lời sỉ nhục
+        charEmotion: "think", 
         sfx: "sfx_heartbeat",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Sáng hôm sau vào lớp, Huy và nhóm bạn nam cố tình nói to: 'Ê cẩn thận, thằng rác rưởi tới kìa, chơi với nó có ngày kéo IQ cả lớp xuống đấy'. Vài bạn nữ cũng quay lại nhìn Minh cười khúc khích.",
+        story: "Sáng hôm sau vào lớp, Huy và một số bạn vẫn tiếp tục đem câu chuyện trong game ra trêu chọc và chế giễu Minh trước lớp. Những lời nói này tạo áp lực tâm lý khá lớn.",
         
         minigame: {
             type: "cleaner",
             duration: 6,
             target: 7,
-            title: "LOẠI BỎ ĐỘC TỐ",
-            description: "Phản xạ chạm nhanh vào ít nhất 7 lời sỉ nhục độc hại xuất hiện trên màn hình để gạt bỏ chúng, bảo vệ IQ tâm lý!",
+            title: "BẢO VỆ TÂM LÝ",
+            description: "Phản xạ chạm nhanh vào ít nhất 7 lời sỉ nhục hiển thị trên màn hình để bỏ qua chúng và giữ vững sự tập trung!",
             successScene: "minh_2_2",
             failScene: "minh_2_1_sai_b"
         },
 
         choices: [
-            { text: "👉 Lôi cổ áo Huy ngay giữa lớp đòi đấm nhau: 'Mày ngon nói lại xem?'.", nextScene: "minh_2_1_sai_a" },
-            { text: "👉 Bỏ chạy ra ngoài hành lang đứng khóc vì quá áp lực.", nextScene: "minh_2_1_sai_b" },
-            { text: "👉 Điềm nhiên ngồi xuống chỗ của mình, lấy sách vở ra học bài coi như không nghe thấy tiếng gì.", nextScene: "minh_2_2" }
+            { text: "👉 Xông tới túm áo Huy yêu cầu cậu ta phải im lặng ngay lập tức.", nextScene: "minh_2_1_sai_a" },
+            { text: "👉 Quá căng thẳng nên bật khóc và chạy ra ngoài hành lang.", nextScene: "minh_2_1_sai_b" },
+            { text: "👉 Chọn cách lờ đi những lời trêu chọc, ngồi vào chỗ và tập trung chuẩn bị bài vở.", nextScene: "minh_2_2" }
         ]
     },
     "minh_2_1_sai_a": {
-        charName: "MINH (Cảnh 2.1: Thất bại)",
+        charName: "MINH (Cảnh 2.1: Xung đột vật lý)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Nóng giận lôi cổ áo đòi đánh nhau
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - CHUYỂN HÓA BẠO LỰC",
+        resultTitle: "CHƯA AN TOÀN - NGUY CƠ VI PHẠM KỶ LUẬT",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Chỉ chờ Minh ra tay, nhóm của Huy lập tức xông vào đánh hội đồng Minh với cái cớ 'tự vệ vì bị túm áo trước'. Cả lớp chứng kiến nhưng không ai dám can.",
+        story: "Túm áo bạn học không làm họ dừng lại mà chỉ tạo cớ cho một cuộc ẩu đả trong lớp. Sự việc có thể dẫn đến hậu quả kỷ luật nặng nề.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_2_1", isUndo: true }]
     },
     "minh_2_1_sai_b": {
-        charName: "MINH (Cảnh 2.1: Thất bại)",
+        charName: "MINH (Cảnh 2.1: Rút lui do áp lực)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - BỊ THAO TÚNG CẢM XÚC",
+        resultTitle: "CHƯA HIỆU QUẢ - ẢNH HƯỞNG TÂM LÝ DÀI HẠN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Nước mắt của đàn ông không giải quyết được những kẻ vô sỉ. Việc bạn suy sụp chính là thành công lớn nhất mà kẻ bắt nạt mong muốn hướng tới.",
+        story: "Khóc và bỏ chạy chỉ khiến những người hay trêu đùa cảm thấy thích thú vì đã tác động được đến bạn. Học cách kiểm soát cảm xúc là một bước quan trọng.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_2_1", isUndo: true }]
     },
 
     "minh_2_2": {
-        charName: "MINH (Cảnh 2.2: Cú Lừa Của Giáo Viên)",
+        charName: "MINH (Cảnh 2.2: Tiết Sinh Hoạt Lớp)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Kiên định yêu cầu giáo viên lập biên bản nghiêm túc
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Thấy Minh không phản ứng, Huy cay cú gửi cái ảnh chụp màn hình đó rải rác đi khắp các nhóm lớp khác. Tới tiết sinh hoạt, Thầy GVCN phát hiện sự việc. Thầy nói chung chung: 'Lớp mình dạo này có bạn chơi game rồi xích mích, các em là học sinh thì nên đoàn kết, bỏ qua cho nhau đi'.",
+        story: "Thấy Minh không phản ứng, Huy tức tối đem câu chuyện chia sẻ sang các nhóm lớp khác. Tới tiết sinh hoạt, thầy giáo chủ nhiệm nhắc nhở chung: 'Các em chơi game ngoài giờ thì nên đoàn kết, không nên cãi vã làm ảnh hưởng đến tình bạn'.",
         choices: [
-            { text: "👉 Ấm ức gật đầu vâng lời Thầy cho qua chuyện để giữ hòa khí lớp.", nextScene: "minh_2_2_sai_a" },
-            { text: "👉 Đứng lên cãi Thầy: 'Thầy xử lý kiểu huề cả làng vậy ai phục hả thầy?'.", nextScene: "minh_2_2_sai_b" },
-            { text: "👉 Đứng lên trình bày rõ: 'Thưa Thầy, đây không phải xích mích. Bạn Huy đã có hành vi làm nhục người khác trên MXH. Em yêu cầu Thầy lập biên bản sự việc hôm nay'.", nextScene: "minh_2_3" }
+            { text: "👉 Im lặng bỏ qua, chấp nhận lời nhắc nhở chung dù bản thân là người bị xúc phạm.", nextScene: "minh_2_2_sai_a" },
+            { text: "👉 Đứng lên ngắt lời thầy với thái độ thiếu tôn trọng: 'Thầy nói vậy là không công bằng với em!'.", nextScene: "minh_2_2_sai_b" },
+            { text: "👉 Xin phép đứng lên trình bày: 'Thưa thầy, đây không chỉ là cãi vã. Bạn Huy đã dùng ngôn từ miệt thị công khai em trên nhóm lớp, em mong thầy xem xét'.", nextScene: "minh_2_3" }
         ]
     },
     "minh_2_2_sai_a": {
-        charName: "MINH (Cảnh 2.2: Thất bại)",
+        charName: "MINH (Cảnh 2.2: Bỏ lỡ cơ hội làm rõ)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - HÒA BÌNH GIẢ TẠO",
+        resultTitle: "CHƯA TRIỆT ĐỂ - VẤN ĐỀ VẪN TỒN TẠI",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_1.webp",
-        story: "Giải pháp 'giảng hòa chung chung' của thầy không có tác dụng răn đe. Huy sau đó vẫn tiếp tục cười khẩy và lập nhóm chat riêng để cô lập Minh.",
+        story: "Nếu không nêu rõ mức độ nghiêm trọng của sự việc, giáo viên có thể chỉ nghĩ đây là xích mích nhỏ. Sự miệt thị vẫn có thể tiếp diễn nếu không được giải quyết.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_2_2", isUndo: true }]
     },
     "minh_2_2_sai_b": {
-        charName: "MINH (Cảnh 2.2: Thất bại)",
+        charName: "MINH (Cảnh 2.2: Phản ứng gay gắt với giáo viên)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Thái độ văng tục, cãi lời giáo viên
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - LỜI LẼ BẤT KÍNH",
+        resultTitle: "CHƯA PHÙ HỢP - THIẾU TÔN TRỌNG THẦY CÔ",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Lời nói thiếu tông trọng giáo viên khiến Minh bị kỷ luật lỗi thái độ. Bạn đã tự biến mình từ nạn nhân thành học sinh cá biệt trong mắt Thầy giáo.",
+        story: "Thái độ phản ứng tiêu cực với giáo viên không giúp minh oan mà còn khiến bạn bị đánh giá chưa tốt về nề nếp. Hãy luôn trình bày một cách bình tĩnh.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_2_2", isUndo: true }]
     },
 
     "minh_2_3": {
-        charName: "MINH (Cảnh 2.3: Bằng Chứng Bóp Nghẹt)",
+        charName: "MINH (Cảnh 2.3: Bằng Chứng Rõ Ràng)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "normal",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Huy bật dậy chối phăng: 'Thầy ơi nó vu khống em, em chỉ trêu vui lúc chơi game, có lăng mạ ai đâu? Thầy xem FB em làm gì có bài nào? (Huy đã lén xóa bài phốt)'.",
+        story: "Huy phản bác ngay lập tức: 'Thầy ơi, em chỉ đùa một chút chứ không lăng mạ ai. Bạn Minh vu khống em. Thầy xem nhóm lớp đâu còn bài nào của em đâu?' (Huy đã kịp xóa bài).",
         choices: [
-            { text: "👉 Bất lực vì Huy đã xóa bài, ức phát khóc không nói được gì.", nextScene: "minh_2_3_sai_a" },
-            { text: "👉 Cầm cái ghế định phang vào mặt Huy vì tội dối trá.", nextScene: "minh_2_3_sai_b" },
-            { text: "👉 Bình tĩnh lấy điện thoại ra: 'Thưa thầy, em đã cap màn hình và nhờ Vi bằng lưu vết lại toàn bộ bài đăng từ hôm qua'.", nextScene: "minh_2_thanh_cong" }
+            { text: "👉 Bối rối vì bài đã bị xóa, không biết nói gì thêm.", nextScene: "minh_2_3_sai_a" },
+            { text: "👉 Nổi cáu và đòi kiểm tra điện thoại của Huy ngay tại chỗ.", nextScene: "minh_2_3_sai_b" },
+            { text: "👉 Điềm đạm báo cáo: 'Thưa thầy, em đã cẩn thận chụp lại toàn bộ bài đăng và bình luận từ tối qua. Em xin gửi minh chứng để thầy xem xét'.", nextScene: "minh_2_thanh_cong" }
         ]
     },
     "minh_2_3_sai_a": {
-        charName: "MINH (Cảnh 2.3: Thất bại)",
+        charName: "MINH (Cảnh 2.3: Thiếu minh chứng)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - THIẾU SỰ CHUẨN BỊ",
+        resultTitle: "CHƯA HIỆU QUẢ - KHÔNG ĐỦ CƠ SỞ XỬ LÝ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Nói có sách mách có chứng. Không có bằng chứng trong tay, Thầy GVCN không thể xử phạt Huy. Kẻ ác thoát tội một cách nhẹ nhàng.",
+        story: "Vì không có bằng chứng, thầy giáo không thể kết luận Huy đã vi phạm. Việc sao lưu thông tin trên không gian mạng là kỹ năng rất quan trọng.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_2_3", isUndo: true }]
     },
     "minh_2_3_sai_b": {
-        charName: "MINH (Cảnh 2.3: Thất bại)",
+        charName: "MINH (Cảnh 2.3: Vi phạm quyền riêng tư)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Vác ghế đánh người giữa lớp
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - HÀNH XỬ CÔN ĐỒ",
+        resultTitle: "CHƯA PHÙ HỢP - HÀNH XỬ QUÁ MỨC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Vừa vác ghế lên, Minh đã bị bạn bè can lại và Thầy giáo lập biên bản bạo lực học đường. Huy diễn trò đóng vai nạn nhân hoàn hảo.",
+        story: "Đòi kiểm tra điện thoại cá nhân của bạn là hành vi không phù hợp và thiếu tế nhị. Quyền xác minh thuộc về giáo viên và nhà trường.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_2_3", isUndo: true }]
     },
     "minh_2_thanh_cong": {
         charName: "MINH (Kết Quả Màn 2)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "victory", // 👉 Chiến thắng vinh quang rực rỡ
+        charEmotion: "victory", 
         bgTheme: "border-indigo-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
         resultTitle: "THÀNH CÔNG - SỰ CHUẨN BỊ HOÀN HẢO",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_4_Scene_4.webp",
-        story: "Bức ảnh chụp màn hình rõ nét thời gian, nội dung và ID tài khoản của Huy khiến Huy cứng họng. Thầy GVCN lập biên bản hạ hạnh kiểm Huy và yêu cầu xin lỗi công khai. Bạo lực mạng đã bị đập tan bằng cái đầu lạnh!",
-        choices: [{ text: "➔ Chuyển sang Màn 3: Trấn Lột Đồ Dùng", nextScene: "minh_man_3" }]
+        story: "Những bức ảnh chụp màn hình rõ ràng thời gian và nội dung đã giúp thầy giáo nắm rõ bản chất sự việc. Huy bị nhắc nhở nghiêm khắc về hành vi giao tiếp trên mạng và phải xin lỗi Minh. Sự chuẩn bị kỹ càng đã giúp Minh giải quyết vấn đề hiệu quả!",
+        choices: ["➔ Chuyển sang Màn 3: Trấn Lột Đồ Dùng"]
     },
 
     // ------------------------------------------
@@ -391,226 +391,226 @@ const DATA_MINH = {
         charEmotion: "worried",
         sfx: "sfx_heartbeat",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Minh vừa mua đồng hồ G-Shock mới. Đang rửa tay trong nhà vệ sinh, 3 thanh niên khối trên bước vào, khóa trái cửa lại. Bọn chúng rút dao rọc giấy gõ gõ vào tường: 'Tháo đồng hồ ra cho mượn coi giờ vài bữa coi em trai'.",
+        story: "Minh vừa được tặng chiếc đồng hồ mới. Trong lúc đang rửa tay ở nhà vệ sinh vắng, một nhóm ba học sinh lớp trên bước vào, chốt cửa lại. Một người cầm vật nhọn gõ nhẹ vào tường đe dọa: 'Tháo đồng hồ đưa cho tụi anh mượn vài bữa coi em trai'.",
         choices: [
-            { text: "👉 Lao vào định giật lại con dao rọc giấy để mở đường máu chạy thoát.", nextScene: "minh_3_sai_a" },
-            { text: "👉 Từ chối dõng dạc: 'Các anh làm vậy là vi phạm pháp luật, tôi không đưa!'.", nextScene: "minh_3_sai_b" },
-            { text: "👉 Bình tĩnh cởi đồng hồ đưa cho chúng, không phản kháng để bảo toàn tính mạng.", nextScene: "minh_3_1" }
+            { text: "👉 Lao vào giằng co vật nhọn để mở đường thoát thân.", nextScene: "minh_3_sai_a" },
+            { text: "👉 Cương quyết lớn tiếng: 'Việc này là vi phạm pháp luật, tôi không đưa!'.", nextScene: "minh_3_sai_b" },
+            { text: "👉 Tháo đồng hồ giao cho họ, giữ thái độ bình tĩnh để đảm bảo an toàn cho bản thân trước tiên.", nextScene: "minh_3_1" }
         ]
     },
     "minh_3_sai_a": {
-        charName: "MINH (Cảnh 3: Thất bại)",
+        charName: "MINH (Cảnh 3: Phản kháng nguy hiểm)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - HÀNH ĐỘNG TỰ SÁT",
+        resultTitle: "RẤT NGUY HIỂM - NGUY CƠ THƯƠNG TÍCH CAO",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Trong không gian hẹp (phòng vệ sinh), chống lại 3 kẻ có hung khí là tự sát. Minh bị dao rọc giấy cứa rách tay và bị đánh bất tỉnh.",
+        story: "Trong không gian hẹp và đối phương có lợi thế về số lượng lẫn hung khí, giằng co là quyết định vô cùng nguy hiểm. Tính mạng và sức khỏe luôn quý giá hơn bất kỳ món đồ nào.",
         choices: [{ text: "↺ Suy ngẫm và thử lại", nextScene: "minh_man_3", isUndo: true }]
     },
     "minh_3_sai_b": {
-        charName: "MINH (Cảnh 3: Thất bại)",
+        charName: "MINH (Cảnh 3: Tranh luận không đúng lúc)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - NÓI LÝ VỚI KẺ CƯỚP",
+        resultTitle: "CHƯA AN TOÀN - KÍCH ĐỘNG ĐỐI TƯỢNG XẤU",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_1.webp",
-        story: "Kẻ lưu manh không quan tâm đến pháp luật khi chúng đang nắm lợi thế. Bọn chúng cười lớn, lao vào túm cổ áo và tát Minh lật mặt để tự tháo đồng hồ.",
+        story: "Đối đáp lý lẽ với những kẻ đang đe dọa trực tiếp thường không mang lại kết quả mà còn dễ khiến chúng sử dụng vũ lực. An toàn bản thân phải được đặt lên hàng đầu.",
         choices: [{ text: "↺ Suy ngẫm và thử lại", nextScene: "minh_man_3", isUndo: true }]
     },
 
-    // 🌟 [GAME MINH 3]: TAP-TAP - BÁM ĐUỔI THEO DẤU ĐỊNH VỊ GPS
+    // 🌟 [GAME MINH 3]: TAP-TAP - BÁM ĐUỔI TỪ XA
     "minh_3_1": {
-        charName: "MINH (Cảnh 3.1: Theo Dấu Tội Phạm)",
+        charName: "MINH (Cảnh 3.1: Định Vị Thiết Bị)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dùng công nghệ GPS theo dõi dấu vết tài sản
+        charEmotion: "think", 
         sfx: "sfx_heartbeat",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Bọn chúng lấy được đồng hồ liền đắc ý mở khóa cửa bỏ đi. Minh bước ra ngoài bình an vô sự. Chiếc đồng hồ trị giá 3 triệu đồng đã biến mất.",
+        story: "Nhóm người lấy đồng hồ nhanh chóng rời đi. Minh an toàn nhưng mất chiếc đồng hồ trị giá khá lớn. Minh nhớ ra chiếc đồng hồ có tích hợp tính năng định vị kết nối với điện thoại.",
         
         minigame: {
             type: "taptap",
             duration: 5,
             target: 30,
-            title: "THEO DẤU ĐỊNH VỊ GPS",
-            description: "Nhấp liên tục tốc độ cao để bứt tốc bám theo ở khoảng cách an toàn, giữ cho tín hiệu Find My Device không bị mất kết nối!",
+            title: "DUY TRÌ TÍN HIỆU ĐỊNH VỊ",
+            description: "Nhấp liên tục tốc độ cao để duy trì tín hiệu phần mềm định vị, chụp lại vị trí chiếc đồng hồ để cung cấp cho cơ quan chức năng!",
             successScene: "minh_3_2",
             failScene: "minh_3_1_sai_b"
         },
 
         choices: [
-            { text: "👉 Về nhà khóc lóc báo bố mẹ: 'Con lỡ làm rớt mất đồng hồ trên sân trường rồi'.", nextScene: "minh_3_1_sai_a" },
-            { text: "👉 Lên phòng GVCN khai báo toàn bộ hình dáng 3 kẻ cướp đồ.", nextScene: "minh_3_1_sai_b" },
-            { text: "👉 Âm thầm đi theo chúng từ xa để biết bọn chúng học lớp nào, sau đó dùng tính năng 'Find my device' trên điện thoại để chụp màn hình vị trí chiếc đồng hồ.", nextScene: "minh_3_2" }
+            { text: "👉 Về nhà nói dối gia đình: 'Con lỡ làm rớt mất đồng hồ trên đường đi học rồi'.", nextScene: "minh_3_1_sai_a" },
+            { text: "👉 Vội vàng tự đi tìm kiếm theo tín hiệu định vị mà không báo cho ai.", nextScene: "minh_3_1_sai_b" },
+            { text: "👉 Nhanh chóng theo dõi định vị từ xa, lưu lại màn hình và đi trình báo sự việc cho bố mẹ và cơ quan Công an phường.", nextScene: "minh_3_2" }
         ]
     },
     "minh_3_1_sai_a": {
-        charName: "MINH (Cảnh 3.1: Thất bại)",
+        charName: "MINH (Cảnh 3.1: Giấu giếm sự việc)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - BAO CHE CHO KẺ XẤU",
+        resultTitle: "CHƯA HIỆU QUẢ - TIẾP TAY CHO HÀNH VI XẤU",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Nói dối gia đình khiến kẻ cướp thoải mái tẩu tán tài sản. Lần sau, khi thấy bạn nhát gan, chúng sẽ tiếp tục trấn lột những món đồ khác.",
+        story: "Nói dối gia đình khiến những kẻ lấy đồ dễ dàng tẩu tán tài sản và tiếp tục đe dọa các bạn học sinh khác. Hãy tìm sự hỗ trợ từ người thân.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_3_1", isUndo: true }]
     },
     "minh_3_1_sai_b": {
-        charName: "MINH (Cảnh 3.1: Thất bại)",
+        charName: "MINH (Cảnh 3.1: Hành động đơn độc)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - BỨT DÂY ĐỘNG RỪNG",
+        resultTitle: "CHƯA AN TOÀN - THIẾU SỰ BẢO VỆ",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Cô giáo xuống lớp kiểm tra thì bọn chúng đã giấu đồng hồ đi chỗ khác và chối tội. Không có tang vật, Cô giáo đành bó tay.",
+        story: "Tự mình bám theo dấu tội phạm là việc làm rất mạo hiểm. Cơ quan chức năng mới là người có đủ thẩm quyền và chuyên môn để xử lý tình huống này.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_3_1", isUndo: true }]
     },
 
     "minh_3_2": {
-        charName: "MINH (Cảnh 3.2: Công An Vào Cuộc)",
+        charName: "MINH (Cảnh 3.2: Công An Xác Minh)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dũng cảm đứng ra nhận diện bằng chứng trước Công an
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Tối đó, định vị báo chiếc đồng hồ đang nằm tại một quán Bi-a gần trường. Minh báo ngay cho Bố. Bố Minh dẫn theo 2 chú Công an phường ập vào quán Bi-a bắt quả tang 3 tên đang đeo đồng hồ của Minh.",
+        story: "Dựa vào tín hiệu định vị và lời kể của Minh, gia đình đã trình báo Công an phường. Các cán bộ công an nhanh chóng xác định được nhóm người đang giữ đồng hồ. Minh được mời đến để nhận diện đồ vật.",
         choices: [
-            { text: "👉 Hả hê chỉ mặt chúng: 'Ngu chưa con, cho tụi mày đi tù mọt gông!'.", nextScene: "minh_3_2_sai_a" },
-            { text: "👉 Sợ bọn nó nhớ mặt trả thù nên nấp sau lưng Bố, không dám ra nhận diện.", nextScene: "minh_3_2_sai_b" },
-            { text: "👉 Bình tĩnh bước ra, bấm mã pin mở khóa đồng hồ trước mặt Công an để chứng minh chính chủ.", nextScene: "minh_3_3" }
+            { text: "👉 Buông lời đe dọa nhóm người kia trước mặt Công an để hả giận.", nextScene: "minh_3_2_sai_a" },
+            { text: "👉 Lo sợ nhóm kia trả thù nên ngập ngừng không dám nhận đồ của mình.", nextScene: "minh_3_2_sai_b" },
+            { text: "👉 Bình tĩnh bước ra, bấm mật khẩu mở khóa điện thoại kết nối với đồng hồ để chứng minh quyền sở hữu hợp pháp.", nextScene: "minh_3_3" }
         ]
     },
     "minh_3_2_sai_a": {
-        charName: "MINH (Cảnh 3.2: Thất bại)",
+        charName: "MINH (Cảnh 3.2: Thái độ thiếu chuẩn mực)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Kiêu ngạo sỉ nhục đối phương mất điểm
+        charEmotion: "angry", 
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - HÀNH XỬ CHỢ BÚA",
+        resultTitle: "CHƯA TẾ NHỊ - GÂY MẤT THIỆN CẢM",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Sự kiêu ngạo quá đà khiến các chú Công an mất thiện cảm, còn bọn tội phạm thì ghim hận sâu sắc thề ngày ra trại sẽ tìm Minh xử lý.",
+        story: "Việc đe dọa hay tỏ ra quá khích trước mặt cơ quan chức năng làm hình ảnh của bạn trở nên tiêu cực. Hãy để pháp luật thực thi nhiệm vụ.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_3_2", isUndo: true }]
     },
     "minh_3_2_sai_b": {
-        charName: "MINH (Cảnh 3.2: Thất bại)",
+        charName: "MINH (Cảnh 3.2: Chùn bước)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - THIẾU LỜI KHAI NHÂN CHỨNG",
+        resultTitle: "CHƯA HIỆU QUẢ - GÂY KHÓ KHĂN CHO VIỆC XÁC MINH",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Do Minh sợ hãi không dám nhận diện hung thủ, Công an thiếu bằng chứng trực tiếp 'cướp giật', bọn chúng chỉ bị quy vào tội 'nhặt được của rơi không trả'.",
+        story: "Sự sợ hãi của Minh khiến cơ quan công an thiếu căn cứ quan trọng để lập hồ sơ xử lý hành vi chiếm đoạt tài sản.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_3_2", isUndo: true }]
     },
 
     "minh_3_3": {
-        charName: "MINH (Cảnh 3.3: Lời Ngụy Biện Cuối Cùng)",
+        charName: "MINH (Cảnh 3.3: Lời Cãi Cùn Cuối Cùng)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dùng hóa đơn, sao kê bẻ gãy sự ngụy biện
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Tên cầm đầu toát mồ hôi, cố cãi vớt: 'Dạ cháu không cướp, thằng Minh nó nợ tiền tụi cháu nên gán đồng hồ trừ nợ thôi ạ!'.",
+        story: "Khi không thể chối cãi việc giữ đồng hồ, một người trong nhóm kia ngụy biện: 'Dạ, do em Minh nợ tiền tụi cháu nên đưa đồng hồ để làm tin thôi ạ!'.",
         choices: [
-            { text: "👉 Cãi nhao nhao: 'Mày nói điêu, tao nợ mày hồi nào?'.", nextScene: "minh_3_3_sai_a" },
-            { text: "👉 Im lặng mong các chú Công an tự hiểu.", nextScene: "minh_3_3_sai_b" },
-            { text: "👉 Đưa biên lai mua giày/sao kê ngân hàng ra: 'Chú kiểm tra camera ở nhà vệ sinh tầng 2 xem tụi nó có mang dao rọc giấy ép cháu không nhé'.", nextScene: "minh_3_thanh_cong" }
+            { text: "👉 Lớn tiếng tranh cãi lại ngay lập tức: 'Nói dối, tôi nợ các anh lúc nào?'.", nextScene: "minh_3_3_sai_a" },
+            { text: "👉 Im lặng không nói gì, mặc định là Công an sẽ tự hiểu sự việc.", nextScene: "minh_3_3_sai_b" },
+            { text: "👉 Cung cấp thông tin rõ ràng: 'Cháu không hề có giao dịch vay mượn gì. Các chú có thể trích xuất camera hành lang khu vực nhà vệ sinh lúc trưa nay để thấy nhóm này đã bám theo cháu'.", nextScene: "minh_3_thanh_cong" }
         ]
     },
     "minh_3_3_sai_a": {
-        charName: "MINH (Cảnh 3.3: Thất bại)",
+        charName: "MINH (Cảnh 3.3: Tranh cãi thiếu bằng chứng)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Cãi vã lộn xộn trong quá trình phá án
+        charEmotion: "angry", 
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - RỐI TRÍ VÔ LÝ",
+        resultTitle: "CHƯA PHÙ HỢP - TRANH LUẬN KHÔNG GIẢI QUYẾT ĐƯỢC VẤN ĐỀ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Trong quá trình điều tra hình sự, cãi vã lớn tiếng không phải là bằng chứng. Cuộc tranh luận khiến vụ việc trở nên rắc rối dân sự.",
+        story: "Cãi vã trực tiếp không mang lại bằng chứng thuyết phục. Cung cấp hướng điều tra khách quan như trích xuất camera sẽ hiệu quả hơn.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_3_3", isUndo: true }]
     },
     "minh_3_3_sai_b": {
-        charName: "MINH (Cảnh 3.3: Thất bại)",
+        charName: "MINH (Cảnh 3.3: Sự im lặng bất lợi)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - BỎ LỠ CƠ HỘI CHỐT HẠ",
+        resultTitle: "CHƯA HIỆU QUẢ - DỄ GÂY HIỂU LẦM TÌNH TIẾT",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Bạn không lên tiếng phủ nhận, Công an sẽ phải điều tra thêm về nghi vấn nợ nần, kéo dài thời gian xử lý và gây mệt mỏi cho gia đình.",
+        story: "Sự im lặng của Minh trước lời vu khống nợ nần khiến quá trình điều tra gặp khó khăn và kéo dài thời gian làm rõ sự thật.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_3_3", isUndo: true }]
     },
     "minh_3_thanh_cong": {
         charName: "MINH (Kết Quả Màn 3)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "victory", // 👉 Nụ cười bản lĩnh lấy lại tài sản
+        charEmotion: "victory", 
         bgTheme: "border-indigo-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - SỰ TRỪNG PHẠT THÍCH ĐÁNG",
+        resultTitle: "THÀNH CÔNG - HÀNH XỬ ĐÚNG PHÁP LUẬT",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_4_Scene_2.webp",
-        story: "Lời khai về 'dao rọc giấy' và camera nhà vệ sinh khớp nhau 100%. 3 tên côn đồ bị khởi tố tội 'Cướp tài sản' có sử dụng hung khí. Minh bảo toàn được mạng sống lúc nguy hiểm và dùng trí tuệ lấy lại công bằng. Quá ngầu!",
-        choices: [{ text: "➔ Chuyển sang Màn 4: Thử Thách Toxic", nextScene: "minh_man_4" }]
+        story: "Nhờ gợi ý kiểm tra camera của Minh, cơ quan Công an đã có đủ căn cứ để lập hồ sơ xử lý nhóm đối tượng về hành vi cưỡng đoạt tài sản. Bằng sự điềm tĩnh và biết cách tìm kiếm sự trợ giúp hợp pháp, Minh đã bảo vệ an toàn cho bản thân và thu hồi tài sản!",
+        choices: [{ text: "➔ Chuyển sang Màn 4: Thử Thách Mạo Hiểm", nextScene: "minh_man_4" }]
     },
 
     // ------------------------------------------
-    // MÀN 4: THỬ THÁCH MẠO HIỂM (TOXIC MASCULINITY)
+    // MÀN 4: THỬ THÁCH MẠO HIỂM (ÁP LỰC ĐỒNG TRANG LỨA)
     // ------------------------------------------
     "minh_man_4": {
-        charName: "MINH (Cảnh 4: Thử Thách 'Đàn Ông')",
+        charName: "MINH (Cảnh 4: Trào Lưu Độc Hại)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Tư duy bác bỏ quan niệm nam tính độc hại
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Hội con trai lớp đang có trào lưu #ParkourTikTok. Chúng ép Minh: 'Mày muốn chơi chung nhóm thì trèo qua lan can tầng 3, nhảy xuống mái tôn nhà xe rồi lộn nhào để tụi tao quay clip. Nhát thì mặc váy đi'.",
+        story: "Một số bạn trong lớp đang tham gia trào lưu thực hiện các thử thách thể chất mạo hiểm (như leo trèo nơi nguy hiểm) để quay video. Chúng kích động Minh: 'Chơi thử thách này mới là nam tính, không làm thì chứng tỏ nhát gan'.",
         choices: [
-            { text: "👉 Tự ái dồn máu lên não, nhắm mắt leo lên lan can nhảy xuống để chứng minh độ 'chuẩn men'.", nextScene: "minh_4_sai_a" },
-            { text: "👉 Chạy đi tìm thầy giám thị báo cáo là có nhóm xúi giục nhảy lầu.", nextScene: "minh_4_sai_b" },
-            { text: "👉 Nhìn thẳng mặt đứa xúi: 'Đàn ông là dùng cái đầu chứ không dùng cái xác. Tao không chơi trò bại não này' rồi quay lưng đi.", nextScene: "minh_4_1" }
+            { text: "👉 Bị tự ái, cố tình thực hiện thử thách nhảy mạo hiểm để chứng tỏ bản thân.", nextScene: "minh_4_sai_a" },
+            { text: "👉 Tức giận lôi các bạn đó ra báo ngay cho giáo viên để xử lý kỷ luật.", nextScene: "minh_4_sai_b" },
+            { text: "👉 Từ chối dứt khoát: 'Sự dũng cảm không nằm ở việc liều mạng vô ích. Tớ không tham gia các trò nguy hiểm này'.", nextScene: "minh_4_1" }
         ]
     },
     "minh_4_sai_a": {
-        charName: "MINH (Cảnh 4: Thất bại)",
+        charName: "MINH (Cảnh 4: Đánh cược an toàn)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - CÁI GIÁ BẰNG MÁU",
+        resultTitle: "NGUY HIỂM - NGUY CƠ CHẤN THƯƠNG NGHIÊM TRỌNG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Mái tôn mục nát sập xuống. Minh ngã lộn cổ gãy gãy 2 xương sườn và đa chấn thương. Bọn 'anh em' quay clip sợ quá bỏ chạy mất hút. Sĩ diện hảo đã đánh đổi bằng cả tương lai.",
+        story: "Thực hiện những thử thách thiếu an toàn có thể dẫn đến chấn thương nặng nề. Bạn không cần phải chứng minh bản thân bằng cách đánh đổi sức khỏe.",
         choices: [{ text: "↺ Suy ngẫm và thử lại", nextScene: "minh_man_4", isUndo: true }]
     },
     "minh_4_sai_b": {
-        charName: "MINH (Cảnh 4: Thất bại)",
+        charName: "MINH (Cảnh 4: Phản ứng vội vã)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - BỊ TẨY CHAY CHÍNH THỨC",
+        resultTitle: "CHƯA PHÙ HỢP - GÂY CĂNG THẲNG TRONG TẬP THỂ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Chạy đi méc khi sự việc chưa xảy ra khiến bọn con trai kết luận Minh là 'đồ đàn bà hay mách lẻo'. Minh bị loại khỏi tất cả các hoạt động tập thể nam giới trong lớp mãi mãi.",
+        story: "Lôi kéo báo cáo ngay lập tức khi chưa có hành vi vi phạm rõ ràng dễ khiến bạn bè nghĩ Minh thiếu tinh thần xây dựng. Hãy từ chối bằng lý lẽ trước.",
         choices: [{ text: "↺ Suy ngẫm và thử lại", nextScene: "minh_man_4", isUndo: true }]
     },
 
@@ -618,144 +618,144 @@ const DATA_MINH = {
         charName: "MINH (Cảnh 4.1: Sự Kích Bác Leo Thang)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Cảnh giác giữ chân bạn trước nguy hiểm
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Hành động dứt khoát của Minh làm Kiên (đứa cầm đầu) quê độ. Kiên nhảy luôn lên gờ lan can tầng 3, vỗ ngực: 'Đấy, làm đàn ông nó phải thế này! Nhìn tao làm mẫu cho cái thằng hèn này xem'. Lan can đang rung rinh do con ốc đã cũ rỉ.",
+        story: "Thấy Minh từ chối, một bạn tên Kiên cố tình bước ra gờ lan can có dấu hiệu lỏng lẻo để thể hiện: 'Nhìn tao làm mẫu cho xem này!'.",
         choices: [
-            { text: "👉 Cười khẩy: 'Giỏi thì nhảy đi, tao quay clip cho'.", nextScene: "minh_4_1_sai_a" },
-            { text: "👉 Mặc kệ nó, bỏ đi về lớp coi như không liên quan đến mình.", nextScene: "minh_4_1_sai_b" },
-            { text: "👉 Hét lớn: 'Xuống ngay! Cái lan can đang lung lay kìa mày điên à!' rồi lao tới giữ chân Kiên.", nextScene: "minh_4_2" }
+            { text: "👉 Cười đùa và lấy điện thoại quay video để đăng mạng xã hội.", nextScene: "minh_4_1_sai_a" },
+            { text: "👉 Mặc kệ không quan tâm, quay lưng bỏ đi nơi khác.", nextScene: "minh_4_1_sai_b" },
+            { text: "👉 Nhắc nhở lớn tiếng: 'Lan can đó không chắc chắn đâu, cậu bước xuống ngay đi Kiên!'.", nextScene: "minh_4_2" }
         ]
     },
     "minh_4_1_sai_a": {
-        charName: "MINH (Cảnh 4.1: Thất bại)",
+        charName: "MINH (Cảnh 4.1: Cổ vũ thụ động)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Cười khẩy kích động người khác nhảy lầu
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - XÚI GIỤC TỰ SÁT",
+        resultTitle: "CHƯA PHÙ HỢP - KHUYẾN KHÍCH HÀNH VI NGUY HIỂM",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Lời kích bác của Minh làm Kiên liều mạng buông tay nhảy xuống và gặp nạn nặng. Cảnh sát điều tra đoạn clip và kết tội Minh có hành vi xúi giục, kích động người khác gây nguy hiểm.",
+        story: "Việc quay video cổ xúy sẽ khiến người thực hiện càng hưng phấn và liều lĩnh hơn, gián tiếp đẩy bạn học vào tình huống mất an toàn.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_4_1", isUndo: true }]
     },
     "minh_4_1_sai_b": {
-        charName: "MINH (Cảnh 4.1: Thất bại)",
+        charName: "MINH (Cảnh 4.1: Bỏ mặc bạn bè)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - SỰ VÔ CẢM LẠNH LÙNG",
+        resultTitle: "CHƯA TÂM LÝ - THIẾU TRÁCH NHIỆM BẠN BÈ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Vừa quay lưng, Minh nghe tiếng rầm lớn. Lan can gãy, Kiên rơi xuống đất. Cả đời Minh sẽ phải mang nỗi ám ảnh về khoảnh khắc mình có thể cứu bạn nhưng lại chọn bỏ đi.",
+        story: "Làm ngơ trước hành động nguy hiểm của bạn học không phải là cách giải quyết tốt. Một lời nhắc nhở có thể ngăn chặn những sự cố đáng tiếc.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_4_1", isUndo: true }]
     },
 
-    // 🌟 [GAME MINH 4]: HOLD - GỒNG LỰC SINH TỬ CỨU MẠNG KIÊN
+    // 🌟 [GAME MINH 4]: HOLD - KÊU GỌI SỰ TRỢ GIÚP
     "minh_4_2": {
-        charName: "MINH (Cảnh 4.2: Tình Thế Ngàn Cân Treo Sợi Tóc)",
+        charName: "MINH (Cảnh 4.2: Tình Tống Bất Ngờ)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dùng toàn bộ sức lực và sự tỉnh táo để giữ tay bạn
+        charEmotion: "think", 
         sfx: "sfx_heartbeat",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Nghe Minh hét, Kiên giật mình nhìn xuống thấy con ốc lan can bong ra thật. Kiên luống cuống trượt chân, người lộn ngược ra ngoài không trung nhưng Minh đã kịp thời túm chặt lấy cổ tay Kiên.",
+        story: "Vừa nghe Minh nhắc nhở, mảng lan can cũ bất ngờ lung lay. Kiên hoảng hốt mất thăng bằng và trượt chân bám hờ bên ngoài gờ tường. Tình huống vô cùng khẩn cấp.",
         
         minigame: {
             type: "hold",
             duration: 7,
-            title: "GỒNG LỰC CỨU MẠNG",
-            description: "Nhấn GIỮ CHẶT nút hành động không buông để gồng toàn bộ thể lực kéo tay Kiên, tuyệt đối không thả tay cho tới khi đạt 100%!",
+            title: "TÌM KIẾM HỖ TRỢ",
+            description: "Nhấn GIỮ CHẶT nút hành động để giữ vững tinh thần và liên tục kêu gọi các bạn xung quanh cùng tham gia kéo Kiên lên thay vì tự làm một mình!",
             successScene: "minh_4_3",
             failScene: "minh_4_2_sai_b"
         },
 
         choices: [
-            { text: "👉 Buông một tay ra để lấy điện thoại gọi cấp cứu.", nextScene: "minh_4_2_sai_a" },
-            { text: "👉 Cố gắng dùng hết sức một mình kéo Kiên lên.", nextScene: "minh_4_2_sai_b" },
-            { text: "👉 Gồng cứng tay giữ chặt, gào thét tụi con trai đang đứng quay clip: 'Bỏ điện thoại xuống phụ tao kéo nó lên nhanh!'.", nextScene: "minh_4_3" }
+            { text: "👉 Chạy đi tìm thầy cô mà không hướng dẫn các bạn khác giữ Kiên lại.", nextScene: "minh_4_2_sai_a" },
+            { text: "👉 Lao ra cố gắng một mình kéo Kiên lên mà không lượng sức.", nextScene: "minh_4_2_sai_b" },
+            { text: "👉 Hô lớn để các bạn nam khỏe mạnh khác cùng lao ra nắm lấy tay Kiên, trong lúc nhờ một bạn chạy đi gọi giáo viên.", nextScene: "minh_4_3" }
         ]
     },
     "minh_4_2_sai_a": {
-        charName: "MINH (Cảnh 4.2: Thất bại)",
+        charName: "MINH (Cảnh 4.2: Phối hợp chưa tốt)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - SAI LẦM TAI HẠI",
+        resultTitle: "CHƯA HIỆU QUẢ - BỎ LỠ THỜI GIAN VÀNG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Sức nặng của 1 người rơi tự do quá lớn. Vừa buông 1 tay ra, Minh mất thế và bị kéo tuột theo Kiên rơi thẳng xuống tầng 1. Cả 2 cùng chấn thương nặng.",
+        story: "Trong tình thế cấp bách, cần huy động sự trợ giúp ngay tại chỗ trước. Việc bỏ đi tìm người lớn mà không có biện pháp sơ cứu tạm thời rất dễ dẫn đến hậu quả xấu.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_4_2", isUndo: true }]
     },
     "minh_4_2_sai_b": {
-        charName: "MINH (Cảnh 4.2: Thất bại)",
+        charName: "MINH (Cảnh 4.2: Hành động đơn độc)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - HẾT SỨC CHỊU ĐỰNG",
+        resultTitle: "CHƯA AN TOÀN - QUÁ SỨC BẢN THÂN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Một học sinh cấp 3 không đủ thể lực kéo một người treo lơ lửng bằng 1 tay. Minh đuối sức dần và cuối cùng Kiên vuột tay rơi xuống đất.",
+        story: "Kéo một người đang treo lơ lửng đòi hỏi nhiều sức lực. Tự mình làm có thể khiến cả Minh và Kiên cùng gặp nguy hiểm. Làm việc nhóm là giải pháp an toàn nhất.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_4_2", isUndo: true }]
     },
 
     "minh_4_3": {
-        charName: "MINH (Cảnh 4.3: Hậu Báo Cáo)",
+        charName: "MINH (Cảnh 4.3: Hậu Sự Cố)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dùng chứng cứ video từ bạn bè để làm rõ sự việc
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "3 đứa con trai khác lao tới phụ Minh kéo Kiên lên an toàn. Thầy cô ập tới. Kiên vì quá sợ bị đuổi học nên chỉ tay vào Minh cắn trộm: 'Thầy ơi thằng Minh nó xô em ngã xuống lan can ạ!'.",
+        story: "Nhờ sự chung sức của các bạn, Kiên được kéo lên an toàn. Thầy Giám thị chạy tới kiểm tra và hỏi nguyên nhân. Do quá hoảng sợ bị phạt, Kiên lắp bắp: 'Dạ... dạ... em bị bạn Minh xô đẩy ạ!'.",
         choices: [
-            { text: "👉 Đấm thẳng mặt Kiên vì tội ăn cháo đá bát.", nextScene: "minh_4_3_sai_a" },
-            { text: "👉 Oà khóc tức tưởi: 'Thầy ơi nó nói dối, chính em vừa cứu mạng nó mà'.", nextScene: "minh_4_3_sai_b" },
-            { text: "👉 Lạnh lùng quay sang 3 đứa kia: 'Bọn mày vừa quay clip mà đúng không? Mở cho thầy cô xem ai xúi ai trèo, và ai kéo nó lên'.", nextScene: "minh_4_thanh_cong" }
+            { text: "👉 Bức xúc lớn tiếng quát mắng Kiên là đồ phản phúc trước mặt thầy.", nextScene: "minh_4_3_sai_a" },
+            { text: "👉 Bật khóc vì tủi thân và không biết phải giải thích thế nào.", nextScene: "minh_4_3_sai_b" },
+            { text: "👉 Điềm đạm nhờ các bạn làm chứng: 'Thưa thầy, bạn Kiên trèo lên lan can chơi và trượt chân, các bạn ở đây đều chứng kiến và em đã cùng mọi người kéo bạn ấy lên ạ'.", nextScene: "minh_4_thanh_cong" }
         ]
     },
     "minh_4_3_sai_a": {
-        charName: "MINH (Cảnh 4.3: Thất bại)",
+        charName: "MINH (Cảnh 4.3: Phản ứng gay gắt)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Đấm thẳng mặt đối phương trước thầy cô
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - BIẾN ƠN THÀNH OÁN",
+        resultTitle: "CHƯA PHÙ HỢP - GÂY MẤT THIỆN CẢM",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Cú đấm trước mặt giáo viên chứng minh cho lời vu khống của Kiên là đúng. Thầy cô lập tức khống chế Minh vì nghi ngờ Minh có hành vi cố ý giết người.",
+        story: "Quát mắng người khác trước mặt giáo viên dễ khiến thầy cô đánh giá không tốt về thái độ của bạn, làm giảm tính thuyết phục của lời thanh minh.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_4_3", isUndo: true }]
     },
     "minh_4_3_sai_b": {
-        charName: "MINH (Cảnh 4.3: Thất bại)",
+        charName: "MINH (Cảnh 4.3: Yếu thế)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - LÝ LẼ BẰNG NƯỚC MẮT",
+        resultTitle: "CHƯA HIỆU QUẢ - CẦN LÊN TIẾNG BẢO VỆ MÌNH",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Sự yếu đuối không giúp minh oan. Cả 2 đang khai ngược nhau và thầy cô quyết định lập biên bản đình chỉ cả 2 chờ điều tra hình sự.",
+        story: "Nếu Minh không giải thích, sự hiểu lầm sẽ ngày càng sâu sắc. Hãy dũng cảm nói lên sự thật để bảo vệ bản thân.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_4_3", isUndo: true }]
     },
     "minh_4_thanh_cong": {
         charName: "MINH (Kết Quả Màn 4)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "victory", // 👉 Nụ cười tự hào chuẩn men
+        charEmotion: "victory", 
         bgTheme: "border-indigo-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - NGƯỜI ĐÀN ÔNG BẢN LĨNH",
+        resultTitle: "THÀNH CÔNG - SỰ BÌNH TĨNH MINH OAN",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_4_Scene_4.webp",
-        story: "Đoạn clip đã minh oan toàn bộ cho Minh. Kiên bị đuổi học vì vu khống và chơi trò nguy hiểm. Cả trường tuyên dương sự dũng cảm và lý trí tuyệt vời của Minh. Đàn ông chuẩn men là người dùng sức mạnh để cứu người, không phải để hại mình!",
+        story: "Nhờ sự giải thích rõ ràng và lời làm chứng của các bạn xung quanh, thầy giám thị đã nắm rõ sự việc. Kiên bị nhắc nhở nghiêm khắc vì chơi trò mạo hiểm và thiếu trung thực. Minh đã thể hiện được sự chín chắn, sẵn sàng giúp đỡ bạn bè nhưng cũng biết bảo vệ lẽ phải!",
         choices: [{ text: "➔ Chuyển sang Màn 5: Định Kiến Giới", nextScene: "minh_man_5" }]
     },
 
@@ -763,82 +763,82 @@ const DATA_MINH = {
     // MÀN 5: ĐỊNH KIẾN GIỚI (NAM TÍNH ĐỘC HẠI)
     // ------------------------------------------
     "minh_man_5": {
-        charName: "MINH (Cảnh 5: Cơn Thịnh Nộ Trong Lớp)",
+        charName: "MINH (Cảnh 5: Sở Thích Bị Chê Bai)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Giữ bình tĩnh trước sự sỉ nhục sở thích cá nhân
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Minh rất đam mê vẽ Manga. Giờ tự quản, một nhóm nam sinh cá biệt cố tình giật lấy cuốn sổ vẽ của Minh, xé nát bức tranh Minh đã dồn tâm huyết vẽ cả tuần nay. Chúng ném vụn giấy vào mặt Minh cười hô hố: 'Thằng ái nam ái nữ, đàn ông thì đi đá banh đi, vẽ ba cái thứ bánh bèo này làm gì'.",
+        story: "Minh rất đam mê vẽ hội họa. Giờ tự quản, một nhóm nam sinh cố tình cầm cuốn sổ vẽ của Minh lên trêu đùa, xé rách một bức tranh và mỉa mai: 'Con trai mà đi vẽ vời ủy mị thế, ra sân đá bóng đi cho mạnh mẽ'.",
         choices: [
-            { text: "👉 Lặng lẽ nhặt từng mảnh giấy lên dán lại, cố nhịn để không đánh nhau.", nextScene: "minh_5_sai_a" },
-            { text: "👉 Rút cây compa trong hộp bút ra đâm thẳng vào tay thằng xé.", nextScene: "minh_5_sai_b" },
-            { text: "👉 Nhìn thẳng vào mắt kẻ cầm đầu, giọng danh thép: 'Mày đền tiền bức tranh này cho tao!'.", nextScene: "minh_5_1" }
+            { text: "👉 Lặng lẽ cất sổ vẽ đi, cố nhịn để không xảy ra tranh cãi.", nextScene: "minh_5_sai_a" },
+            { text: "👉 Nổi cáu xô đẩy nhóm bạn đó vì đã làm hỏng bức tranh.", nextScene: "minh_5_sai_b" },
+            { text: "👉 Nghiêm túc yêu cầu: 'Sở thích cá nhân cần được tôn trọng. Các bạn làm hỏng đồ của tôi, hãy xin lỗi và đền bù'.", nextScene: "minh_5_1" }
         ]
     },
     "minh_5_sai_a": {
-        charName: "MINH (Cảnh 5: Thất bại)",
+        charName: "MINH (Cảnh 5: Cam chịu)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - SỰ CHỊU ĐỰNG BẤT LỰC",
+        resultTitle: "CHƯA HIỆU QUẢ - TIẾP TAY CHO ĐỊNH KIẾN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Minh cắm cúi nhặt giấy trong tiếng cười cợt của cả lớp. Sự im lặng khiến nhóm bạn mặc định Minh thực sự yếu đuối. Sau đó chúng tiếp tục xé thêm sách vở và nhổ bọt vào đồ dùng học tập của Minh.",
+        story: "Sự im lặng của Minh khiến nhóm bạn nghĩ rằng họ có quyền tiếp tục chê bai. Bạn cần lên tiếng bảo vệ đam mê và tài sản của mình.",
         choices: [{ text: "↺ Suy ngẫm và thử lại", nextScene: "minh_man_5", isUndo: true }]
     },
     "minh_5_sai_b": {
-        charName: "MINH (Cảnh 5: Thất bại)",
+        charName: "MINH (Cảnh 5: Phản ứng thể chất)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Dùng compa đâm người gây thương tích
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - HUNG KHÍ TỘI LỖI",
+        resultTitle: "CHƯA AN TOÀN - XẢY RA XÔ XÁT",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Cú đâm bằng compa gây chảy máu nghiêm trọng. Bức tranh bị hỏng có thể vẽ lại, nhưng vết thương do hung khí gây ra sẽ đưa bạn vào trại giam giáo dưỡng thanh thiếu niên.",
+        story: "Hành động xô đẩy có thể biến một sự việc vi phạm nội quy nhỏ thành bạo lực học đường. Không nên để sự tức giận kiểm soát hành vi.",
         choices: [{ text: "↺ Suy ngẫm và thử lại", nextScene: "minh_man_5", isUndo: true }]
     },
 
     "minh_5_1": {
-        charName: "MINH (Cảnh 5.1: Sự Sỉ Nhục)",
+        charName: "MINH (Cảnh 5.1: Thái Độ Thách Thức)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dùng chứng cứ hóa đơn để làm rõ trách nhiệm tài sản
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Thằng Trường (cầm đầu) cười nhếch mép, rút ra tờ 500 đồng nhàu nát vứt xuống đất: 'Bức tranh giẻ rách của mày tao đền 500 đồng là đắt đấy, nhặt lên mà liếm đi con'.",
+        story: "Trường (người xé tranh) cười nhạo, ném một tờ tiền lẻ xuống bàn: 'Vài tờ giấy nháp, đền thế này đủ chưa?'.",
         choices: [
-            { text: "👉 Đạp tờ tiền đi, nhổ bọt vào mặt Trường.", nextScene: "minh_5_1_sai_a" },
-            { text: "👉 Xấu hổ quá, bỏ chạy ra khỏi lớp.", nextScene: "minh_5_1_sai_b" },
-            { text: "👉 Lấy điện thoại chụp lại tờ 500 đồng và đống giấy vụn: 'Tao vẽ bức này bằng màu Acrylic xịn nhập Pháp giá 450k. Tờ 500 đồng của mày không đủ để ra công an đâu'.", nextScene: "minh_5_2" }
+            { text: "👉 Hất tờ tiền đi và dùng lời lẽ thiếu văn hóa để mắng lại Trường.", nextScene: "minh_5_1_sai_a" },
+            { text: "👉 Cảm thấy xấu hổ vì bị trêu chọc nên tự ôm cặp rời khỏi lớp.", nextScene: "minh_5_1_sai_b" },
+            { text: "👉 Chụp ảnh lại tờ tiền và hiện trạng bức tranh: 'Hành động của bạn là phá hoại tài sản và xúc phạm người khác, tôi sẽ báo cáo giáo viên'.", nextScene: "minh_5_2" }
         ]
     },
     "minh_5_1_sai_a": {
-        charName: "MINH (Cảnh 5.1: Thất bại)",
+        charName: "MINH (Cảnh 5.1: Đôi co thiếu văn hóa)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Nhổ bọt, hành xử chợ búa mất văn hóa
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - HÀNH XỬ VÔ VĂN HÓA",
+        resultTitle: "CHƯA PHÙ HỢP - GÂY MẤT HÌNH ẢNH BẢN THÂN",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Hành vi nhổ bọt biến Minh thành kẻ dơ bẩn và thiếu văn hóa không kém gì chúng. Lớp học lại biến thành một bãi chiến trường ẩu đả.",
+        story: "Sử dụng từ ngữ kém văn minh sẽ làm xấu đi hình ảnh của Minh và làm mờ đi tính đúng đắn trong việc bảo vệ quyền lợi của mình.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_5_1", isUndo: true }]
     },
     "minh_5_1_sai_b": {
-        charName: "MINH (Cảnh 5.1: Thất bại)",
+        charName: "MINH (Cảnh 5.1: Trốn tránh vấn đề)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - RÚT LUI TRONG NHỤC NHÃ",
+        resultTitle: "CHƯA HIỆU QUẢ - TỰ HẠ THẤP ĐAM MÊ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Bạn từ bỏ chính tác phẩm của mình nghĩa là bạn đồng ý với việc chúng có quyền chà đạp lên ước mơ của bạn.",
+        story: "Bỏ chạy không giúp giải quyết được định kiến của các bạn. Hãy kiên định bảo vệ những sở thích lành mạnh và văn minh.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_5_1", isUndo: true }]
     },
 
@@ -846,92 +846,92 @@ const DATA_MINH = {
         charName: "MINH (Cảnh 5.2: Đối Mặt Thầy Cô)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dùng suy luận khoa học về dấu vân tay và vết mực
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Sự cứng rắn của Minh làm Trường hơi chùn bước. Hôm sau, Minh mang tệp ảnh và hóa đơn màu vẽ lên nhờ Cô giáo Mỹ thuật (người mà Minh rất tin tưởng) xử lý. Khi Cô gọi Trường lên, nó cãi phăng: 'Em lỡ tay quẹt qua làm rách tí mép thôi, bạn ấy tự xé nát ra để ăn vạ em á cô'.",
+        story: "Hôm sau, Minh đem sự việc nhờ Cô giáo chủ nhiệm giải quyết. Trường chối cãi: 'Em vô tình làm rách một chút, bạn Minh tự xé ra để ăn vạ đấy ạ'.",
         choices: [
-            { text: "👉 Tức giận gào lên: 'Mày là con nói láo!'.", nextScene: "minh_5_2_sai_a" },
-            { text: "👉 Ức phát khóc, năn nỉ Cô giáo phải tin mình.", nextScene: "minh_5_2_sai_b" },
-            { text: "👉 Lạnh lùng nói: 'Cô check vân tay trên tệp giấy vụn xem có vân tay của ai vò nát không. Và check vết mực đỏ từ bức tranh có còn dính trên áo đồng phục của Trường không'.", nextScene: "minh_5_3" }
+            { text: "👉 Tức giận gào lên tranh cãi với Trường ngay trước mặt cô.", nextScene: "minh_5_2_sai_a" },
+            { text: "👉 Bật khóc và chỉ biết xin cô giáo tin mình mà không đưa ra bằng chứng.", nextScene: "minh_5_2_sai_b" },
+            { text: "👉 Đề nghị cô giáo kiểm tra: 'Thưa cô, trên bức tranh vẫn còn vết mực và màu vẽ có thể dính trên tay áo của bạn Trường ạ'.", nextScene: "minh_5_3" }
         ]
     },
     "minh_5_2_sai_a": {
-        charName: "MINH (Cảnh 5.2: Thất bại)",
+        charName: "MINH (Cảnh 5.2: Mất bình tĩnh)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Gào hét cãi bới trước mặt giáo viên
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - SẬP BẪY MẤT BÌNH TĨNH",
+        resultTitle: "CHƯA PHÙ HỢP - GÂY RỐI BUỔI LÀM VIỆC",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Sự mất bình tĩnh trước mặt Cô giáo khiến lời tố cáo của Minh kém đi phần đáng tin cậy. Trường dễ dàng thao túng tâm lý giáo viên.",
+        story: "Cãi vã trước mặt cô giáo làm buổi làm việc trở nên căng thẳng. Hãy để giáo viên là người phân xử dựa trên thông tin được cung cấp.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_5_2", isUndo: true }]
     },
     "minh_5_2_sai_b": {
-        charName: "MINH (Cảnh 5.2: Thất bại)",
+        charName: "MINH (Cảnh 5.2: Thiếu lập luận)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - SỰ CAM CHỊU BẤT LỰC",
+        resultTitle: "CHƯA HIỆU QUẢ - CẦN CUNG CẤP CĂN CỨ",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Nước mắt không phải là bằng chứng kỷ luật. Cô giáo vì không đủ căn cứ nên chỉ nhắc nhở cả 2 bạn về lớp, sự việc rơi vào quên lãng.",
+        story: "Nước mắt không thể thay thế cho các minh chứng. Hãy bình tĩnh chỉ ra những điểm bất hợp lý trong lời nói của Trường.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_5_2", isUndo: true }]
     },
 
     "minh_5_3": {
-        charName: "MINH (Cảnh 5.3: Cú Chốt Hạ)",
+        charName: "MINH (Cảnh 5.3: Giải Quyết Công Bằng)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "normal",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Trường giật thột nhìn xuống cổ tay áo, quả nhiên có vết màu đỏ dính lại từ lúc xé vụn bức tranh. Cô giáo lập tức yêu cầu Trường viết bản tường trình.",
+        story: "Cô giáo yêu cầu kiểm tra và thấy có vết màu trên áo của Trường. Trường lúng túng thừa nhận lỗi và xin lỗi Minh.",
         choices: [
-            { text: "👉 Tha cho Trường nếu nó xin lỗi để giữ hòa khí.", nextScene: "minh_5_3_sai_a" },
-            { text: "👉 Yêu cầu đuổi học Trường vĩnh viễn.", nextScene: "minh_5_3_sai_b" },
-            { text: "👉 Yêu cầu Trường bồi thường đúng 450k tiền màu và công khai xin lỗi trên loa phát thanh trường về hành vi miệt thị sở thích cá nhân.", nextScene: "minh_5_thanh_cong" }
+            { text: "👉 Cho qua sự việc dễ dàng mà không yêu cầu khắc phục hậu quả.", nextScene: "minh_5_3_sai_a" },
+            { text: "👉 Gay gắt yêu cầu cô giáo phải phạt đuổi học Trường.", nextScene: "minh_5_3_sai_b" },
+            { text: "👉 Chấp nhận lời xin lỗi và đề nghị Trường đền bù một cuốn sổ vẽ mới theo đúng quy định.", nextScene: "minh_5_thanh_cong" }
         ]
     },
     "minh_5_3_sai_a": {
-        charName: "MINH (Cảnh 5.3: Thất bại)",
+        charName: "MINH (Cảnh 5.3: Quá dễ dãi)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - LÒNG TỐT ĐẶT SAI CHỖ",
+        resultTitle: "CHƯA TRIỆT ĐỂ - THIẾU TÍNH RĂN ĐE",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_1.webp",
-        story: "Sự nhân nhượng quá dễ dàng khiến kẻ xấu không thấy được cái giá phải trả. Tụi nó vẫn ngấm ngầm coi thường sở thích của Minh.",
+        story: "Bỏ qua mà không yêu cầu bồi thường thiệt hại có thể khiến hành vi thiếu tôn trọng lặp lại. Cần có sự cam kết khắc phục từ phía người làm sai.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_5_3", isUndo: true }]
     },
     "minh_5_3_sai_b": {
-        charName: "MINH (Cảnh 5.3: Thất bại)",
+        charName: "MINH (Cảnh 5.3: Đòi hỏi thái quá)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Đòi hỏi hình phạt quá cực đoan vô lý
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - HÌNH PHẠT KHÔNG TƯƠNG XỨNG",
+        resultTitle: "CHƯA PHÙ HỢP - HÌNH PHẠT KHÔNG TƯƠNG XỨNG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Mức phạt đuổi học cho hành vi xé giấy là quá vô lý với luật Giáo dục. Ban Giám Hiệu đánh giá Minh là một học sinh có tâm lý thù hằn và cực đoan.",
+        story: "Việc đề nghị một hình phạt quá nặng như đuổi học cho một sự cố nhỏ là thiếu bao dung. Nhà trường sẽ có biện pháp kỷ luật phù hợp với lứa tuổi.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_5_3", isUndo: true }]
     },
     "minh_5_thanh_cong": {
         charName: "MINH (Kết Quả Màn 5)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_4_Attack.webp",
-        charEmotion: "victory", // 👉 Chiến thắng vinh quang tự hào
+        charEmotion: "victory", 
         bgTheme: "border-indigo-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - SỰ TRÂN TRỌNG BẢN THÂN",
+        resultTitle: "THÀNH CÔNG - BẢO VỆ SỰ TÔN TRỌNG",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_4_Scene_10.webp",
-        story: "Sự bồi thường thỏa đáng và lời xin lỗi công khai đã đập tan mọi định kiến giới trong lớp. Không có luật nào cấm con trai yêu nghệ thuật. Tháng sau, Minh dùng chính bộ màu đó vẽ nên bức tranh đạt giải Nhất thành phố!",
+        story: "Nhờ sự cương quyết của Minh, Trường đã phải bồi thường thiệt hại và hiểu ra bài học về tôn trọng sở thích cá nhân. Định kiến về giới tính không thể cản bước đam mê. Minh đã tự tin tiếp tục vẽ những tác phẩm tuyệt vời của mình!",
         choices: [{ text: "➔ Chuyển sang Màn 6: Bạo Lực Thể Thao", nextScene: "minh_man_6" }]
     },
 
@@ -939,380 +939,380 @@ const DATA_MINH = {
     // MÀN 6: BẠO LỰC THỂ THAO (CÔ LẬP TRÊN SÂN)
     // ------------------------------------------
     "minh_man_6": {
-        charName: "MINH (Cảnh 6: Cô Lập Tinh Vi)",
+        charName: "MINH (Cảnh 6: Sự Cạnh Tranh Không Lành Mạnh)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Cân nhắc chuyển đổi tư duy chiến thuật thi đấu
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Đại hội thể thao trường. Minh là tiền đạo xuất sắc, nhưng Đội trưởng (do ghen tị) đã ngầm lệnh cho cả đội KHÔNG AI ĐƯỢC CHUYỀN BÓNG cho Minh. Dù Minh đứng rất thoáng, họ thà mất bóng chứ không chuyền. Cả khán đài bắt đầu chỉ trỏ chê cười Minh 'tàng hình' trên sân.",
+        story: "Trong giải bóng đá nội bộ, Minh thi đấu rất nỗ lực nhưng lại bị một số thành viên trong đội cố tình cô lập, không chuyền bóng do xích mích cá nhân từ trước. Minh cảm thấy mình bị thừa thãi trên sân.",
         choices: [
-            { text: "👉 Tủi thân chạy khỏi sân, về nhà xin mẹ viết đơn xin rút khỏi đội bóng.", nextScene: "minh_6_sai_a" },
-            { text: "👉 Chửi um lên trên sân: 'Đá đấm kiểu *** gì vậy? Bọn mày mù à?'.", nextScene: "minh_6_sai_b" },
-            { text: "👉 Nhận ra vấn đề, ngừng xin bóng. Lùi sâu về phần sân nhà, chủ động cắt bóng phòng ngự cực rát để chứng minh giá trị.", nextScene: "minh_6_1" }
+            { text: "👉 Chán nản xin rời khỏi đội bóng ngay giữa hiệp đấu.", nextScene: "minh_6_sai_a" },
+            { text: "👉 Tức giận lớn tiếng trách móc đồng đội thi đấu không công bằng trên sân.", nextScene: "minh_6_sai_b" },
+            { text: "👉 Không bận tâm đến việc bị cô lập, chủ động lùi về phòng ngự và hỗ trợ bọc lót cho đội.", nextScene: "minh_6_1" }
         ]
     },
     "minh_6_sai_a": {
-        charName: "MINH (Cảnh 6: Thất bại)",
+        charName: "MINH (Cảnh 6: Bỏ cuộc sớm)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - SỰ ĐẦU HÀNG ĐÁNG THẤT VỌNG",
+        resultTitle: "CHƯA HIỆU QUẢ - ĐÁNH MẤT CƠ HỘI",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Rời bỏ đam mê vì sự ganh ghét của kẻ khác là điều tồi tệ nhất. Đội trưởng đắc ý vì đã loại bỏ được cái gai trong mắt, còn Minh mãi mãi mang tiếng là kẻ hèn nhát bỏ cuộc.",
+        story: "Rời bỏ đội bóng vì sự bất công sẽ làm Minh đánh mất cơ hội thể hiện đam mê thể thao. Hãy tìm cách khẳng định giá trị của mình qua những pha bóng đẹp.",
         choices: [{ text: "↺ Suy ngẫm và thử lại", nextScene: "minh_man_6", isUndo: true }]
     },
     "minh_6_sai_b": {
-        charName: "MINH (Cảnh 6: Thất bại)",
+        charName: "MINH (Cảnh 6: Gây mất đoàn kết)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Chửi thề trên sân thi đấu bị thẻ vàng
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - RỐI TRÍ VÔ LÝ",
+        resultTitle: "CHƯA PHÙ HỢP - PHẢN ỨNG THIẾU TÍNH XÂY DỰNG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Chửi thề trên sân khiến Trọng tài lập tức rút thẻ Vàng cảnh cáo Minh vì thái độ phi thể thao. Khán giả càng chê cười Minh là cầu thủ kém tắm lại hay cọc.",
+        story: "Trách móc trên sân làm ảnh hưởng tiêu cực đến tinh thần toàn đội và hình ảnh của chính Minh trong mắt khán giả. Hãy dùng hành động chuyên môn để trả lời.",
         choices: [{ text: "↺ Suy ngẫm và thử lại", nextScene: "minh_man_6", isUndo: true }]
     },
 
     // 🌟 [MINI-GAME 5: BALANCE - CẢN CƠN GIẬN ĐỂ KHÔNG PHẠM LỖI TRẢ ĐŨA] 🌟
     "minh_6_1": {
-        charName: "MINH (Cảnh 6.1: Đòn Thù Độc Ác)",
+        charName: "MINH (Cảnh 6.1: Pha Phạm Lỗi Nguy Hiểm)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Nén đau kiềm chế cơn thịnh nộ không trả đũa
+        charEmotion: "think", 
         sfx: "sfx_heartbeat",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Thấy Minh cướp được bóng từ đối phương và chơi quá hay ở vị trí phòng ngự, Đội trưởng đội nhà cay cú. Trong một pha tranh chấp góc phạt góc, Đội trưởng cố tình xoạc bóng bằng gầm giày thẳng vào mắt cá chân Minh khiến Minh ngã gục rách da.",
+        story: "Thấy Minh vẫn chơi tốt và cắt được nhiều đường bóng quan trọng, một cầu thủ đội bạn cố tình xô ngã Minh bằng những tiểu xảo liên tục để khiêu khích.",
         
         minigame: {
             type: "balance",
             duration: 6,
-            title: "KIỀM CHẾ CƠN GIẬN",
-            description: "Cơn thịnh nộ đang kích động bạn đánh trả (Trượt về Đỏ). Bấm nhấp thật nhanh nút 'LÁI VỀ LÝ TRÍ' để giữ tinh thần luôn trong vùng Xanh suốt 6 giây, né Thẻ Đỏ!",
+            title: "KIỀM CHẾ CẢM XÚC",
+            description: "Đối thủ đang cố tình chọc tức để bạn phạm lỗi trả đũa (Trượt về Đỏ). Bấm nhấp thật nhanh nút 'LÁI VỀ LÝ TRÍ' để giữ tinh thần thể thao trong vùng Xanh!",
             successScene: "minh_6_2",
             failScene: "minh_6_1_sai_a"
         },
 
         choices: [
-            { text: "👉 Đạp thẳng vào ngực Đội trưởng để trả thù cú xoạc.", nextScene: "minh_6_1_sai_a" },
-            { text: "👉 Nén đau tự lết ra khỏi sân, cắn răng chịu đựng vì không muốn làm to chuyện.", nextScene: "minh_6_1_sai_b" },
-            { text: "👉 Nằm yên tại chỗ ôm chân, giơ tay gọi lớn báo hiệu Trọng tài và đội cứu thương.", nextScene: "minh_6_2" }
+            { text: "👉 Đứng dậy và lao vào đẩy ngã lại cầu thủ đó để trả đũa.", nextScene: "minh_6_1_sai_a" },
+            { text: "👉 Im lặng chịu đựng, tự mình xin thay người rời sân.", nextScene: "minh_6_1_sai_b" },
+            { text: "👉 Giữ cái đầu lạnh, báo cáo với trọng tài về hành vi chơi xấu liên tục của cầu thủ kia.", nextScene: "minh_6_2" }
         ]
     },
     "minh_6_1_sai_a": {
-        charName: "MINH (Cảnh 6.1: Thất bại)",
+        charName: "MINH (Cảnh 6.1: Hành vi bạo lực)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Trả đũa bạo lực bị đuổi khỏi sân
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - HÀNH VI CÔN ĐỒ",
+        resultTitle: "CHƯA PHÙ HỢP - VI PHẠM TINH THẦN THỂ THAO",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Hành động trả đũa bạo lực lập tức khiến Minh nhận Thẻ Đỏ trực tiếp. Bạn bị đuổi khỏi sân trong sự nhục nhã và bị cấm thi đấu vĩnh viễn.",
+        story: "Trả đũa trên sân sẽ khiến Minh bị phạt thẻ đỏ. Bạn đã rơi vào bẫy tâm lý của đối thủ và tự tước đi quyền thi đấu của mình.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_6_1", isUndo: true }]
     },
     "minh_6_1_sai_b": {
-        charName: "MINH (Cảnh 6.1: Thất bại)",
+        charName: "MINH (Cảnh 6.1: Cam chịu rủi ro)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - CHẤP NHẬN BỊ CHÀ ĐẠP",
+        resultTitle: "CHƯA HIỆU QUẢ - BỎ QUA SỰ BẢO VỆ CÔNG BẰNG",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Tự rời sân khiến Trọng tài nghĩ đó chỉ là va chạm nhẹ. Kẻ thủ ác nhếch mép cười đắc ý vì loại bỏ bạn dễ dàng mà không bị phạt.",
+        story: "Tự rời sân mà không báo cáo sự việc khiến những hành vi chơi xấu có cơ hội tiếp tục diễn ra với những bạn khác. Trọng tài có trách nhiệm bảo vệ sự công bằng trên sân.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_6_1", isUndo: true }]
     },
 
     "minh_6_2": {
-        charName: "MINH (Cảnh 6.2: Sự Bao Che Đê Hèn)",
+        charName: "MINH (Cảnh 6.2: Cách Xử Lý Của Trọng Tài)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dùng luật bóng đá và y tế để làm rõ sự thiển cận
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Trọng tài (là một thầy giáo Thể chất thân với Đội trưởng) chạy tới. Thầy phẩy tay: 'Do trơn trượt vô tình va quẹt thôi, Minh đứng dậy đá tiếp đi, bóng đá nam nhi va chạm chút có sao đâu'.",
+        story: "Trọng tài cho rằng đó chỉ là va chạm vô tình và không đưa ra thẻ phạt. Minh cảm thấy đau nhẹ ở vùng bị xô ngã.",
         choices: [
-            { text: "👉 Uất ức tháo áo đấu ném xuống sân bỏ về.", nextScene: "minh_6_2_sai_a" },
-            { text: "👉 Ngậm đắng nuốt cay đứng dậy chạy khập khiễng để đá tiếp.", nextScene: "minh_6_2_sai_b" },
-            { text: "👉 Chỉ vào vết giày đinh in rõ trên bắp chân: 'Trọng tài, đây là pha đạp bóng bằng gầm giày triệt hạ. Nếu thầy không check VAR hoặc phạt thẻ, em yêu cầu dừng trận đấu để y tế lập biên bản chấn thương!'.", nextScene: "minh_6_3" }
+            { text: "👉 Tỏ thái độ vùng vằng, ném chai nước xuống sân phản đối.", nextScene: "minh_6_2_sai_a" },
+            { text: "👉 Cắn răng chịu đau tiếp tục thi đấu để không bị cho là yếu đuối.", nextScene: "minh_6_2_sai_b" },
+            { text: "👉 Đề nghị bác sĩ của ban tổ chức kiểm tra y tế và xin tạm dừng thi đấu nếu cảm thấy không ổn.", nextScene: "minh_6_3" }
         ]
     },
     "minh_6_2_sai_a": {
-        charName: "MINH (Cảnh 6.2: Thất bại)",
+        charName: "MINH (Cảnh 6.2: Thái độ phản ứng)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Tháo áo ném xuống sân phản đối thiếu kiềm chế
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - THÁI ĐỘ PHI THỂ THAO",
+        resultTitle: "CHƯA PHÙ HỢP - HÀNH VI QUÁ KHÍCH",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Hành động ném áo thi đấu là sự xúc phạm đối với màu cờ sắc áo của trường. Bạn tự làm mất đi quyền lên tiếng của mình.",
+        story: "Hành động ném đồ vật thể hiện sự thiếu chuyên nghiệp và không thay đổi được quyết định của trọng tài.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_6_2", isUndo: true }]
     },
     "minh_6_2_sai_b": {
-        charName: "MINH (Cảnh 6.2: Thất bại)",
+        charName: "MINH (Cảnh 6.2: Bỏ qua sức khỏe)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - ĐÁNH ĐỔI SỨC KHỎE CẢ ĐỜI",
+        resultTitle: "CHƯA AN TOÀN - NGUY CƠ CHẤN THƯƠNG THÊM",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Cố đá khi bị chấn thương khớp khiến Minh bị đứt dây chằng hoàn toàn. Giấc mơ thể thao kết thúc vĩnh viễn chỉ vì sự cam chịu mù quáng.",
+        story: "Cố thi đấu khi bị đau có thể biến một chấn thương nhẹ thành nghiêm trọng. Sức khỏe và sự an toàn của học sinh luôn là ưu tiên cao nhất trong thể thao.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_6_2", isUndo: true }]
     },
 
     "minh_6_3": {
-        charName: "MINH (Cảnh 6.3: Đứng Vững Bằng Bằng Chứng)",
+        charName: "MINH (Cảnh 6.3: Tinh Thần Đích Thực)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dùng bằng chứng video từ khán đài để định đoạt
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Sự kiên quyết của Minh cộng với tiếng la ó bất bình của các bạn khán giả trên sân khiến Thầy Trọng tài không thể bao che thêm. Đội trưởng lúng túng biện minh: 'Em... em lỡ đà thôi mà'.",
+        story: "Sau khi được xịt thuốc giảm đau, Minh trở lại sân. Thái độ thi đấu chuyên nghiệp của Minh khiến khán giả ủng hộ. Trọng tài cũng bắt đầu chú ý và thổi phạt nghiêm khắc những pha tiểu xảo của đội bạn.",
         choices: [
-            { text: "👉 Cười đểu: 'Mày hèn lắm con ạ'.", nextScene: "minh_6_3_sai_a" },
-            { text: "👉 Yêu cầu Thầy gọi bảo vệ gông cổ Đội trưởng lên phường vì tội cố ý gây thương tích.", nextScene: "minh_6_3_sai_b" },
-            { text: "👉 Đưa tay cho y tế băng bó, nói dõng dạc: 'Các bạn quay clip trên khán đài đã gửi video vào group trường rồi. Mong thầy xử lý đúng luật để trận đấu được tiếp tục'.", nextScene: "minh_6_thanh_cong" }
+            { text: "👉 Tranh thủ lúc được sút phạt để đá bóng mạnh vào người cầu thủ đội bạn.", nextScene: "minh_6_3_sai_a" },
+            { text: "👉 Khiếu nại với ban tổ chức yêu cầu cấm thi đấu cầu thủ kia.", nextScene: "minh_6_3_sai_b" },
+            { text: "👉 Tôn trọng luật thi đấu, tập trung thực hiện tốt các pha phối hợp và kiến tạo cho đồng đội ghi bàn.", nextScene: "minh_6_thanh_cong" }
         ]
     },
     "minh_6_3_sai_a": {
-        charName: "MINH (Cảnh 6.3: Thất bại)",
+        charName: "MINH (Cảnh 6.3: Trả thù ngầm)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Cười đểu xỉ nhục đối phương
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - SỰ KIÊU NGẠO VÔ DUYÊN",
+        resultTitle: "CHƯA TẾ NHỊ - MẤT ĐI SỰ CAO THƯỢNG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Mạt sát đối thủ trên sân khiến bạn mất đi sự ủng hộ của khán giả. Hình ảnh của bạn trở nên xấu xí ngang với kẻ phạm lỗi.",
+        story: "Sử dụng bóng để cố ý gây thương tổn là một hình thức chơi xấu khác. Bạn đã đánh mất tinh thần Fair-play mà mình đang cố gắng bảo vệ.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_6_3", isUndo: true }]
     },
     "minh_6_3_sai_b": {
-        charName: "MINH (Cảnh 6.3: Thất bại)",
+        charName: "MINH (Cảnh 6.3: Yêu cầu thái quá)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - HÌNH PHẠT KHÔNG THỰC TẾ",
+        resultTitle: "CHƯA PHÙ HỢP - VƯỢT QUÁ THẨM QUYỀN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Tai nạn thể thao không bị xử lý hình sự (trừ khi có tính toán giết người cực rõ ràng). Đòi hỏi quá đáng khiến Ban tổ chức cho rằng Minh đang làm lố.",
+        story: "Ban tổ chức đã có các quy định phạt thẻ đối với các lỗi thông thường. Hãy tin tưởng vào sự phân xử của ban trọng tài.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_6_3", isUndo: true }]
     },
     "minh_6_thanh_cong": {
         charName: "MINH (Kết Quả Màn 6)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "victory", // 👉 Nụ cười tự hào chuẩn men
+        charEmotion: "victory", 
         bgTheme: "border-indigo-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
-        resultTitle: "THÀNH CÔNG - SỰ CAO THƯỢNG CỦA BÓNG ĐÁ",
+        resultTitle: "THÀNH CÔNG - TINH THẦN THỂ THAO CAO THƯỢNG",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_4_Scene_12.webp",
-        story: "Đoạn clip 'check VAR' từ khán giả là bằng chứng không thể chối cãi. Đội trưởng bị Thẻ Đỏ trực tiếp đuổi khỏi giải. Dù chấn thương, Minh vẫn nhận được tràng pháo tay sấm sét của toàn trường vì sự kiên cường và hiểu luật. Thắng làm vua, thua làm... thẻ đỏ!",
-        choices: [{ text: "➔ Chuyển sang Màn 7: Bản Án Vu Khống", nextScene: "minh_man_7" }]
+        story: "Bằng sự điềm tĩnh và tôn trọng luật lệ, Minh đã tạo ra những đường chuyền quyết định giúp đội nhà chiến thắng. Các thành viên trong đội cũng nhận ra sai lầm khi cô lập Minh và đã đến xin lỗi. Khả năng giữ cái đầu lạnh đã giúp bạn tỏa sáng rực rỡ!",
+        choices: ["➔ Chuyển sang Màn 7: Bẫy Vu Khống"]
     },
 
     // ------------------------------------------
-    // MÀN 7: BẪY VU KHỐNG (NHÉT POD / ĐỒ CẤM)
+    // MÀN 7: BẪY VU KHỐNG (NHỮNG MÓN ĐỒ LẠ)
     // ------------------------------------------
     "minh_man_7": {
-        charName: "MINH (Cảnh 7: Cú Bắt Trọng Tài)",
+        charName: "MINH (Cảnh 7: Sự Cố Bất Ngờ)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Tư duy cẩn trọng, từ chối mở cặp tại chỗ để bảo vệ bằng chứng
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Để quyết đuổi Minh khỏi trường, băng nhóm cá biệt đã lén nhét 2 cây Vape (thuốc lá điện tử) vào balo của Minh. Ngay tiết sau, Giám thị bất ngờ vào lớp kiểm tra tư trang: 'Thầy nhận được tin báo lớp ta có người giấu đồ cấm'. Giám thị đi thẳng tới bàn của Minh.",
+        story: "Một nhóm học sinh cá biệt đã lén bỏ thuốc lá điện tử vào cặp của Minh khi cậu không có trong lớp. Lát sau, thầy Giám thị đi kiểm tra đột xuất và yêu cầu Minh mở cặp vì 'có người báo cáo'.",
         choices: [
-            { text: "👉 Tự tin mở toang cặp cho thầy xem vì biết mình không hút thuốc.", nextScene: "minh_7_sai_a" },
-            { text: "👉 Giằng lại cặp: 'Thầy không có lệnh khám xét, thầy xâm phạm quyền riêng tư của em!'.", nextScene: "minh_7_sai_b" },
-            { text: "👉 Khoan mở cặp, nói to: 'Thưa thầy, em vừa đi vệ sinh để cặp ở lớp. Để khách quan, em xin phép cầm cặp lên phòng Ban Giám Hiệu có camera rồi mới mở ạ'.", nextScene: "minh_7_1" }
+            { text: "👉 Tự tin mở toang cặp ra ngay lập tức trước mặt mọi người vì nghĩ mình vô tội.", nextScene: "minh_7_sai_a" },
+            { text: "👉 Tỏ ra chống đối, giằng lại cặp không cho thầy giáo kiểm tra.", nextScene: "minh_7_sai_b" },
+            { text: "👉 Khoanh tay lại, thưa với thầy: 'Cặp em vừa để ngoài hành lang vắng. Xin thầy mời giáo viên chủ nhiệm chứng kiến và mang cặp lên văn phòng có camera rồi mới mở ạ'.", nextScene: "minh_7_1" }
         ]
     },
     "minh_7_sai_a": {
-        charName: "MINH (Cảnh 7: Thất bại)",
+        charName: "MINH (Cảnh 7: Thiếu sự cảnh giác)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - SẬP BẪY VÌ QUÁ TỰ TIN",
+        resultTitle: "CHƯA AN TOÀN - THIẾU SỰ BẢO VỆ TỪ GIÁO VIÊN",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Vừa mở cặp, 2 cây Vape lăn lông lốc ra sàn. Cả lớp ồ lên. Việc mở cặp tại hiện trường khiến Minh lập tức bị quy tội tàng trữ đồ cấm trước hàng chục nhân chứng.",
+        story: "Việc mở cặp ngay lập tức giữa lớp khiến Minh bất ngờ rơi vào tình thế 'tình ngay lý gian' khi đồ lạ rơi ra. Đám đông dễ bị kích động, khiến bạn gặp khó khăn trong việc thanh minh.",
         choices: [{ text: "↺ Lấy lại bình tĩnh và thử lại", nextScene: "minh_man_7", isUndo: true }]
     },
     "minh_7_sai_b": {
-        charName: "MINH (Cảnh 7: Thất bại)",
+        charName: "MINH (Cảnh 7: Phản ứng chống đối)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Giằng co cãi lý sai luật với giám thị
+        charEmotion: "angry", 
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - CÃI LÝ VÔ TÁC DỤNG",
+        resultTitle: "CHƯA PHÙ HỢP - CẦN HỢP TÁC VỚI NHÀ TRƯỜNG",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Trong nội quy nhà trường, Giám thị CÓ QUYỀN kiểm tra tư trang học sinh khi nghi ngờ vi phạm. Việc giằng co, cãi lý sai luật khiến Minh bị áp giải lên phòng bảo vệ ngay lập tức.",
+        story: "Nhà trường có quyền kiểm tra tư trang để đảm bảo an ninh học đường. Từ chối hợp tác sẽ khiến bạn bị nghi ngờ giấu đồ cấm và vi phạm nội quy kỷ luật.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_man_7", isUndo: true }]
     },
 
-    // 🌟 [MINI-GAME 6: DEBATE - PHẢN BIỆN THÉP TRƯỚC MẶT HIỆU TRƯỞNG] 🌟
+    // 🌟 [MINI-GAME 6: DEBATE - YÊU CẦU TRÍCH XUẤT CAMERA KHÁCH QUAN] 🌟
     "minh_7_1": {
-        charName: "MINH (Cảnh 7.1: Mũi Khoan Trực Diện)",
+        charName: "MINH (Cảnh 7.1: Làm Rõ Sự Việc Tại Văn Phòng)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Lý trí quyết liệt đòi lấy dấu vân tay trên Vape
+        charEmotion: "think", 
         sfx: "sfx_heartbeat",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Tại phòng Ban Giám Hiệu (BGH) có hệ thống camera thu âm, khi mở cặp ra thấy 2 cây Vape, Thầy Hiệu trưởng rất thất vọng: 'Minh, em là trò giỏi mà lại dính vào tệ nạn này sao? Thầy phải gọi Công an và Phụ huynh lên lập biên bản đuổi học'.",
+        story: "Khi mở cặp dưới sự giám sát của camera và giáo viên, hai điếu thuốc lá điện tử xuất hiện. Thầy Giám thị cau mày: 'Minh, thầy cần em giải trình rõ việc tàng trữ đồ cấm này'.",
         
         minigame: {
             type: "debate",
             duration: 3.5,
-            title: "PHẢN BIỆN THÉP",
-            description: "Thầy Hiệu trưởng sắp ký biên bản! Có 3.5 giây phản xạ bấm ngay vào 'Luận Điểm Hợp Pháp' đanh thép nhất để minh hoan!",
+            title: "TƯ DUY PHẢN BIỆN",
+            description: "Thầy đang đợi lời giải trình! Có 3.5 giây phản xạ bấm ngay vào 'Luận điểm Hợp lý' để bảo vệ sự trong sạch của bản thân!",
             qteOptions: [
-              { text: "QUỲ XUỐNG VAN XIN THẦY THA THỨ", correct: false },
-              { text: "GÀO LÊN ĐỔ TỘI CHO THẰNG BẢO", correct: false },
-              { text: "YÊU CẦU CÔNG AN LẤY DẤU VÂN TAY TRÊN VAPE", correct: true }
+              { text: "SỢ HÃI NHẬN LỖI BỪA ĐỂ MONG THA THỨ", correct: false },
+              { text: "ĐỔ LỖI NGAY CHO BẠN BẢO NGỒI CẠNH BÀN", correct: false },
+              { text: "YÊU CẦU THẦY KIỂM TRA CAMERA LỚP HỌC GIỜ NGHỈ", correct: true }
             ],
             successScene: "minh_7_2",
             failScene: "minh_7_1_sai_a"
         },
 
         choices: [
-            { text: "👉 Quỳ xuống van xin thầy tha cho mình một lần vì sợ bị bố mẹ đánh.", nextScene: "minh_7_1_sai_a" },
-            { text: "👉 Gào lên: 'Là thằng Bảo nhét vào cặp em! Thầy đi mà bắt nó!'.", nextScene: "minh_7_1_sai_b" },
-            { text: "👉 Dõng dạc nói: 'Tuyệt vời ạ, thầy hãy gọi Công an ngay lập tức giúp em. Em yêu cầu lấy dấu vân tay trên thân 2 cây Vape này!'.", nextScene: "minh_7_2" }
+            { text: "👉 Hoảng sợ, xin thầy bỏ qua và hứa không mang đồ này đến trường nữa.", nextScene: "minh_7_1_sai_a" },
+            { text: "👉 Khẳng định chắc nịch là do một bạn cụ thể trong lớp có hiềm khích nhét vào.", nextScene: "minh_7_1_sai_b" },
+            { text: "👉 Điềm tĩnh khẳng định: 'Thưa thầy đồ này không phải của em. Xin thầy trích xuất camera lớp học để xem có ai tiếp cận cặp của em không ạ'.", nextScene: "minh_7_2" }
         ]
     },
     "minh_7_1_sai_a": {
-        charName: "MINH (Cảnh 7.1: Thất bại)",
+        charName: "MINH (Cảnh 7.1: Ngầm nhận lỗi)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - NGẦM THỪA NHẬN TỘI",
+        resultTitle: "CHƯA HIỆU QUẢ - TỰ ĐÁNH MẤT QUYỀN MINH OAN",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Quỳ lạy và xin tha nghĩa là bạn xác nhận đó là đồ của mình. Tương lai học tập của Minh chính thức chấm dứt bằng một án kỷ luật nhục nhã.",
+        story: "Nhận lỗi cho việc mình không làm vì hoảng sợ sẽ khiến Minh phải đối mặt với hình thức kỷ luật học đường và mang tiếng oan.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_7_1", isUndo: true }]
     },
     "minh_7_1_sai_b": {
-        charName: "MINH (Cảnh 7.1: Thất bại)",
+        charName: "MINH (Cảnh 7.1: Vu khống người khác)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Gào lên đổ lỗi mù quáng
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - VU KHỐNG KHÔNG CĂN CỨ",
+        resultTitle: "CHƯA PHÙ HỢP - THIẾU CĂN CỨ KẾT TỘI",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Đổ lỗi cho người khác khi không có một manh mối nào trong tay khiến BGH coi Minh là kẻ ngoan cố, dối trá. Tội càng thêm nặng.",
+        story: "Đổ lỗi khi chưa có bằng chứng rõ ràng là hành vi sai trái và không giúp thầy cô xác định được sự thật của vấn đề.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_7_1", isUndo: true }]
     },
 
     "minh_7_2": {
-        charName: "MINH (Cảnh 7.2: Kẻ Gài Bẫy Rung Sợ)",
+        charName: "MINH (Cảnh 7.2: Tìm Ra Sự Thật)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "think", // 👉 Dứt khoát không khoan nhượng cho cạm bẫy chất cấm
+        charEmotion: "think", 
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Thấy Minh quá tự tin đòi gọi Công an lấy dấu vân tay, Bảo (đứa đi cùng báo cáo) bắt đầu đổ mồ hôi, mặt tái nhợt: 'Thôi thầy... hay là chỉ phạt cảnh cáo nó thôi... gọi Công an làm lớn chuyện trường mình mất thi đua...'.",
+        story: "Thấy Minh tự tin đề nghị kiểm tra camera, một bạn trong nhóm cá biệt (là người báo cáo lúc nãy) bắt đầu lo lắng và xin thầy Giám thị bỏ qua sự việc để tập trung vào tiết học.",
         choices: [
-            { text: "👉 Đồng ý ngay: 'Dạ vâng, cảnh cáo cũng được ạ, chuyện nhỏ bỏ qua thầy ơi'.", nextScene: "minh_7_2_sai_a" },
-            { text: "👉 Tát Bảo một phát: 'Mày rén rồi à con ?'.", nextScene: "minh_7_2_sai_b" },
-            { text: "👉 Quay sang nhìn chằm chằm Bảo: 'Trường mất thi đua hay Mày sợ bị đi tù vì tội vu khống tàng trữ chất cấm? Thầy cứ gọi Công an, không được chìm xuồng vụ này!'.", nextScene: "minh_7_3" }
+            { text: "👉 Đồng ý bỏ qua để không gây thêm rắc rối cho cả lớp.", nextScene: "minh_7_2_sai_a" },
+            { text: "👉 Lớn tiếng mắng bạn đó ngay trong văn phòng vì tật xấu vu khống.", nextScene: "minh_7_2_sai_b" },
+            { text: "👉 Giữ lập trường kiên định: 'Em mong thầy vẫn tiếp tục xem camera để minh oan cho em và có biện pháp nhắc nhở bạn đã bỏ nhầm đồ'.", nextScene: "minh_7_3" }
         ]
     },
     "minh_7_2_sai_a": {
-        charName: "MINH (Cảnh 7.2: Thất bại)",
+        charName: "MINH (Cảnh 7.2: Sự dễ dãi)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - MANG DANH KẺ PHẠM TỘI",
+        resultTitle: "CHƯA TRIỆT ĐỂ - NGUY CƠ TIẾP TỤC BỊ CHƠI XẤU",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Chấp nhận cảnh cáo nghĩa là bạn chấp nhận Vape là của mình. Một vết đen vĩnh viễn trong học bạ mà bạn không bao giờ gột rửa được.",
+        story: "Bỏ qua sự việc dễ dàng sẽ khiến những tin đồn và các trò đùa ác ý tiếp tục diễn ra. Cần làm rõ vấn đề dưới góc nhìn của thầy cô.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_7_2", isUndo: true }]
     },
     "minh_7_2_sai_b": {
-        charName: "MINH (Cảnh 7.2: Thất bại)",
+        charName: "MINH (Cảnh 7.2: Mất kiểm soát ngôn từ)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Tát người trước mặt Hiệu trưởng
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - BẠO LỰC TRƯỚC MẶT HIỆU TRƯỞNG",
+        resultTitle: "CHƯA PHÙ HỢP - GÂY MẤT TRẬT TỰ VĂN PHÒNG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_7.webp",
-        story: "Bạn đã đánh mất hoàn toàn lý trí. Hành hung bạn học ngay trong phòng Hiệu trưởng khiến bạn bị bảo vệ còng tay đưa đi lập tức.",
+        story: "Quát mắng bạn bè tại phòng Giám thị thể hiện sự thiếu bình tĩnh và có thể khiến bạn bị nhắc nhở về đạo đức học sinh.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_7_2", isUndo: true }]
     },
 
     "minh_7_3": {
-        charName: "MINH (Cảnh 7.3: Màn Hạ Màn)",
+        charName: "MINH (Cảnh 7.3: Hậu Quả Của Việc Làm Sai)",
         charColor: "text-indigo-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "normal",
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
-        story: "Hiệu trưởng nhận ra sự bất thường, lập tức nhấc điện thoại gọi Công an phường. Bảo hoảng loạn tột độ, khuỵu gối xuống khóc lóc: 'Thầy ơi tha cho em, là anh Long khối 9 ép em nhét vào cặp Minh để đuổi học nó, em xin lỗi!'.",
+        story: "Camera lớp học đã ghi hình rõ ràng hành vi lén bỏ đồ cấm vào cặp Minh. Nhóm học sinh vi phạm phải làm bản kiểm điểm và xin lỗi Minh trước lớp.",
         choices: [
-            { text: "👉 Chửi bới: 'Tao không tha, tao sẽ kiện cho mày đi tù mọt gông!'.", nextScene: "minh_7_3_sai_a" },
-            { text: "👉 Mủi lòng: 'Thôi thầy tha cho bạn ấy, chắc bị ép thật'.", nextScene: "minh_7_3_sai_b" },
-            { text: "👉 Lạnh lùng nói: 'Việc xử lý hình sự hay kỷ luật là việc của pháp luật và nhà trường. Tôi chỉ cần sự trong sạch của tôi được chứng minh'.", nextScene: "minh_7_thanh_cong" }
+            { text: "👉 Có thái độ thách thức, cười nhạo nhóm bạn đó khi họ xin lỗi.", nextScene: "minh_7_3_sai_a" },
+            { text: "👉 Phản đối, yêu cầu nhà trường phải có biện pháp cực kỳ nặng nề với các bạn đó.", nextScene: "minh_7_3_sai_b" },
+            { text: "👉 Chấp nhận lời xin lỗi và hy vọng các bạn sẽ rút ra bài học kinh nghiệm sâu sắc để không lặp lại hành vi này.", nextScene: "minh_7_thanh_cong" }
         ]
     },
     "minh_7_3_sai_a": {
-        charName: "MINH (Cảnh 7.3: Thất bại)",
+        charName: "MINH (Cảnh 7.3: Thái độ kiêu ngạo)",
         charColor: "text-rose-500",
         charSprite: "assets/characters/Char_4.webp",
-        charEmotion: "angry", // 👉 Kiêu ngạo, mạt sát người khác mất hình ảnh
+        charEmotion: "angry", 
         bgTheme: "border-rose-500/80 bg-rose-950/90 animate__shakeX",
         isResult: true,
-        resultTitle: "THẤT BẠI - THÁI ĐỘ NGẠO MẠN",
+        resultTitle: "CHƯA TẾ NHỊ - THIẾU SỰ BAO DUNG",
         resultColor: "text-rose-500",
         illustration: "assets/scenes/Char_4_Scene_13.webp",
-        story: "Ngạo mạn khi thắng thế sẽ làm mất đi hình ảnh của một người đàn ông trưởng thành. Hãy để luật pháp làm việc của nó, bạn không phải là quan tòa.",
+        story: "Việc cười nhạo người đang chịu phạt không thể hiện sự bao dung và tinh thần xây dựng trong tập thể. Hãy để sự việc khép lại một cách văn minh.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_7_3", isUndo: true }]
     },
     "minh_7_3_sai_b": {
-        charName: "MINH (Cảnh 7.3: Thất bại)",
+        charName: "MINH (Cảnh 7.3: Đòi hỏi khắt khe)",
         charColor: "text-amber-400",
         charSprite: "assets/characters/Char_4.webp",
         charEmotion: "cry",
         bgTheme: "border-amber-500/50 bg-slate-900/95",
         isResult: true,
-        resultTitle: "THẤT BẠI - LÒNG THƯƠNG HẠI SAI CHỖ",
+        resultTitle: "CHƯA PHÙ HỢP - QUYỀN QUYẾT ĐỊNH THUỘC VỀ NHÀ TRƯỜNG",
         resultColor: "text-amber-400",
         illustration: "assets/scenes/Char_4_Scene_11.webp",
-        story: "Tha thứ ngay lập tức cho tội vu khống sẽ tạo tiền lệ xấu. Đứa trẻ làm sai phải chịu trách nhiệm, Long đứng đằng sau sẽ thoát tội nếu vụ này bị chìm xuồng.",
+        story: "Nhà trường sẽ có những biện pháp giáo dục và răn đe phù hợp với học sinh. Việc đòi hỏi những hình thức kỷ luật thái quá là vượt quá thẩm quyền của học sinh.",
         choices: [{ text: "↺ Làm lại bước này", nextScene: "minh_7_3", isUndo: true }]
     },
     "minh_7_thanh_cong": {
         charName: "MINH (Kết Quả Cuối Cùng)",
         charColor: "text-emerald-400",
         charSprite: "assets/characters/Char_4_Attack.webp",
-        charEmotion: "victory", // 👉 Chiến thắng vinh quang rực rỡ
+        charEmotion: "victory", 
         bgTheme: "border-indigo-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
         resultTitle: "CHIẾN THẮNG RỰC RỠ!",
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_4_Scene_14.webp",
-        story: "Sự bình tĩnh, hiểu biết pháp luật khoa học (dấu vân tay) đã cứu Minh khỏi một âm mưu thâm độc. Công an vào cuộc, Long 'đại ca' và băng nhóm bị tóm gọn tàn dư. Minh trở thành biểu tượng của sự kiên cường và lý trí thép trong trường học!",
+        story: "Nhờ sự điềm tĩnh và biết cách tự bảo vệ mình bằng yêu cầu kiểm tra dữ liệu khách quan từ nhà trường, Minh đã dễ dàng vượt qua được cái bẫy vu khống. Minh chứng minh được rằng sự thật luôn chiến thắng khi chúng ta không từ bỏ và biết cách ứng xử đúng đắn, dựa vào pháp luật và thầy cô!",
         choices: [{ text: "🏆 Chúc mừng bạn hoàn thành Tuyến MINH", nextScene: "RESET_GAME" }]
     }
 };
