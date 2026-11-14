@@ -14,9 +14,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Tối thứ 7, điện thoại Mai rung liên tục. Mở nhóm chat của lớp, Mai sững sờ thấy một bức ảnh chụp lén mình lúc đang buồn bã bị cắt ghép trêu chọc kèm dòng chú thích thiếu tôn trọng. Nhiều bạn trong lớp đang thả biểu tượng cười và bình luận hùa theo.",
         choices: [
-            { text: "👉 Nhắn tin ngay cho Cô GVCN trong lúc hoảng loạn mà chưa kịp lưu lại hình ảnh làm minh chứng.", nextScene: "mai_1_sai_a" },
-            { text: "👉 Tức giận nhắn thẳng vào nhóm lời lẽ gay gắt để yêu cầu các bạn xóa ảnh ngay lập tức.", nextScene: "mai_1_sai_b" },
-            { text: "👉 Hít thở sâu, khoan phản hồi vào nhóm. Chụp màn hình toàn bộ tin nhắn và hình ảnh để lưu lại bằng chứng.", nextScene: "mai_1_1" }
+            { text: "👉 Nhắn tin báo cho giáo viên chủ nhiệm ngay lập tức mà quên không chụp lại những bình luận đó.", nextScene: "mai_1_sai_a" },
+            { text: "👉 Dùng những lời lẽ cứng rắn nhắn thẳng vào nhóm để cảnh cáo các bạn xóa ảnh ngay lập tức.", nextScene: "mai_1_sai_b" },
+            { text: "👉 Khoan phản hồi vào nhóm vội, chụp màn hình toàn bộ tin nhắn và hình ảnh để làm bằng chứng.", nextScene: "mai_1_1" }
         ]
     },
     "mai_1_sai_a": {
@@ -66,9 +66,9 @@ const DATA_MAI = {
         },
 
         choices: [
-            { text: "👉 Đăng trạng thái lên trang cá nhân với lời lẽ trách móc nặng nề để đáp trả.", nextScene: "mai_1_1_sai_a" },
-            { text: "👉 Tự rời khỏi nhóm lớp và chặn liên lạc với mọi người để không phải nhìn thấy tin nhắn nữa.", nextScene: "mai_1_1_sai_b" },
-            { text: "👉 Nhắn tin riêng cho Lan (lớp phó học tập) và Cô chủ nhiệm kèm ảnh chụp màn hình để nhờ can thiệp.", nextScene: "mai_1_2" }
+            { text: "👉 Đăng trạng thái lên trang cá nhân với lời lẽ trách móc nặng nề để công khai đáp trả lại.", nextScene: "mai_1_1_sai_a" },
+            { text: "👉 Tự rời khỏi nhóm lớp và chặn liên lạc với mọi người để không phải nhìn thấy những tin nhắn đó.", nextScene: "mai_1_1_sai_b" },
+            { text: "👉 Gửi tin nhắn riêng cho lớp phó và cô chủ nhiệm kèm hình ảnh bằng chứng nhờ các cô hỗ trợ.", nextScene: "mai_1_2" }
         ]
     },
     "mai_1_1_sai_a": {
@@ -106,9 +106,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Nhờ Lan lên tiếng nhắc nhở và cô giáo can thiệp, các bình luận trong nhóm lớp đã dừng lại. Tuy nhiên hôm sau, trên trang Confession tự phát của học sinh xuất hiện một bài đăng ẩn danh bịa đặt thông tin không đúng sự thật về Mai.",
         choices: [
-            { text: "👉 Dùng tài khoản cá nhân vào phần bình luận để tranh cãi với các tài khoản ẩn danh.", nextScene: "mai_1_2_sai_a" },
-            { text: "👉 Chỉ bấm nút báo cáo trên mạng xã hội rồi im lặng tự chịu đựng một mình.", nextScene: "mai_1_2_sai_b" },
-            { text: "👉 Chia sẻ sự việc với Bố Mẹ và cùng gia đình gửi toàn bộ bằng chứng lên Ban Giám Hiệu nhà trường.", nextScene: "mai_1_3" }
+            { text: "👉 Sử dụng tài khoản cá nhân vào thẳng phần bình luận để tranh cãi lại các thông tin nặc danh.", nextScene: "mai_1_2_sai_a" },
+            { text: "👉 Chỉ bấm nút báo cáo vi phạm trên mạng xã hội rồi im lặng chờ đợi kết quả xử lý từ hệ thống.", nextScene: "mai_1_2_sai_b" },
+            { text: "👉 Nhanh chóng chia sẻ sự việc với gia đình và đem toàn bộ bằng chứng gửi cho ban giám hiệu.", nextScene: "mai_1_3" }
         ]
     },
     "mai_1_2_sai_a": {
@@ -146,9 +146,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Ban Giám Hiệu mời học sinh quản lý trang Confession lên làm việc. Bạn này trình bày rằng bài viết được gửi qua biểu mẫu ẩn danh nên không rõ người gửi. Thầy Hiệu trưởng quay sang hỏi ý kiến của Mai và gia đình.",
         choices: [
-            { text: "👉 Cảm thấy nản lòng và xin bố mẹ cho nghỉ học vài ngày để né tránh.", nextScene: "mai_1_3_sai_a" },
-            { text: "👉 Nóng vội kết tội ngay một bạn trong lớp khi chưa đưa ra dữ liệu đối chứng.", nextScene: "mai_1_3_sai_b" },
-            { text: "👉 Cung cấp các ảnh chụp màn hình đã lưu từ trước để nhà trường đối chiếu thời gian và xác minh theo quy định.", nextScene: "mai_1_thanh_cong" }
+            { text: "👉 Cảm thấy mệt mỏi và xin phép gia đình cho nghỉ học vài ngày để tránh bị mọi người bàn tán.", nextScene: "mai_1_3_sai_a" },
+            { text: "👉 Nóng vội chỉ đích danh một người trong lớp mà không đưa ra các bằng chứng để so sánh.", nextScene: "mai_1_3_sai_b" },
+            { text: "👉 Cung cấp ảnh chụp màn hình để nhà trường đối chiếu thời gian và xác minh theo đúng quy trình.", nextScene: "mai_1_thanh_cong" }
         ]
     },
     "mai_1_3_sai_a": {
@@ -203,9 +203,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Giờ tan học tại khu vực nhà xe vắng người, một học sinh khối trên tên Vy chặn xe Mai lại. Vy giữ tay lái xe và yêu cầu: 'Ngày mai phải mang 200 nghìn nộp cho tụi chị, nếu báo cho ai biết sẽ không yên đâu'.",
         choices: [
-            { text: "👉 Cố giằng co đẩy Vy ra để lấy xe chạy đi ngay lúc đang có một mình.", nextScene: "mai_2_sai_a" },
-            { text: "👉 Rút điện thoại ra giơ lên trước mặt Vy dọa sẽ quay video lại.", nextScene: "mai_2_sai_b" },
-            { text: "👉 Giữ bình tĩnh, khéo léo nói lời trì hoãn để rời khỏi khu vực vắng người về nơi an toàn trước.", nextScene: "mai_2_1" }
+            { text: "👉 Giằng co cố gắng đẩy người bạn đó ra để lấy xe chạy đi ngay lúc mình đang bị yếu thế.", nextScene: "mai_2_sai_a" },
+            { text: "👉 Giữ bình tĩnh, nói lời trì hoãn để rời khỏi đó về nơi an toàn rồi mới tìm cách xử lý sau.", nextScene: "mai_2_1" },
+            { text: "👉 Rút ngay điện thoại ra giơ lên trước mặt bạn đó dọa sẽ quay video và gọi điện báo công an.", nextScene: "mai_2_sai_b" }
         ]
     },
     "mai_2_sai_a": {
@@ -243,9 +243,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Về đến nhà an toàn, Mai thấy bố mẹ đang bận giải quyết công việc gia đình căng thẳng nên hơi ngại mở lời. Tuy nhiên, tối đó tài khoản của Vy lại nhắn tin thúc giục chuyện nộp tiền vào sáng mai.",
         choices: [
-            { text: "👉 Tự lấy tiền tiết kiệm hoặc nói dối xin tiền bố mẹ để mang nộp cho Vy.", nextScene: "mai_2_1_sai_a" },
-            { text: "👉 Tìm vật sắc nhọn bỏ vào cặp để ngày mai tự mình đối phó nếu bị chặn đường.", nextScene: "mai_2_1_sai_b" },
-            { text: "👉 Gọi Tổng đài Quốc gia Bảo vệ Trẻ em (111) để được tư vấn và quyết định báo cho Bố Mẹ, Thầy Cô.", nextScene: "mai_2_2" }
+            { text: "👉 Tự lấy tiền tiết kiệm của mình để mang đi nộp cho xong chuyện tránh những rắc rối sau này.", nextScene: "mai_2_1_sai_a" },
+            { text: "👉 Gọi điện cho Tổng đài Bảo vệ Trẻ em (111) để nhận lời khuyên trước khi kể cho bố mẹ nghe.", nextScene: "mai_2_2" },
+            { text: "👉 Bỏ sẵn một vật cứng vào trong cặp để ngày mai tự mình phòng thân nếu có bị chặn đường tiếp.", nextScene: "mai_2_1_sai_b" }
         ]
     },
     "mai_2_1_sai_a": {
@@ -296,9 +296,9 @@ const DATA_MAI = {
         },
 
         choices: [
-            { text: "👉 Lo lắng quá nên xóa hết lịch sử trò chuyện trước khi đưa điện thoại cho thầy xem.", nextScene: "mai_2_2_sai_a" },
-            { text: "👉 Tự ý ra nhà xe gặp riêng Vy để nói chuyện phải trái trước khi thầy Giám thị tới.", nextScene: "mai_2_2_sai_b" },
-            { text: "👉 Ngồi tại phòng Giám thị an toàn, cung cấp đầy đủ tin nhắn và thời gian camera nhà xe cho thầy.", nextScene: "mai_2_3" }
+            { text: "👉 Ngồi tại phòng Giám thị an toàn, cung cấp tin nhắn đe dọa và nhờ thầy kiểm tra camera nhà xe.", nextScene: "mai_2_3" },
+            { text: "👉 Lo lắng nên tự ý xóa toàn bộ đoạn hội thoại đó trước khi đưa điện thoại cho thầy xem.", nextScene: "mai_2_2_sai_a" },
+            { text: "👉 Ra gặp riêng bạn học sinh đó tại nhà xe để nói chuyện trước khi để thầy Giám thị ra mặt.", nextScene: "mai_2_2_sai_b" }
         ]
     },
     "mai_2_2_sai_a": {
@@ -336,9 +336,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Thầy Giám thị trích xuất camera khu vực nhà xe chiều qua và mời Vy cùng phụ huynh lên làm việc. Ban đầu, Vy tìm cách chối quanh: 'Thưa thầy, em chỉ hỏi mượn tiền bạn Mai thôi chứ không hề ép buộc bạn ấy'.",
         choices: [
-            { text: "👉 Bức xúc đứng dậy lớn tiếng cãi tay đôi với Vy ngay trong phòng Giám thị.", nextScene: "mai_2_3_sai_a" },
-            { text: "👉 Lo lắng quá không dám trình bày thêm, chỉ biết khóc và mong thầy tự hiểu.", nextScene: "mai_2_3_sai_b" },
-            { text: "👉 Bình tĩnh nhờ thầy Giám thị đối chiếu tin nhắn ép nộp tiền mà Mai đã sao lưu với hình ảnh trên camera.", nextScene: "mai_2_thanh_cong" }
+            { text: "👉 Bức xúc đứng dậy lớn tiếng cãi tay đôi với người đó để chứng minh là mình nói đúng sự thật.", nextScene: "mai_2_3_sai_a" },
+            { text: "👉 Vì lo lắng nên không dám trình bày gì thêm, chỉ biết im lặng và khóc mong thầy sẽ hiểu.", nextScene: "mai_2_3_sai_b" },
+            { text: "👉 Bình tĩnh đề nghị thầy Giám thị đối chiếu nội dung tin nhắn đòi tiền với hình ảnh của camera.", nextScene: "mai_2_thanh_cong" }
         ]
     },
     "mai_2_3_sai_a": {
@@ -393,9 +393,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Trên đường đi qua dãy hành lang vắng, Mai bị nhóm của Thảo chặn đường. Một bạn giữ balo của Mai lại, trong khi Thảo tiến tới lớn tiếng bắt ép Mai phải xin lỗi vì một hiểu lầm trước đó để bạn khác quay video.",
         choices: [
-            { text: "👉 Đứng im tại góc khuất chịu đựng và không tìm cách gọi người hỗ trợ.", nextScene: "mai_3_sai_a" },
-            { text: "👉 Lớn tiếng thách thức, dùng lời lẽ nặng nề để đôi co với cả nhóm.", nextScene: "mai_3_sai_b" },
-            { text: "👉 Dứt khoát tuột quai balo ra để thoát khỏi tay bạn kia, vừa lùi nhanh về hướng cầu thang đông người vừa hô lớn.", nextScene: "mai_3_1" }
+            { text: "👉 Đứng im tại góc tường chịu trận và không dám lên tiếng để mong mọi người rời đi sớm.", nextScene: "mai_3_sai_a" },
+            { text: "👉 Dứt khoát tuột quai balo để thoát ra và chạy lùi về phía cầu thang đông người để kêu gọi.", nextScene: "mai_3_1" },
+            { text: "👉 Lớn tiếng thách thức và dùng những lời lẽ nặng nề để tranh cãi với cả nhóm ngay tại chỗ.", nextScene: "mai_3_sai_b" }
         ]
     },
     "mai_3_sai_a": {
@@ -446,9 +446,9 @@ const DATA_MAI = {
         },
 
         choices: [
-            { text: "👉 Ngồi im tại chỗ chờ đợi mà không hô hoán tìm người giúp.", nextScene: "mai_3_1_sai_a" },
-            { text: "👉 Nhặt vật cứng gần đó ném lại về phía nhóm của Thảo.", nextScene: "mai_3_1_sai_b" },
-            { text: "👉 Nhanh chóng đứng dậy chạy ra lan can cầu thang chính (nơi có camera) và hô to gọi thầy Giám thị.", nextScene: "mai_3_2" }
+            { text: "👉 Ngồi im tại chỗ lo lắng và chờ đợi mà không chủ động tìm kiếm sự giúp đỡ xung quanh.", nextScene: "mai_3_1_sai_a" },
+            { text: "👉 Nhanh chóng đứng dậy chạy về phía sảnh chính của trường và gọi to thầy giáo để nhờ can thiệp.", nextScene: "mai_3_2" },
+            { text: "👉 Tìm một vật cứng xung quanh để ném lại về phía nhóm bạn kia nhằm ngăn cản họ lại gần.", nextScene: "mai_3_1_sai_b" }
         ]
     },
     "mai_3_1_sai_a": {
@@ -486,9 +486,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Tiếng hô lớn của Mai khiến học sinh từ các lớp gần đó chạy ra hành lang quan sát. Thấy có đông người và khu vực có gắn camera, nhóm của Thảo lập tức khựng lại và tản ra.",
         choices: [
-            { text: "👉 Thấy nhóm Thảo đã dừng lại nên tự đi về lớp và giấu kín chuyện vừa xảy ra.", nextScene: "mai_3_2_sai_a" },
-            { text: "👉 Đứng lại ở hành lang tiếp tục to tiếng cãi nhau với nhóm Thảo trước đám đông.", nextScene: "mai_3_2_sai_b" },
-            { text: "👉 Đi thẳng vào phòng Giám thị ngay gần đó để trình báo sự việc và nhờ thầy cô bảo vệ.", nextScene: "mai_3_3" }
+            { text: "👉 Khi thấy nhóm kia đã bỏ đi thì cũng tự động về lớp, giấu đi chuyện vừa rồi vì ngại phiền.", nextScene: "mai_3_2_sai_a" },
+            { text: "👉 Đứng lại giữa hành lang và to tiếng khiêu khích nhóm đó trước mặt những người đang đứng xem.", nextScene: "mai_3_2_sai_b" },
+            { text: "👉 Nhanh chóng đi thẳng đến phòng Giám thị ở ngay phía trước để trình báo và nhờ thầy hỗ trợ.", nextScene: "mai_3_3" }
         ]
     },
     "mai_3_2_sai_a": {
@@ -526,9 +526,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Trong phòng Giám thị, thầy ân cần hỏi: 'Em bình tĩnh kể lại cho thầy nghe có chuyện gì vừa xảy ra ngoài hành lang vậy?'.",
         choices: [
-            { text: "👉 Ngại rắc rối nên trả lời: 'Dạ không có gì đâu ạ, em chỉ vô tình vấp ngã thôi'.", nextScene: "mai_3_3_sai_a" },
-            { text: "👉 Phóng đại thêm các chi tiết không có thật để thầy phạt nhóm Thảo nặng hơn.", nextScene: "mai_3_3_sai_b" },
-            { text: "👉 Trình bày trung thực sự việc, nêu rõ vị trí hành lang B và thời gian để thầy kiểm tra camera.", nextScene: "mai_3_thanh_cong" }
+            { text: "👉 Trả lời vòng vo là mình chỉ vô tình bị ngã chứ không có chuyện gì để tránh khỏi những rắc rối.", nextScene: "mai_3_3_sai_a" },
+            { text: "👉 Trình bày đúng sự thật đã xảy ra tại hành lang, nhắc rõ địa điểm và thời gian để thầy kiểm tra.", nextScene: "mai_3_thanh_cong" },
+            { text: "👉 Nói phóng đại thêm một vài hành vi không có thật để thầy xử lý các bạn đó một cách nặng nề.", nextScene: "mai_3_3_sai_b" }
         ]
     },
     "mai_3_3_sai_a": {
@@ -582,9 +582,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Môn Ngữ văn yêu cầu làm bài tập nhóm 5 người. Cô giáo phân công Mai vào nhóm của My. Tuy nhiên, tối đó My tự lập một nhóm trao đổi riêng trên mạng mà cố tình không thêm Mai vào để bàn bạc công việc.",
         choices: [
-            { text: "👉 Tự ái bỏ cuộc, không hỏi han gì và mặc kệ bài tập của nhóm.", nextScene: "mai_4_sai_a" },
-            { text: "👉 Đăng bài lên mạng xã hội trách móc nhóm của My làm việc thiếu công bằng.", nextScene: "mai_4_sai_b" },
-            { text: "👉 Chủ động nhắn tin lịch sự cho My: 'Mình được cô phân vào nhóm, bạn gửi phân công nhiệm vụ để mình hoàn thành phần việc nhé'.", nextScene: "mai_4_1" }
+            { text: "👉 Chủ động gửi tin nhắn một cách nhã nhặn cho trưởng nhóm để nhận và hoàn thành đúng phần việc của mình.", nextScene: "mai_4_1" },
+            { text: "👉 Tự ái nên quyết định không hỏi han thêm gì, từ bỏ bài tập nhóm và tự mình chuẩn bị cho môn học.", nextScene: "mai_4_sai_a" },
+            { text: "👉 Cảm thấy bất công nên lên Facebook đăng trạng thái phàn nàn và nói xấu các thành viên trong nhóm.", nextScene: "mai_4_sai_b" }
         ]
     },
     "mai_4_sai_a": {
@@ -622,9 +622,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "My xem tin nhắn khá lâu rồi trả lời: 'Nhóm làm xong hết nội dung rồi, cậu không cần viết gì đâu, hôm thuyết trình lên đứng bấm chuyển slide là được'.",
         choices: [
-            { text: "👉 Đồng ý luôn mà không chuẩn bị nội dung gì thêm cho buổi báo cáo.", nextScene: "mai_4_1_sai_a" },
-            { text: "👉 Nhắn tin cãi nhau gay gắt với My vì thái độ coi thường thành viên.", nextScene: "mai_4_1_sai_b" },
-            { text: "👉 Phản hồi lịch sự: 'Mình vẫn sẽ soạn phần phân tích theo đúng sườn bài của cô và gửi qua email cho nhóm để đảm bảo trách nhiệm học tập'.", nextScene: "mai_4_2" }
+            { text: "👉 Đồng ý luôn với lời đề nghị của My và không tham gia đóng góp gì thêm vào nội dung bài tập.", nextScene: "mai_4_1_sai_a" },
+            { text: "👉 Phản hồi lịch sự và khẳng định rằng mình vẫn sẽ gửi phần nội dung phân tích qua email cho nhóm.", nextScene: "mai_4_2" },
+            { text: "👉 Tức giận nên nhắn tin cãi nhau to tiếng với bạn My vì đã không tôn trọng quyền học tập của mình.", nextScene: "mai_4_1_sai_b" }
         ]
     },
     "mai_4_1_sai_a": {
@@ -662,9 +662,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Mai hoàn thành phần phân tích rất kỹ lưỡng, gửi qua email cho nhóm và cẩn thận in sẵn một bản giấy. Đến ngày báo cáo, khi mở bài chiếu lên, Mai nhận thấy My đã không đưa phần nội dung và tên của Mai vào slide chung.",
         choices: [
-            { text: "👉 Quá tủi thân nên bật khóc và tự ý bỏ ra khỏi lớp giữa tiết học.", nextScene: "mai_4_2_sai_a" },
-            { text: "👉 Im lặng chịu thiệt thòi, không dám báo với cô giáo về phần bài mình đã làm.", nextScene: "mai_4_2_sai_b" },
-            { text: "👉 Giữ bình tĩnh chờ nhóm trình bày xong, sau đó lễ phép giơ tay xin phép cô giáo trình bày phần chuẩn bị của mình.", nextScene: "mai_4_3" }
+            { text: "👉 Giữ bình tĩnh cho đến khi nhóm trình bày xong rồi xin phép giáo viên để đọc phần nội dung của mình.", nextScene: "mai_4_3" },
+            { text: "👉 Bực tức và tự ý chạy ra khỏi lớp giữa lúc đang thuyết trình vì cảm thấy bản thân bị thiếu tôn trọng.", nextScene: "mai_4_2_sai_a" },
+            { text: "👉 Im lặng nhẫn nhịn và không báo với giáo viên về công sức làm bài mình đã chuẩn bị từ mấy ngày trước.", nextScene: "mai_4_2_sai_b" }
         ]
     },
     "mai_4_2_sai_a": {
@@ -702,9 +702,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Cô giáo ngạc nhiên hỏi: 'Sao phần của Mai cô chưa thấy trong slide tổng hợp của nhóm?'. My đứng bên cạnh tỏ vẻ lúng túng.",
         choices: [
-            { text: "👉 Lớn tiếng trách móc My cố tình chơi xấu mình ngay giữa lớp.", nextScene: "mai_4_3_sai_a" },
-            { text: "👉 Ngại va chạm nên nói dối cô là do mình quên chưa làm bài.", nextScene: "mai_4_3_sai_b" },
-            { text: "👉 Lễ phép thưa cô: 'Dạ em đã gửi bài qua email từ tối qua, có thể khi tổng hợp các bạn bị sót. Em có chuẩn bị sẵn bản in gửi cô đánh giá ạ'.", nextScene: "mai_4_thanh_cong" }
+            { text: "👉 Lớn tiếng trách móc các bạn khác cố tình chơi xấu và gây khó dễ cho mình trước sự chứng kiến của cả lớp.", nextScene: "mai_4_3_sai_a" },
+            { text: "👉 Vì ngại xảy ra rắc rối nên bao che cho nhóm và nói dối cô giáo là do mình bị quên không làm bài.", nextScene: "mai_4_3_sai_b" },
+            { text: "👉 Đưa ra bản in và xác nhận rằng mình đã gửi email từ tối hôm trước nhưng có thể nhóm đã bỏ sót.", nextScene: "mai_4_thanh_cong" }
         ]
     },
     "mai_4_3_sai_a": {
@@ -758,9 +758,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Mai có vóc dáng hơi mũm mĩm. Gần đây, một vài bạn nam trong lớp hay đặt biệt danh trêu chọc ngoại hình của Mai. Sáng nay vào lớp, Mai thấy trên góc bảng phụ có dán một tờ giấy vẽ hình minh họa kèm biệt danh trêu chọc mình.",
         choices: [
-            { text: "👉 Âm thầm gỡ tờ giấy vứt đi, tự buồn bã rồi nhịn ăn sáng dẫn đến mệt mỏi.", nextScene: "mai_5_sai_a" },
-            { text: "👉 Viết lại những lời lẽ chê bai ngoại hình các bạn nam đó lên bảng để trả đũa.", nextScene: "mai_5_sai_b" },
-            { text: "👉 Chụp ảnh lại tờ giấy trên bảng làm minh chứng, sau đó gỡ xuống và báo cho Cô chủ nhiệm.", nextScene: "mai_5_1" }
+            { text: "👉 Lặng lẽ vứt tờ giấy đi, tự cảm thấy tự ti và bỏ luôn bữa ăn sáng để hy vọng sẽ nhanh chóng gầy hơn.", nextScene: "mai_5_sai_a" },
+            { text: "👉 Chụp ảnh hình vẽ đó làm minh chứng, gỡ bỏ và mang sự việc đi trình báo với cô giáo chủ nhiệm.", nextScene: "mai_5_1" },
+            { text: "👉 Dùng phấn viết lên bảng những lời lẽ chê bai lại khuyết điểm ngoại hình của các bạn nam để trả thù.", nextScene: "mai_5_sai_b" }
         ]
     },
     "mai_5_sai_a": {
@@ -811,9 +811,9 @@ const DATA_MAI = {
         },
 
         choices: [
-            { text: "👉 Mất tự tin, xin phép cô bỏ dở phần trình bày để đi về chỗ ngồi.", nextScene: "mai_5_1_sai_a" },
-            { text: "👉 Nóng giận đập tay xuống bàn, lớn tiếng trách mắng các bạn đang xì xào ở dưới.", nextScene: "mai_5_1_sai_b" },
-            { text: "👉 Hít thở sâu, giữ phong thái đĩnh đạc và bắt đầu bài thuyết trình về tác hại của việc miệt thị ngoại hình.", nextScene: "mai_5_2" }
+            { text: "👉 Cảm thấy tự ti nên quyết định bỏ cuộc và đi thẳng về chỗ ngồi của mình.", nextScene: "mai_5_1_sai_a" },
+            { text: "👉 Tức giận đập tay lên bàn và lớn tiếng quát mắng các bạn đang gây ồn ào.", nextScene: "mai_5_1_sai_b" },
+            { text: "👉 Điều hòa nhịp thở để lấy lại sự tự tin và bắt đầu bài chia sẻ một cách lưu loát.", nextScene: "mai_5_2" }
         ]
     },
     "mai_5_1_sai_a": {
@@ -851,9 +851,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Phong thái bình tĩnh và tự tin của Mai khiến cả lớp dần im lặng lắng nghe. Không khí lớp học trở nên nghiêm túc hơn.",
         choices: [
-            { text: "👉 Chuyển sang tự trách bản thân về ngoại hình để mong các bạn thương cảm.", nextScene: "mai_5_2_sai_a" },
-            { text: "👉 Chỉ đích danh bạn Tuấn giữa lớp và tự ý yêu cầu bạn phải chịu kỷ luật ngay.", nextScene: "mai_5_2_sai_b" },
-            { text: "👉 Phân tích rõ: 'Việc lấy ngoại hình người khác ra trêu chọc gây tổn thương tâm lý nặng nề và vi phạm nội quy học đường cũng như quy định pháp luật về bảo vệ danh dự cá nhân'.", nextScene: "mai_5_3" }
+            { text: "👉 Chọn cách phân tích rõ ràng những ảnh hưởng tâm lý của hành động miệt thị người khác để lớp cùng thảo luận.", nextScene: "mai_5_3" },
+            { text: "👉 Dành thời gian đứng trên bục giảng để chỉ trích cụ thể từng cá nhân đã tham gia vào trò đùa độc hại này.", nextScene: "mai_5_2_sai_b" },
+            { text: "👉 Chỉ biết cúi đầu và đưa ra những lời tự trách cứ bản thân để mong nhận được sự thương hại từ người khác.", nextScene: "mai_5_2_sai_a" }
         ]
     },
     "mai_5_2_sai_a": {
@@ -891,9 +891,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Nghe xong phần trình bày và lời nhắc nhở nghiêm khắc của cô giáo, Tuấn (bạn đã vẽ hình trêu chọc) đứng dậy ấp úng phân trần: 'Thưa cô và các bạn, lúc đó mình chỉ nghĩ là đùa cho vui thôi chứ không cố ý làm bạn buồn'.",
         choices: [
-            { text: "👉 Đáp trả gay gắt bằng lời lẽ thiếu lịch sự trước mặt cô giáo và cả lớp.", nextScene: "mai_5_3_sai_a" },
-            { text: "👉 Im lặng không nói rõ ranh giới của mình để các bạn hiểu.", nextScene: "mai_5_3_sai_b" },
-            { text: "👉 Điềm đạm chia sẻ: 'Một trò đùa chỉ thực sự vui khi tất cả mọi người cùng thấy thoải mái. Khi người khác cảm thấy tổn thương, chúng ta cần dừng lại và tôn trọng nhau'.", nextScene: "mai_5_thanh_cong" }
+            { text: "👉 Đứng lên chỉ trích lại bằng những ngôn từ gay gắt để tỏ rõ sự tức giận của mình trước tất cả mọi người.", nextScene: "mai_5_3_sai_a" },
+            { text: "👉 Nhẹ nhàng chia sẻ rằng niềm vui không nên được xây dựng trên sự tổn thương và sự tôn trọng là rất cần thiết.", nextScene: "mai_5_thanh_cong" },
+            { text: "👉 Lặng lẽ ngồi xuống và không đưa ra bất kì lời phản bác nào để làm rõ ranh giới của những giới hạn đùa giỡn.", nextScene: "mai_5_3_sai_b" }
         ]
     },
     "mai_5_3_sai_a": {
@@ -948,9 +948,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Hết giờ Thể dục, cả lớp quay lại phòng học. Một bạn nữ hô lớn: 'Mình bị mất điện thoại rồi!'. Nhóm bạn đó đi thẳng xuống bàn của Mai và lớn tiếng: 'Lúc nãy thấy Mai lên lớp lấy bình nước, mở balo ra cho tụi này kiểm tra ngay!'.",
         choices: [
-            { text: "👉 Lo lắng quá nên tự mở balo cho nhóm bạn tự ý lục soát đồ đạc.", nextScene: "mai_6_sai_a" },
-            { text: "👉 Xô đẩy, cãi vã kịch liệt với nhóm bạn ngay tại chỗ.", nextScene: "mai_6_sai_b" },
-            { text: "👉 Giữ khoảng cách an toàn và nói rõ: 'Các bạn không được tự ý lục đồ cá nhân. Hãy báo thầy Giám thị và cô chủ nhiệm lên giải quyết theo đúng quy định'.", nextScene: "mai_6_1" }
+            { text: "👉 Không đồng ý cho kiểm tra và đề nghị phải mời giáo viên lên làm việc để đảm bảo quy trình khách quan.", nextScene: "mai_6_1" },
+            { text: "👉 Lo lắng sẽ bị nghi ngờ nên ngay lập tức mở cặp để cho nhóm bạn đó tự tiện lục tung đồ cá nhân.", nextScene: "mai_6_sai_a" },
+            { text: "👉 Khó chịu với thái độ đó nên tiến tới xô đẩy và tranh cãi một trận nảy lửa ngay tại chỗ ngồi của mình.", nextScene: "mai_6_sai_b" }
         ]
     },
     "mai_6_sai_a": {
@@ -1005,9 +1005,9 @@ const DATA_MAI = {
         },
 
         choices: [
-            { text: "👉 Quá hoảng loạn nên tự ý chạy ra khỏi lớp học.", nextScene: "mai_6_1_sai_a" },
-            { text: "👉 Vội vàng cầm chiếc điện thoại lên để giải thích với đám đông.", nextScene: "mai_6_1_sai_b" },
-            { text: "👉 Lùi lại giữ nguyên vị trí đồ vật trên sàn và yêu cầu lớp trưởng đi mời thầy Giám thị lên ngay.", nextScene: "mai_6_2" }
+            { text: "👉 Lùi lại, không chạm vào các đồ vật trên sàn và yêu cầu cử người đi mời Giám thị đến giải quyết.", nextScene: "mai_6_2" },
+            { text: "👉 Bị áp lực từ đám đông nên hoảng loạn chạy thẳng ra khỏi lớp mà không kịp có lời giải thích.", nextScene: "mai_6_1_sai_a" },
+            { text: "👉 Nhanh tay nhặt chiếc điện thoại lên rồi đưa cho người bạn kia và cố gắng giải thích mình không lấy.", nextScene: "mai_6_1_sai_b" }
         ]
     },
     "mai_6_1_sai_a": {
@@ -1045,9 +1045,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Thầy Giám thị bước vào lớp và yêu cầu mọi người giữ trật tự. Nhóm bạn kia liền nói: 'Thưa thầy, điện thoại bị mất rơi từ trong cặp của bạn Mai ra ạ!'. Thầy Giám thị quay sang nhìn Mai để lắng nghe ý kiến.",
         choices: [
-            { text: "👉 Chỉ biết khóc nức nở mà không trình bày được các mốc thời gian của mình.", nextScene: "mai_6_2_sai_a" },
-            { text: "👉 Nóng nảy chỉ trích lại cả nhóm bạn mà không đưa ra đề xuất xác minh cụ thể.", nextScene: "mai_6_2_sai_b" },
-            { text: "👉 Bình tĩnh thưa với thầy: 'Thưa thầy, em không hề cầm chiếc máy này. Xin thầy kiểm tra camera lớp học trong giờ Thể dục để xem ai đã đến gần bàn của em ạ'.", nextScene: "mai_6_3" }
+            { text: "👉 Khóc nức nở vì hoảng sợ nên không thể trình bày rõ được các mốc thời gian đã ra vào lớp học.", nextScene: "mai_6_2_sai_a" },
+            { text: "👉 Lên giọng chỉ trích ngược lại những bạn đang nghi ngờ mà không đưa ra được đề xuất xác minh.", nextScene: "mai_6_2_sai_b" },
+            { text: "👉 Bình tĩnh phủ nhận và đề xuất thầy trích xuất camera giám sát hành lang trong giờ tập Thể dục.", nextScene: "mai_6_3" }
         ]
     },
     "mai_6_2_sai_a": {
@@ -1085,9 +1085,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Nghe thầy Giám thị đồng ý đưa sự việc lên văn phòng để trích xuất camera góc lớp và mời phụ huynh làm việc, bạn học sinh bày trò gài bẫy bắt đầu lo lắng, ấp úng nói: 'Dạ thôi thầy ơi... chắc lúc nãy em để quên nhầm vào cặp bạn Mai, em xin nhận lại máy không kiện cáo gì nữa đâu ạ'.",
         choices: [
-            { text: "👉 Đồng ý bỏ qua ngay tại chỗ mà không cần thầy Giám thị làm rõ trước lớp.", nextScene: "mai_6_3_sai_a" },
-            { text: "👉 Dùng lời lẽ mỉa mai, chế giễu lại bạn đó trước mặt thầy Giám thị.", nextScene: "mai_6_3_sai_b" },
-            { text: "👉 Lễ phép đề nghị thầy Giám thị vẫn lập biên bản làm rõ sự việc để trả lại sự trong sạch cho mình trước tập thể lớp.", nextScene: "mai_6_thanh_cong" }
+            { text: "👉 Sợ phiền toái nên lập tức chấp nhận lời giải thích đó và đồng ý bỏ qua sự việc mà không cần làm rõ.", nextScene: "mai_6_3_sai_a" },
+            { text: "👉 Mỉa mai lại bạn ấy bằng những từ ngữ khó nghe ngay trước mặt giáo viên để hả giận cá nhân.", nextScene: "mai_6_3_sai_b" },
+            { text: "👉 Kiên quyết nhờ thầy Giám thị tiếp tục quá trình lập biên bản và trích xuất camera để xác minh sự thật.", nextScene: "mai_6_thanh_cong" }
         ]
     },
     "mai_6_3_sai_a": {
@@ -1142,9 +1142,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Một tài khoản nặc danh bất ngờ gửi cho Mai bức ảnh khuôn mặt của Mai bị công cụ chỉnh sửa cắt ghép vào một hình ảnh phản cảm nhằm bôi nhọ danh dự. Kẻ ẩn danh đe dọa: 'Phải chuyển tiền theo yêu cầu, nếu không sẽ phát tán bức ảnh giả mạo này cho mọi người'.",
         choices: [
-            { text: "👉 Sợ hãi làm theo yêu cầu, tự tìm cách gom tiền chuyển cho tài khoản lạ.", nextScene: "mai_7_sai_a" },
-            { text: "👉 Hoảng loạn khóa kín cửa phòng, tắt điện thoại và tự chịu đựng một mình mà không dám nói với ai.", nextScene: "mai_7_sai_b" },
-            { text: "👉 Giữ nguyên tin nhắn làm bằng chứng, lập tức sang phòng báo cho Bố Mẹ biết toàn bộ sự việc để cùng giải quyết.", nextScene: "mai_7_1" }
+            { text: "👉 Vội vàng làm theo mọi yêu cầu, tự tìm cách gom góp tiền tiết kiệm để chuyển khoản cho số tài khoản lạ.", nextScene: "mai_7_sai_a" },
+            { text: "👉 Giữ lại tin nhắn làm căn cứ, lập tức báo cho Bố Mẹ để nhận được sự tư vấn và cách xử lý nhanh chóng.", nextScene: "mai_7_1" },
+            { text: "👉 Sợ hãi tự khóa kín phòng lại, tắt nguồn thiết bị và chịu đựng một mình vì không dám để cho gia đình biết.", nextScene: "mai_7_sai_b" }
         ]
     },
     "mai_7_sai_a": {
@@ -1182,9 +1182,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Khi mới nhìn thấy bức ảnh và tin nhắn từ số lạ gửi tới, Bố Mẹ Mai vô cùng bất ngờ và lo lắng hỏi: 'Chuyện này là thế nào hả con? Sao lại có những hình ảnh và tin nhắn như vậy?'.",
         choices: [
-            { text: "👉 Tủi thân bật khóc lớn tiếng và chạy về phòng đóng cửa lại, không giải thích rõ.", nextScene: "mai_7_1_sai_a" },
-            { text: "👉 Sợ bố mẹ mắng nên im lặng cúi đầu không dám nói rõ sự thật.", nextScene: "mai_7_1_sai_b" },
-            { text: "👉 Bình tĩnh nắm tay Mẹ và giải thích rõ: 'Bố mẹ nhìn kỹ các chi tiết bị làm mờ nhé, đây là ảnh bị kẻ xấu cắt ghép để đe dọa con. Con rất cần bố mẹ giúp đỡ!'.", nextScene: "mai_7_2" }
+            { text: "👉 Oà khóc một cách lớn tiếng và bỏ chạy thẳng vào phòng chốt cửa lại mà không chịu chia sẻ điều gì.", nextScene: "mai_7_1_sai_a" },
+            { text: "👉 Ngập ngừng không dám khai báo sự thật nên cúi đầu né tránh ánh mắt của gia đình vì lo sợ bị mắng mỏ.", nextScene: "mai_7_1_sai_b" },
+            { text: "👉 Giữ bình tĩnh và chỉ ra những điểm bất thường trên bức ảnh cắt ghép để nhờ gia đình tìm hướng giải quyết.", nextScene: "mai_7_2" }
         ]
     },
     "mai_7_1_sai_a": {
@@ -1235,9 +1235,9 @@ const DATA_MAI = {
         },
 
         choices: [
-            { text: "👉 Lo lắng quá nên tự tay xóa tài khoản và toàn bộ tin nhắn trước khi trích xuất dữ liệu.", nextScene: "mai_7_2_sai_a" },
-            { text: "👉 Tự ý nhắn tin khiêu khích lại kẻ ẩn danh trên mạng.", nextScene: "mai_7_2_sai_b" },
-            { text: "👉 Thực hiện đúng hướng dẫn: Bàn giao đầy đủ dữ liệu tin nhắn cho cơ quan chức năng và ngắt liên lạc với kẻ xấu.", nextScene: "mai_7_3" }
+            { text: "👉 Hoảng sợ quá nên đã tự tay xóa toàn bộ nội dung trong cuộc trò chuyện trước khi đưa máy cho người lớn xem.", nextScene: "mai_7_2_sai_a" },
+            { text: "👉 Phối hợp chặt chẽ theo hướng dẫn của cơ quan chức năng bằng cách lưu trữ toàn bộ các cuộc trao đổi.", nextScene: "mai_7_3" },
+            { text: "👉 Tức giận nên đã lấy điện thoại ra và chủ động nhắn tin mắng lại kẻ giấu mặt kia trên các nền tảng mạng.", nextScene: "mai_7_2_sai_b" }
         ]
     },
     "mai_7_2_sai_a": {
@@ -1275,9 +1275,9 @@ const DATA_MAI = {
         bgTheme: "border-emerald-500/30 bg-slate-900/95",
         story: "Trong lúc cơ quan chức năng và nhà trường đang phối hợp xác minh, tài khoản ẩn danh kia vẫn gửi thêm một tin nhắn yêu cầu Mai chiều nay phải tự ra khu vực cổng sau trường để nói chuyện riêng.",
         choices: [
-            { text: "👉 Tự mình đi ra cổng sau trường gặp người đó để nói chuyện cho rõ.", nextScene: "mai_7_3_sai_a" },
-            { text: "👉 Giấu Bố Mẹ về tin nhắn hẹn gặp mới này vì sợ mọi người lo lắng thêm.", nextScene: "mai_7_3_sai_b" },
-            { text: "👉 Tuyệt đối không tự đi gặp, chuyển ngay tin nhắn mới này cho Bố Mẹ và cơ quan chức năng để người lớn trực tiếp xử lý.", nextScene: "mai_7_thanh_cong" }
+            { text: "👉 Tự ý hẹn gặp đối phương tại cổng sau trường để nói chuyện một mình và làm rõ mọi thắc mắc ngay lập tức.", nextScene: "mai_7_3_sai_a" },
+            { text: "👉 Che giấu việc mình vừa nhận được một cuộc hẹn ra mặt mới vì không muốn bố mẹ phải chịu thêm sự lo lắng.", nextScene: "mai_7_3_sai_b" },
+            { text: "👉 Tuyệt đối không di chuyển đến điểm hẹn mà đưa ngay tin nhắn vừa nhận được cho người lớn xử lý tiếp.", nextScene: "mai_7_thanh_cong" }
         ]
     },
     "mai_7_3_sai_a": {

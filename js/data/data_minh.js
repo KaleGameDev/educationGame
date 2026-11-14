@@ -14,8 +14,8 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Giờ ra chơi, Minh và các bạn đang ném bóng rổ thì nhóm của Long khối 9 đi tới. Long giành quả bóng trên tay Minh ném ra xa, yêu cầu: 'Sân này giờ để bọn anh tập. Mấy em nhường sân đi'.",
         choices: [
-            { text: "👉 Bức xúc lao tới xô đẩy Long: 'Sân trường là của chung, sao anh lại ép người khác?'.", nextScene: "minh_1_sai_a" },
-            { text: "👉 Không nói lời nào, bảo bạn bè nhường sân rồi cam chịu bỏ đi.", nextScene: "minh_1_sai_b" },
+            { text: "👉 Nhắc nhở anh ấy rằng sân trường là không gian chung, không ai có quyền được đuổi người khác đi cả.", nextScene: "minh_1_sai_a" },
+            { text: "👉 Bức xúc lao tới xô đẩy Long và lớn tiếng vì thái độ ức hiếp và vô lý của đàn anh khối trên.", nextScene: "minh_1_sai_b" },
             { text: "👉 Giữ khoảng cách an toàn và bình tĩnh đáp: 'Tụi em đã đăng ký mượn sân này với Thầy Thể chất từ trước rồi ạ'.", nextScene: "minh_1_1" }
         ]
     },
@@ -54,9 +54,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Nghe nhắc đến Thầy giáo, Long bực bội bỏ đi nhưng để lại lời đe dọa. Cuối giờ học, Minh ra nhà xe thì phát hiện lốp xe đạp điện của mình bị xì hơi và làm hỏng van.",
         choices: [
-            { text: "👉 Đăng đàn trên nhóm trường với lời lẽ gay gắt để tìm người làm hỏng xe.", nextScene: "minh_1_1_sai_a" },
-            { text: "👉 Lẳng lặng tự dắt xe đi sửa, không dám kể lại sự việc với người lớn.", nextScene: "minh_1_1_sai_b" },
-            { text: "👉 Báo ngay cho chú bảo vệ trường và nhờ trích xuất camera khu vực nhà xe.", nextScene: "minh_1_2" }
+            { text: "👉 Báo ngay cho chú bảo vệ trường và nhờ trích xuất camera khu vực nhà xe để tìm người làm hỏng.", nextScene: "minh_1_2" },
+            { text: "👉 Tức giận đăng đàn trên nhóm trường với lời lẽ gay gắt để nhanh chóng tìm ra kẻ phá hoại xe.", nextScene: "minh_1_1_sai_a" },
+            { text: "👉 Lẳng lặng tự dắt xe đi sửa, không dám kể lại sự việc vì sợ bị trả thù hoặc gặp thêm rắc rối.", nextScene: "minh_1_1_sai_b" }
         ]
     },
     "minh_1_1_sai_a": {
@@ -94,9 +94,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Tuy camera bị khuất một phần, nhưng chú bảo vệ đã nhận diện được nhóm của Long qua trang phục. Lúc đó, Long quay lại lấy xe và cười cợt: 'Xe hỏng rồi hả em? Cần anh giúp dắt về không?'.",
         choices: [
-            { text: "👉 Nóng giận ném mũ bảo hiểm xuống đất và lớn tiếng đôi co với Long.", nextScene: "minh_1_2_sai_a" },
-            { text: "👉 Lén tìm cách làm hỏng lại xe của Long để trả đũa.", nextScene: "minh_1_2_sai_b" },
-            { text: "👉 Bình tĩnh phản hồi: 'Hành vi phá hoại tài sản trong trường học sẽ bị xử lý kỷ luật. Em và chú bảo vệ đang mời thầy Giám thị ra giải quyết'.", nextScene: "minh_1_3" }
+            { text: "👉 Lén lút tìm mọi cách làm hỏng lại chiếc xe của người đó để trả đũa lại những hành vi vừa qua.", nextScene: "minh_1_2_sai_b" },
+            { text: "👉 Mất kiểm soát, ném mũ bảo hiểm xuống đất và lớn tiếng đôi co với Long ngay trước mặt mọi người.", nextScene: "minh_1_2_sai_a" },
+            { text: "👉 Bình tĩnh phản hồi lại hành vi vi phạm kỷ luật và báo rằng chú bảo vệ đang xử lý vụ việc này.", nextScene: "minh_1_3" }
         ]
     },
     "minh_1_2_sai_a": {
@@ -147,9 +147,9 @@ const DATA_MINH = {
         },
 
         choices: [
-            { text: "👉 Thấy Long thái độ thách thức nên rụt rè im lặng, không dám làm gì thêm.", nextScene: "minh_1_3_sai_a" },
-            { text: "👉 Cố tình bịa chuyện: 'Camera đã quay lại hết rồi, cậu cứ chờ đi'.", nextScene: "minh_1_3_sai_b" },
-            { text: "👉 Nhờ chú bảo vệ giữ liên lạc và trực tiếp bấm gọi số điện thoại của thầy Giám thị nhờ xuống hỗ trợ.", nextScene: "minh_1_thanh_cong" }
+            { text: "👉 Nhờ chú bảo vệ giữ liên lạc và gọi điện cho thầy Giám thị để giải quyết triệt để sự việc này.", nextScene: "minh_1_thanh_cong" },
+            { text: "👉 Cố tình bịa chuyện và nói rằng hệ thống camera đã quay lại hết mọi hành động của anh ta.", nextScene: "minh_1_3_sai_b" },
+            { text: "👉 Thấy Long có thái độ thách thức nên cảm thấy e sợ, im lặng và không dám báo cáo thêm.", nextScene: "minh_1_3_sai_a" }
         ]
     },
     "minh_1_3_sai_a": {
@@ -203,9 +203,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Đêm qua Minh chơi một trận game đồng đội cùng nhóm bạn trong lớp. Do kết nối mạng không tốt, Minh thao tác không hiệu quả. Huy bực tức, dùng lời lẽ rất khó nghe với Minh và sau đó chụp màn hình kết quả trận đấu đăng lên nhóm lớp kèm những bình luận bôi nhọ.",
         choices: [
-            { text: "👉 Tức giận soạn một tin nhắn thật dài vào nhóm lớp để phản pháo và chỉ trích lại Huy.", nextScene: "minh_2_sai_a" },
-            { text: "👉 Cảm thấy xấu hổ, buồn bã và xin nghỉ học ngày hôm sau vì ngại gặp các bạn.", nextScene: "minh_2_sai_b" },
-            { text: "👉 Chụp màn hình bài viết của Huy để lưu minh chứng, thoát khỏi nhóm chat và tắt máy tính nghỉ ngơi.", nextScene: "minh_2_1" }
+            { text: "👉 Cảm thấy xấu hổ, chán nản và dự định xin phép phụ huynh cho nghỉ học ngày hôm sau vì ngại.", nextScene: "minh_2_sai_b" },
+            { text: "👉 Nóng giận nên đã soạn một tin nhắn thật dài vào nhóm lớp để phản pháo và chỉ trích lại Huy.", nextScene: "minh_2_sai_a" },
+            { text: "👉 Lưu lại hình ảnh làm minh chứng, thoát khỏi các cuộc trò chuyện trên nhóm rồi tắt máy nghỉ ngơi.", nextScene: "minh_2_1" }
         ]
     },
     "minh_2_sai_a": {
@@ -256,9 +256,9 @@ const DATA_MINH = {
         },
 
         choices: [
-            { text: "👉 Xông tới túm áo Huy yêu cầu cậu ta phải im lặng ngay lập tức.", nextScene: "minh_2_1_sai_a" },
-            { text: "👉 Quá căng thẳng nên bật khóc và chạy ra ngoài hành lang.", nextScene: "minh_2_1_sai_b" },
-            { text: "👉 Chọn cách lờ đi những lời trêu chọc, ngồi vào chỗ và tập trung chuẩn bị bài vở.", nextScene: "minh_2_2" }
+            { text: "👉 Lờ đi tất cả những lời khiêu khích, ngồi vào vị trí của mình và tập trung đọc lại bài vở.", nextScene: "minh_2_2" },
+            { text: "👉 Mất kiểm soát và xông tới túm lấy áo Huy để yêu cầu cậu ta phải im lặng ngay lập tức.", nextScene: "minh_2_1_sai_a" },
+            { text: "👉 Quá áp lực trước sự chế giễu của bạn bè nên bật khóc nức nở rồi chạy vội ra ngoài hành lang.", nextScene: "minh_2_1_sai_b" }
         ]
     },
     "minh_2_1_sai_a": {
@@ -296,9 +296,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Thấy Minh không phản ứng, Huy tức tối đem câu chuyện chia sẻ sang các nhóm lớp khác. Tới tiết sinh hoạt, thầy giáo chủ nhiệm nhắc nhở chung: 'Các em chơi game ngoài giờ thì nên đoàn kết, không nên cãi vã làm ảnh hưởng đến tình bạn'.",
         choices: [
-            { text: "👉 Im lặng bỏ qua, chấp nhận lời nhắc nhở chung dù bản thân là người bị xúc phạm.", nextScene: "minh_2_2_sai_a" },
-            { text: "👉 Đứng lên ngắt lời thầy với thái độ thiếu tôn trọng: 'Thầy nói vậy là không công bằng với em!'.", nextScene: "minh_2_2_sai_b" },
-            { text: "👉 Xin phép đứng lên trình bày: 'Thưa thầy, đây không chỉ là cãi vã. Bạn Huy đã dùng ngôn từ miệt thị công khai em trên nhóm lớp, em mong thầy xem xét'.", nextScene: "minh_2_3" }
+            { text: "👉 Im lặng và chấp nhận những lời nhắc nhở chung đó dù bản thân là người đang bị xúc phạm.", nextScene: "minh_2_2_sai_a" },
+            { text: "👉 Đứng lên và phản ánh lại những hành vi miệt thị cá nhân công khai trên không gian mạng.", nextScene: "minh_2_3" },
+            { text: "👉 Đứng lên cãi lại và cho rằng cách xử lý của thầy giáo là chưa thỏa đáng đối với bản thân.", nextScene: "minh_2_2_sai_b" }
         ]
     },
     "minh_2_2_sai_a": {
@@ -336,9 +336,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Huy phản bác ngay lập tức: 'Thầy ơi, em chỉ đùa một chút chứ không lăng mạ ai. Bạn Minh vu khống em. Thầy xem nhóm lớp đâu còn bài nào của em đâu?' (Huy đã kịp xóa bài).",
         choices: [
-            { text: "👉 Bối rối vì bài đã bị xóa, không biết nói gì thêm.", nextScene: "minh_2_3_sai_a" },
-            { text: "👉 Nổi cáu và đòi kiểm tra điện thoại của Huy ngay tại chỗ.", nextScene: "minh_2_3_sai_b" },
-            { text: "👉 Điềm đạm báo cáo: 'Thưa thầy, em đã cẩn thận chụp lại toàn bộ bài đăng và bình luận từ tối qua. Em xin gửi minh chứng để thầy xem xét'.", nextScene: "minh_2_thanh_cong" }
+            { text: "👉 Cảm thấy bối rối vì toàn bộ bài viết đã bị xóa sạch, không biết làm cách nào để giải thích.", nextScene: "minh_2_3_sai_a" },
+            { text: "👉 Nổi cáu lên tiếng tranh cãi và đòi được tự tay kiểm tra thiết bị của bạn ấy để làm bằng chứng.", nextScene: "minh_2_3_sai_b" },
+            { text: "👉 Cung cấp hình ảnh những đoạn tin nhắn tiêu cực đã được mình cẩn thận lưu trữ từ đêm qua.", nextScene: "minh_2_thanh_cong" }
         ]
     },
     "minh_2_3_sai_a": {
@@ -378,7 +378,7 @@ const DATA_MINH = {
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_4_Scene_4.webp",
         story: "Những bức ảnh chụp màn hình rõ ràng thời gian và nội dung đã giúp thầy giáo nắm rõ bản chất sự việc. Huy bị nhắc nhở nghiêm khắc về hành vi giao tiếp trên mạng và phải xin lỗi Minh. Sự chuẩn bị kỹ càng đã giúp Minh giải quyết vấn đề hiệu quả!",
-        choices: ["➔ Chuyển sang Màn 3: Trấn Lột Đồ Dùng"]
+        choices: [{ text: "➔ Chuyển sang Màn 3: Trấn Lột Đồ Dùng", nextScene: "minh_man_3" }]
     },
 
     // ------------------------------------------
@@ -393,9 +393,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Minh vừa được tặng chiếc đồng hồ mới. Trong lúc đang rửa tay ở nhà vệ sinh vắng, một nhóm ba học sinh lớp trên bước vào, chốt cửa lại. Một người cầm vật nhọn gõ nhẹ vào tường đe dọa: 'Tháo đồng hồ đưa cho tụi anh mượn vài bữa coi em trai'.",
         choices: [
-            { text: "👉 Lao vào giằng co vật nhọn để mở đường thoát thân.", nextScene: "minh_3_sai_a" },
-            { text: "👉 Cương quyết lớn tiếng: 'Việc này là vi phạm pháp luật, tôi không đưa!'.", nextScene: "minh_3_sai_b" },
-            { text: "👉 Tháo đồng hồ giao cho họ, giữ thái độ bình tĩnh để đảm bảo an toàn cho bản thân trước tiên.", nextScene: "minh_3_1" }
+            { text: "👉 Liều lĩnh xông thẳng vào giằng co để tranh đoạt vật nhọn và tìm cơ hội mở đường chạy trốn.", nextScene: "minh_3_sai_a" },
+            { text: "👉 Cương quyết từ chối với lý do hành động này là sai trái và lớn tiếng yêu cầu được ra ngoài.", nextScene: "minh_3_sai_b" },
+            { text: "👉 Giữ bình tĩnh, tháo đồng hồ ra và giao cho nhóm người kia để bảo vệ an toàn cho chính mình.", nextScene: "minh_3_1" }
         ]
     },
     "minh_3_sai_a": {
@@ -446,9 +446,9 @@ const DATA_MINH = {
         },
 
         choices: [
-            { text: "👉 Về nhà nói dối gia đình: 'Con lỡ làm rớt mất đồng hồ trên đường đi học rồi'.", nextScene: "minh_3_1_sai_a" },
-            { text: "👉 Vội vàng tự đi tìm kiếm theo tín hiệu định vị mà không báo cho ai.", nextScene: "minh_3_1_sai_b" },
-            { text: "👉 Nhanh chóng theo dõi định vị từ xa, lưu lại màn hình và đi trình báo sự việc cho bố mẹ và cơ quan Công an phường.", nextScene: "minh_3_2" }
+            { text: "👉 Mở điện thoại theo dõi vị trí món đồ, chụp ảnh màn hình và thông báo ngay cho phụ huynh.", nextScene: "minh_3_2" },
+            { text: "👉 Vội vã đi theo tín hiệu định vị mà không nói với ai để tự tay mình giải quyết lấy lại đồ.", nextScene: "minh_3_1_sai_b" },
+            { text: "👉 Lo sợ bị phát hiện nên quyết định im lặng và nói dối gia đình là đã làm rơi chiếc đồng hồ.", nextScene: "minh_3_1_sai_a" }
         ]
     },
     "minh_3_1_sai_a": {
@@ -486,9 +486,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Dựa vào tín hiệu định vị và lời kể của Minh, gia đình đã trình báo Công an phường. Các cán bộ công an nhanh chóng xác định được nhóm người đang giữ đồng hồ. Minh được mời đến để nhận diện đồ vật.",
         choices: [
-            { text: "👉 Buông lời đe dọa nhóm người kia trước mặt Công an để hả giận.", nextScene: "minh_3_2_sai_a" },
-            { text: "👉 Lo sợ nhóm kia trả thù nên ngập ngừng không dám nhận đồ của mình.", nextScene: "minh_3_2_sai_b" },
-            { text: "👉 Bình tĩnh bước ra, bấm mật khẩu mở khóa điện thoại kết nối với đồng hồ để chứng minh quyền sở hữu hợp pháp.", nextScene: "minh_3_3" }
+            { text: "👉 Đứng ra nhận diện đồ vật và mở khóa kết nối điện thoại để minh chứng quyền sở hữu hợp pháp.", nextScene: "minh_3_3" },
+            { text: "👉 Lên tiếng đe dọa lại nhóm đối tượng đó ngay trước mặt lực lượng chức năng để xả cơn giận.", nextScene: "minh_3_2_sai_a" },
+            { text: "👉 Lo sợ nhóm đó sẽ nhớ mặt trả thù nên lùi về phía sau, không dám tự mình xác nhận món đồ.", nextScene: "minh_3_2_sai_b" }
         ]
     },
     "minh_3_2_sai_a": {
@@ -526,9 +526,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Khi không thể chối cãi việc giữ đồng hồ, một người trong nhóm kia ngụy biện: 'Dạ, do em Minh nợ tiền tụi cháu nên đưa đồng hồ để làm tin thôi ạ!'.",
         choices: [
-            { text: "👉 Lớn tiếng tranh cãi lại ngay lập tức: 'Nói dối, tôi nợ các anh lúc nào?'.", nextScene: "minh_3_3_sai_a" },
-            { text: "👉 Im lặng không nói gì, mặc định là Công an sẽ tự hiểu sự việc.", nextScene: "minh_3_3_sai_b" },
-            { text: "👉 Cung cấp thông tin rõ ràng: 'Cháu không hề có giao dịch vay mượn gì. Các chú có thể trích xuất camera hành lang khu vực nhà vệ sinh lúc trưa nay để thấy nhóm này đã bám theo cháu'.", nextScene: "minh_3_thanh_cong" }
+            { text: "👉 Phủ nhận sự việc và nhắc lực lượng chức năng trích xuất hình ảnh ghi nhận tại khu vực hành lang.", nextScene: "minh_3_thanh_cong" },
+            { text: "👉 Cảm thấy vô lý nên lớn tiếng tranh luận gay gắt và khẳng định mình không hề mượn một đồng nào.", nextScene: "minh_3_3_sai_a" },
+            { text: "👉 Giữ im lặng và không thanh minh thêm vì cho rằng các chú công an sẽ tự hiểu rõ hoàn cảnh.", nextScene: "minh_3_3_sai_b" }
         ]
     },
     "minh_3_3_sai_a": {
@@ -582,9 +582,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Một số bạn trong lớp đang tham gia trào lưu thực hiện các thử thách thể chất mạo hiểm (như leo trèo nơi nguy hiểm) để quay video. Chúng kích động Minh: 'Chơi thử thách này mới là nam tính, không làm thì chứng tỏ nhát gan'.",
         choices: [
-            { text: "👉 Bị tự ái, cố tình thực hiện thử thách nhảy mạo hiểm để chứng tỏ bản thân.", nextScene: "minh_4_sai_a" },
-            { text: "👉 Tức giận lôi các bạn đó ra báo ngay cho giáo viên để xử lý kỷ luật.", nextScene: "minh_4_sai_b" },
-            { text: "👉 Từ chối dứt khoát: 'Sự dũng cảm không nằm ở việc liều mạng vô ích. Tớ không tham gia các trò nguy hiểm này'.", nextScene: "minh_4_1" }
+            { text: "👉 Khẳng định sự dũng cảm không nằm ở sự liều mạng vô ích và từ chối tham gia các hoạt động này.", nextScene: "minh_4_1" },
+            { text: "👉 Cảm thấy tự ái trước lời khích bác nên quyết định nhắm mắt nhảy xuống để khẳng định bản lĩnh.", nextScene: "minh_4_sai_a" },
+            { text: "👉 Nóng giận lôi kéo tất cả các bạn liên quan đến gặp giáo viên nhằm yêu cầu xử phạt thật nặng nề.", nextScene: "minh_4_sai_b" }
         ]
     },
     "minh_4_sai_a": {
@@ -622,9 +622,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Thấy Minh từ chối, một bạn tên Kiên cố tình bước ra gờ lan can có dấu hiệu lỏng lẻo để thể hiện: 'Nhìn tao làm mẫu cho xem này!'.",
         choices: [
-            { text: "👉 Cười đùa và lấy điện thoại quay video để đăng mạng xã hội.", nextScene: "minh_4_1_sai_a" },
-            { text: "👉 Mặc kệ không quan tâm, quay lưng bỏ đi nơi khác.", nextScene: "minh_4_1_sai_b" },
-            { text: "👉 Nhắc nhở lớn tiếng: 'Lan can đó không chắc chắn đâu, cậu bước xuống ngay đi Kiên!'.", nextScene: "minh_4_2" }
+            { text: "👉 Chỉ đứng nhìn, mỉm cười quay lại một đoạn video và đăng tải nó lên mạng xã hội để tăng tương tác.", nextScene: "minh_4_1_sai_a" },
+            { text: "👉 Lên tiếng nhắc nhở bạn mình rằng lan can đó không hề chắc chắn và yêu cầu cậu ta bước xuống ngay.", nextScene: "minh_4_2" },
+            { text: "👉 Không thèm để ý, coi như không liên quan và quay lưng bỏ đi chỗ khác để tránh rước thêm bực tức.", nextScene: "minh_4_1_sai_b" }
         ]
     },
     "minh_4_1_sai_a": {
@@ -674,9 +674,9 @@ const DATA_MINH = {
         },
 
         choices: [
-            { text: "👉 Chạy đi tìm thầy cô mà không hướng dẫn các bạn khác giữ Kiên lại.", nextScene: "minh_4_2_sai_a" },
-            { text: "👉 Lao ra cố gắng một mình kéo Kiên lên mà không lượng sức.", nextScene: "minh_4_2_sai_b" },
-            { text: "👉 Hô lớn để các bạn nam khỏe mạnh khác cùng lao ra nắm lấy tay Kiên, trong lúc nhờ một bạn chạy đi gọi giáo viên.", nextScene: "minh_4_3" }
+            { text: "👉 Hô to để mọi người cùng phối hợp giúp đỡ, đồng thời cử một bạn chạy đi gọi giáo viên tới can thiệp.", nextScene: "minh_4_3" },
+            { text: "👉 Quyết định tự mình dùng hết sức lực kéo bạn lên mà không thèm nhờ đến bất kỳ sự viện trợ nào.", nextScene: "minh_4_2_sai_b" },
+            { text: "👉 Ngay lập tức bỏ chạy đi tìm sự giúp đỡ từ phía thầy cô mà quên mất phải có người giữ lại trước.", nextScene: "minh_4_2_sai_a" }
         ]
     },
     "minh_4_2_sai_a": {
@@ -714,9 +714,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Nhờ sự chung sức của các bạn, Kiên được kéo lên an toàn. Thầy Giám thị chạy tới kiểm tra và hỏi nguyên nhân. Do quá hoảng sợ bị phạt, Kiên lắp bắp: 'Dạ... dạ... em bị bạn Minh xô đẩy ạ!'.",
         choices: [
-            { text: "👉 Bức xúc lớn tiếng quát mắng Kiên là đồ phản phúc trước mặt thầy.", nextScene: "minh_4_3_sai_a" },
-            { text: "👉 Bật khóc vì tủi thân và không biết phải giải thích thế nào.", nextScene: "minh_4_3_sai_b" },
-            { text: "👉 Điềm đạm nhờ các bạn làm chứng: 'Thưa thầy, bạn Kiên trèo lên lan can chơi và trượt chân, các bạn ở đây đều chứng kiến và em đã cùng mọi người kéo bạn ấy lên ạ'.", nextScene: "minh_4_thanh_cong" }
+            { text: "👉 Tức giận đến mức lớn tiếng quát mắng vì cảm thấy bản thân bị phản bội ngay trước mặt giáo viên.", nextScene: "minh_4_3_sai_a" },
+            { text: "👉 Cảm thấy ấm ức và bật khóc tại chỗ vì không biết làm cách nào để giải thích sự việc một cách rõ ràng.", nextScene: "minh_4_3_sai_b" },
+            { text: "👉 Bình tĩnh đề nghị những người đang có mặt ở đó làm chứng và thuật lại toàn bộ quá trình vừa xảy ra.", nextScene: "minh_4_thanh_cong" }
         ]
     },
     "minh_4_3_sai_a": {
@@ -770,9 +770,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Minh rất đam mê vẽ hội họa. Giờ tự quản, một nhóm nam sinh cố tình cầm cuốn sổ vẽ của Minh lên trêu đùa, xé rách một bức tranh và mỉa mai: 'Con trai mà đi vẽ vời ủy mị thế, ra sân đá bóng đi cho mạnh mẽ'.",
         choices: [
-            { text: "👉 Lặng lẽ cất sổ vẽ đi, cố nhịn để không xảy ra tranh cãi.", nextScene: "minh_5_sai_a" },
-            { text: "👉 Nổi cáu xô đẩy nhóm bạn đó vì đã làm hỏng bức tranh.", nextScene: "minh_5_sai_b" },
-            { text: "👉 Nghiêm túc yêu cầu: 'Sở thích cá nhân cần được tôn trọng. Các bạn làm hỏng đồ của tôi, hãy xin lỗi và đền bù'.", nextScene: "minh_5_1" }
+            { text: "👉 Cố gắng nhịn xuống, lặng lẽ cất những cuốn sổ vẽ của mình đi để không làm mâu thuẫn lớn hơn.", nextScene: "minh_5_sai_a" },
+            { text: "👉 Nổi cáu xông tới và có hành vi xô xát vì không thể chấp nhận được việc bị xúc phạm như vậy.", nextScene: "minh_5_sai_b" },
+            { text: "👉 Yêu cầu mọi người phải tôn trọng sở thích cá nhân, đồng thời đề nghị xin lỗi và đền bù thiệt hại.", nextScene: "minh_5_1" }
         ]
     },
     "minh_5_sai_a": {
@@ -810,9 +810,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Trường (người xé tranh) cười nhạo, ném một tờ tiền lẻ xuống bàn: 'Vài tờ giấy nháp, đền thế này đủ chưa?'.",
         choices: [
-            { text: "👉 Hất tờ tiền đi và dùng lời lẽ thiếu văn hóa để mắng lại Trường.", nextScene: "minh_5_1_sai_a" },
-            { text: "👉 Cảm thấy xấu hổ vì bị trêu chọc nên tự ôm cặp rời khỏi lớp.", nextScene: "minh_5_1_sai_b" },
-            { text: "👉 Chụp ảnh lại tờ tiền và hiện trạng bức tranh: 'Hành động của bạn là phá hoại tài sản và xúc phạm người khác, tôi sẽ báo cáo giáo viên'.", nextScene: "minh_5_2" }
+            { text: "👉 Vứt lại tờ tiền rồi dùng những ngôn từ thiếu chuẩn mực để phản ứng với hành động khiêu khích đó.", nextScene: "minh_5_1_sai_a" },
+            { text: "👉 Ghi lại hình ảnh làm chứng cứ và thông báo rằng những hành vi vừa rồi sẽ bị báo cáo với giáo viên.", nextScene: "minh_5_2" },
+            { text: "👉 Xấu hổ và cảm thấy bị bẽ mặt nên quyết định cầm cặp rời khỏi lớp để tránh sự soi mói của bạn bè.", nextScene: "minh_5_1_sai_b" }
         ]
     },
     "minh_5_1_sai_a": {
@@ -850,9 +850,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Hôm sau, Minh đem sự việc nhờ Cô giáo chủ nhiệm giải quyết. Trường chối cãi: 'Em vô tình làm rách một chút, bạn Minh tự xé ra để ăn vạ đấy ạ'.",
         choices: [
-            { text: "👉 Tức giận gào lên tranh cãi với Trường ngay trước mặt cô.", nextScene: "minh_5_2_sai_a" },
-            { text: "👉 Bật khóc và chỉ biết xin cô giáo tin mình mà không đưa ra bằng chứng.", nextScene: "minh_5_2_sai_b" },
-            { text: "👉 Đề nghị cô giáo kiểm tra: 'Thưa cô, trên bức tranh vẫn còn vết mực và màu vẽ có thể dính trên tay áo của bạn Trường ạ'.", nextScene: "minh_5_3" }
+            { text: "👉 Mất kiểm soát và bắt đầu lớn tiếng tranh luận với người bạn đó ngay trước mặt giáo viên chủ nhiệm.", nextScene: "minh_5_2_sai_a" },
+            { text: "👉 Trình bày logic, gợi ý việc đối chứng qua vết màu dính trên áo để chứng minh tính trung thực.", nextScene: "minh_5_3" },
+            { text: "👉 Chỉ biết đứng khóc và mong cô giáo sẽ đặt niềm tin vào những lời nói của mình dù không có bằng chứng.", nextScene: "minh_5_2_sai_b" }
         ]
     },
     "minh_5_2_sai_a": {
@@ -890,9 +890,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Cô giáo yêu cầu kiểm tra và thấy có vết màu trên áo của Trường. Trường lúng túng thừa nhận lỗi và xin lỗi Minh.",
         choices: [
-            { text: "👉 Cho qua sự việc dễ dàng mà không yêu cầu khắc phục hậu quả.", nextScene: "minh_5_3_sai_a" },
-            { text: "👉 Gay gắt yêu cầu cô giáo phải phạt đuổi học Trường.", nextScene: "minh_5_3_sai_b" },
-            { text: "👉 Chấp nhận lời xin lỗi và đề nghị Trường đền bù một cuốn sổ vẽ mới theo đúng quy định.", nextScene: "minh_5_thanh_cong" }
+            { text: "👉 Dễ dàng cho qua mọi chuyện và từ bỏ yêu cầu bồi thường nhằm giữ gìn sự hòa khí trong môi trường lớp.", nextScene: "minh_5_3_sai_a" },
+            { text: "👉 Bày tỏ sự không hài lòng và mong muốn nhà trường áp dụng hình thức kỷ luật mạnh nhất là đuổi học.", nextScene: "minh_5_3_sai_b" },
+            { text: "👉 Đồng ý nhận lời xin lỗi nhưng vẫn yêu cầu bồi thường đúng quy định để tạo thành một bài học thực tế.", nextScene: "minh_5_thanh_cong" }
         ]
     },
     "minh_5_3_sai_a": {
@@ -946,9 +946,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Trong giải bóng đá nội bộ, Minh thi đấu rất nỗ lực nhưng lại bị một số thành viên trong đội cố tình cô lập, không chuyền bóng do xích mích cá nhân từ trước. Minh cảm thấy mình bị thừa thãi trên sân.",
         choices: [
-            { text: "👉 Chán nản xin rời khỏi đội bóng ngay giữa hiệp đấu.", nextScene: "minh_6_sai_a" },
-            { text: "👉 Tức giận lớn tiếng trách móc đồng đội thi đấu không công bằng trên sân.", nextScene: "minh_6_sai_b" },
-            { text: "👉 Không bận tâm đến việc bị cô lập, chủ động lùi về phòng ngự và hỗ trợ bọc lót cho đội.", nextScene: "minh_6_1" }
+            { text: "👉 Lên tiếng trách móc, thể hiện sự bức xúc của mình đối với tinh thần thi đấu của cả đội trên sân bóng.", nextScene: "minh_6_sai_b" },
+            { text: "👉 Gạt bỏ những cảm giác đó, chủ động chơi lùi sâu để làm tốt nhiệm vụ hỗ trợ tuyến phòng ngự cho đội.", nextScene: "minh_6_1" },
+            { text: "👉 Cảm thấy thất vọng và đưa ra quyết định xin rời khỏi đội bóng khi trận đấu chỉ mới đang diễn ra nửa hiệp.", nextScene: "minh_6_sai_a" }
         ]
     },
     "minh_6_sai_a": {
@@ -998,9 +998,9 @@ const DATA_MINH = {
         },
 
         choices: [
-            { text: "👉 Đứng dậy và lao vào đẩy ngã lại cầu thủ đó để trả đũa.", nextScene: "minh_6_1_sai_a" },
-            { text: "👉 Im lặng chịu đựng, tự mình xin thay người rời sân.", nextScene: "minh_6_1_sai_b" },
-            { text: "👉 Giữ cái đầu lạnh, báo cáo với trọng tài về hành vi chơi xấu liên tục của cầu thủ kia.", nextScene: "minh_6_2" }
+            { text: "👉 Quyết định đứng dậy và dùng sức mạnh để đẩy ngã lại cầu thủ đó nhằm trả đũa những hành vi khiêu khích.", nextScene: "minh_6_1_sai_a" },
+            { text: "👉 Chọn cách báo cáo vấn đề này với trọng tài chính để xử lý hành động phi thể thao của đội đối phương.", nextScene: "minh_6_2" },
+            { text: "👉 Tự mình xin thay người và rời sân mà không để lại phản hồi nào về những hành động chơi xấu của bạn.", nextScene: "minh_6_1_sai_b" }
         ]
     },
     "minh_6_1_sai_a": {
@@ -1038,9 +1038,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Trọng tài cho rằng đó chỉ là va chạm vô tình và không đưa ra thẻ phạt. Minh cảm thấy đau nhẹ ở vùng bị xô ngã.",
         choices: [
-            { text: "👉 Tỏ thái độ vùng vằng, ném chai nước xuống sân phản đối.", nextScene: "minh_6_2_sai_a" },
-            { text: "👉 Cắn răng chịu đau tiếp tục thi đấu để không bị cho là yếu đuối.", nextScene: "minh_6_2_sai_b" },
-            { text: "👉 Đề nghị bác sĩ của ban tổ chức kiểm tra y tế và xin tạm dừng thi đấu nếu cảm thấy không ổn.", nextScene: "minh_6_3" }
+            { text: "👉 Yêu cầu tạm dừng để nhờ y tế kiểm tra nếu có dấu hiệu không ổn nhằm đảm bảo an toàn cho bản thân.", nextScene: "minh_6_3" },
+            { text: "👉 Ném chai nước xuống sân vận động và thể hiện thái độ không đồng ý với những phán quyết của trọng tài.", nextScene: "minh_6_2_sai_a" },
+            { text: "👉 Cố gắng cắn răng chịu đựng chấn thương và tiếp tục tham gia vào trận đấu để không bị chê là yếu ớt.", nextScene: "minh_6_2_sai_b" }
         ]
     },
     "minh_6_2_sai_a": {
@@ -1078,9 +1078,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Sau khi được xịt thuốc giảm đau, Minh trở lại sân. Thái độ thi đấu chuyên nghiệp của Minh khiến khán giả ủng hộ. Trọng tài cũng bắt đầu chú ý và thổi phạt nghiêm khắc những pha tiểu xảo của đội bạn.",
         choices: [
-            { text: "👉 Tranh thủ lúc được sút phạt để đá bóng mạnh vào người cầu thủ đội bạn.", nextScene: "minh_6_3_sai_a" },
-            { text: "👉 Khiếu nại với ban tổ chức yêu cầu cấm thi đấu cầu thủ kia.", nextScene: "minh_6_3_sai_b" },
-            { text: "👉 Tôn trọng luật thi đấu, tập trung thực hiện tốt các pha phối hợp và kiến tạo cho đồng đội ghi bàn.", nextScene: "minh_6_thanh_cong" }
+            { text: "👉 Canh lúc được thực hiện một pha đá phạt để trả đũa bằng cách nhắm sút bóng thật mạnh vào đối thủ.", nextScene: "minh_6_3_sai_a" },
+            { text: "👉 Khiếu nại gay gắt để gây áp lực buộc ban tổ chức phải cấm thi đấu cá nhân đã có những hành vi sai.", nextScene: "minh_6_3_sai_b" },
+            { text: "👉 Duy trì phong độ thi đấu chuyên nghiệp, phối hợp tốt và tạo đường chuyền kiến tạo cho đội nhà ghi bàn.", nextScene: "minh_6_thanh_cong" }
         ]
     },
     "minh_6_3_sai_a": {
@@ -1120,7 +1120,7 @@ const DATA_MINH = {
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_4_Scene_12.webp",
         story: "Bằng sự điềm tĩnh và tôn trọng luật lệ, Minh đã tạo ra những đường chuyền quyết định giúp đội nhà chiến thắng. Các thành viên trong đội cũng nhận ra sai lầm khi cô lập Minh và đã đến xin lỗi. Khả năng giữ cái đầu lạnh đã giúp bạn tỏa sáng rực rỡ!",
-        choices: ["➔ Chuyển sang Màn 7: Bẫy Vu Khống"]
+        choices: [{ text: "➔ Chuyển sang Màn 7: Bẫy Vu Khống", nextScene: "minh_man_7" }]
     },
 
     // ------------------------------------------
@@ -1134,9 +1134,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Một nhóm học sinh cá biệt đã lén bỏ thuốc lá điện tử vào cặp của Minh khi cậu không có trong lớp. Lát sau, thầy Giám thị đi kiểm tra đột xuất và yêu cầu Minh mở cặp vì 'có người báo cáo'.",
         choices: [
-            { text: "👉 Tự tin mở toang cặp ra ngay lập tức trước mặt mọi người vì nghĩ mình vô tội.", nextScene: "minh_7_sai_a" },
-            { text: "👉 Tỏ ra chống đối, giằng lại cặp không cho thầy giáo kiểm tra.", nextScene: "minh_7_sai_b" },
-            { text: "👉 Khoanh tay lại, thưa với thầy: 'Cặp em vừa để ngoài hành lang vắng. Xin thầy mời giáo viên chủ nhiệm chứng kiến và mang cặp lên văn phòng có camera rồi mới mở ạ'.", nextScene: "minh_7_1" }
+            { text: "👉 Tự tin mở toang chiếc cặp ra ngay lập tức trước mặt mọi người để chứng tỏ rằng mình hoàn toàn vô tội.", nextScene: "minh_7_sai_a" },
+            { text: "👉 Giữ bình tĩnh, không tự mở cặp và yêu cầu cần có thêm sự chứng kiến của giáo viên chủ nhiệm.", nextScene: "minh_7_1" },
+            { text: "👉 Có thái độ chống đối, lớn tiếng tranh cãi và không cho phép giáo viên kiểm tra đồ đạc của mình.", nextScene: "minh_7_sai_b" }
         ]
     },
     "minh_7_sai_a": {
@@ -1191,9 +1191,9 @@ const DATA_MINH = {
         },
 
         choices: [
-            { text: "👉 Hoảng sợ, xin thầy bỏ qua và hứa không mang đồ này đến trường nữa.", nextScene: "minh_7_1_sai_a" },
-            { text: "👉 Khẳng định chắc nịch là do một bạn cụ thể trong lớp có hiềm khích nhét vào.", nextScene: "minh_7_1_sai_b" },
-            { text: "👉 Điềm tĩnh khẳng định: 'Thưa thầy đồ này không phải của em. Xin thầy trích xuất camera lớp học để xem có ai tiếp cận cặp của em không ạ'.", nextScene: "minh_7_2" }
+            { text: "👉 Lo sợ các hình thức kỷ luật nên đành nhận lỗi bừa và hứa sẽ không mang đồ này đến trường nữa.", nextScene: "minh_7_1_sai_a" },
+            { text: "👉 Kiên quyết khẳng định món đồ này không phải của mình và đề nghị thầy trích xuất camera lớp học.", nextScene: "minh_7_2" },
+            { text: "👉 Đưa ra những lời lẽ khẳng định chắc nịch rằng chính một người bạn có hiềm khích đã gài bẫy.", nextScene: "minh_7_1_sai_b" }
         ]
     },
     "minh_7_1_sai_a": {
@@ -1231,9 +1231,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Thấy Minh tự tin đề nghị kiểm tra camera, một bạn trong nhóm cá biệt (là người báo cáo lúc nãy) bắt đầu lo lắng và xin thầy Giám thị bỏ qua sự việc để tập trung vào tiết học.",
         choices: [
-            { text: "👉 Đồng ý bỏ qua để không gây thêm rắc rối cho cả lớp.", nextScene: "minh_7_2_sai_a" },
-            { text: "👉 Lớn tiếng mắng bạn đó ngay trong văn phòng vì tật xấu vu khống.", nextScene: "minh_7_2_sai_b" },
-            { text: "👉 Giữ lập trường kiên định: 'Em mong thầy vẫn tiếp tục xem camera để minh oan cho em và có biện pháp nhắc nhở bạn đã bỏ nhầm đồ'.", nextScene: "minh_7_3" }
+            { text: "👉 Không đồng ý bỏ qua, kiên định yêu cầu tiếp tục quá trình xác minh để làm rõ hành vi sai trái này.", nextScene: "minh_7_3" },
+            { text: "👉 Nổi giận và lớn tiếng mắng người bạn đó ngay trong văn phòng vì thái độ vu khống người khác.", nextScene: "minh_7_2_sai_b" },
+            { text: "👉 Cảm thấy phiền phức nên đồng ý nhanh chóng khép lại sự việc để không gây thêm bất cứ rắc rối nào.", nextScene: "minh_7_2_sai_a" }
         ]
     },
     "minh_7_2_sai_a": {
@@ -1271,9 +1271,9 @@ const DATA_MINH = {
         bgTheme: "border-indigo-500/30 bg-slate-900/95",
         story: "Camera lớp học đã ghi hình rõ ràng hành vi lén bỏ đồ cấm vào cặp Minh. Nhóm học sinh vi phạm phải làm bản kiểm điểm và xin lỗi Minh trước lớp.",
         choices: [
-            { text: "👉 Có thái độ thách thức, cười nhạo nhóm bạn đó khi họ xin lỗi.", nextScene: "minh_7_3_sai_a" },
-            { text: "👉 Phản đối, yêu cầu nhà trường phải có biện pháp cực kỳ nặng nề với các bạn đó.", nextScene: "minh_7_3_sai_b" },
-            { text: "👉 Chấp nhận lời xin lỗi và hy vọng các bạn sẽ rút ra bài học kinh nghiệm sâu sắc để không lặp lại hành vi này.", nextScene: "minh_7_thanh_cong" }
+            { text: "👉 Thể hiện sự kiêu ngạo, buông những lời cười cợt, chế giễu khi thấy những bạn đó đang phải nhận lỗi.", nextScene: "minh_7_3_sai_a" },
+            { text: "👉 Cho rằng lời xin lỗi là chưa đủ và khăng khăng yêu cầu nhà trường đưa ra các hình thức kỷ luật nặng.", nextScene: "minh_7_3_sai_b" },
+            { text: "👉 Chấp nhận lời xin lỗi và khuyến khích các bạn cần rút ra bài học sâu sắc để không lặp lại lỗi lầm.", nextScene: "minh_7_thanh_cong" }
         ]
     },
     "minh_7_3_sai_a": {
