@@ -834,6 +834,6 @@ const DATA_NAM = {
         resultColor: "text-emerald-400",
         illustration: "assets/scenes/Char_3_Scene_14.webp",
         story: "Câu trả lời đúng đắn và thái độ kiên định của Nam đã nhận được sự đồng tình lớn từ thầy cô và học sinh toàn trường. Những bạn hay gây gổ cũng bắt đầu nhận ra giá trị của sự tôn trọng. Nam đã trở thành một người truyền cảm hứng tích cực, đóng góp vào việc xây dựng một ngôi trường thân thiện và an toàn!",
-        choices: [{ text: "🏆 KẾT THÚC CÂU CHUYỆN - TRỞ VỀ MENU", nextScene: "RESET_GAME", isUndo: true }]
+        choices: [{ text: "🏆 KẾT THÚC CÂU CHUYỆN - TRỞ VỀ MENU", nextScene: "RESET_GAME" }]
     }
 };

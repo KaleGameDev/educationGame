@@ -3,12 +3,30 @@
 // Ép xung 60FPS bằng requestAnimationFrame | GPU Acceleration | Fix rò rỉ bộ nhớ
 // ==========================================
 (function(){
-  let activeMinigame = null;
   let minigameState = null;
   let activeTimers = [];
+  let activeTimeouts = [];
   let windowListeners = [];
   let rAF_ID = null;
   let lastFrameTime = 0;
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function addSafeTimeout(callback, delay) {
+    const id = setTimeout(() => {
+      activeTimeouts = activeTimeouts.filter(t => t !== id);
+      callback();
+    }, delay);
+    activeTimeouts.push(id);
+    return id;
+  }
 
   // Quản lý Timer (Chỉ dùng cho Spawner, không dùng cho Animation)
   function addSafeInterval(callback, delay) {
@@ -31,6 +49,8 @@
   function cleanUpEngine() {
     activeTimers.forEach(id => clearInterval(id));
     activeTimers = [];
+    activeTimeouts.forEach(id => clearTimeout(id));
+    activeTimeouts = [];
     windowListeners.forEach(l => window.removeEventListener(l.type, l.handler, l.options));
     windowListeners = [];
     if (rAF_ID) { cancelAnimationFrame(rAF_ID); rAF_ID = null; }
@@ -39,11 +59,14 @@
   function closeMinigame() {
     cleanUpEngine();
     const overlay = document.getElementById('minigame-overlay');
-    if (overlay) overlay.classList.add('hidden');
-    activeMinigame = null;
+    if (overlay) {
+      overlay.classList.add('hidden');
+      overlay.innerHTML = '';
+    }
     minigameState = null;
-    if (window.GameAudio && window.GameAudio.startBGM) {
-      window.GameAudio.startBGM('bgm_normal');
+    if (window.GameAudio) {
+      if (window.GameAudio.stopAmbient) window.GameAudio.stopAmbient();
+      if (window.GameAudio.startBGM) window.GameAudio.startBGM('bgm_normal');
     }
   }
 
@@ -60,11 +83,17 @@
     return arr;
   }
 
-  // Cảm ứng kép chạm - nhả lập tức (Bỏ độ trễ 300ms của iOS cũ)
+  // Cảm ứng kép chạm - nhả lập tức (Bỏ độ trễ 300ms của iOS cũ và chống double-fire)
   function bindInstantTouch(el, callback) {
+    let lastTouchTime = 0;
     const handler = (e) => {
       if (!minigameState || minigameState.completed) return;
-      if (e && e.cancelable && e.type === 'touchstart') e.preventDefault();
+      if (e.type === 'touchstart') {
+        lastTouchTime = performance.now();
+        if (e.cancelable) e.preventDefault();
+      } else if (e.type === 'click' && performance.now() - lastTouchTime < 450) {
+        return;
+      }
       callback(e);
     };
     el.addEventListener('click', handler);
@@ -114,7 +143,7 @@
     const dur = (gameType === 'qte' || gameType === 'debate') ? (config.duration || 3.5) : (config.duration || 6);
 
     overlay.innerHTML = `
-      <div class="relative w-full max-w-xl bg-slate-900/80 backdrop-blur-2xl border border-white/15 rounded-[32px] p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col items-center justify-center text-center text-white z-10 animate__animated animate__zoomIn">
+      <div class="relative w-full max-w-xl max-h-[90dvh] overflow-y-auto custom-scrollbar bg-slate-900/80 backdrop-blur-2xl border border-white/15 rounded-[32px] p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.9)] flex flex-col items-center justify-center text-center text-white z-10 animate__animated animate__zoomIn">
         <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full blur-[120px] pointer-events-none" style="background-color: ${glowColor}"></div>
         
         <div class="flex items-center gap-2 mb-4 relative z-10">
@@ -122,19 +151,19 @@
           <span class="text-[11px] bg-rose-500/20 text-rose-300 border border-rose-500/40 px-3.5 py-1 rounded-full font-black uppercase tracking-widest backdrop-blur-md shadow-sm">${difficultyTag}</span>
         </div>
 
-        <h3 class="text-2xl sm:text-4xl font-black mb-5 tracking-tight relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-300 uppercase drop-shadow-md">${title}</h3>
+        <h3 class="text-2xl sm:text-4xl font-black mb-5 tracking-tight relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-300 uppercase drop-shadow-md">${escapeHtml(title)}</h3>
         
         <div class="bg-black/40 border border-white/10 p-5 sm:p-6 rounded-2xl mb-6 w-full text-left relative z-10 shadow-inner backdrop-blur-md">
           <div class="text-${themeColor}-400 font-extrabold text-xs uppercase tracking-wider mb-2 flex items-center justify-between">
             <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-${themeColor}-400 animate-ping"></span>HƯỚNG DẪN THAO TÁC</span>
             <span class="text-[10px] text-slate-400 font-normal">Đọc kỹ trước khi bắt đầu</span>
           </div>
-          <p class="text-slate-200 text-sm sm:text-base font-medium leading-relaxed">${instructionText}</p>
+          <p class="text-slate-200 text-sm sm:text-base font-medium leading-relaxed">${escapeHtml(instructionText)}</p>
         </div>
 
         <div class="flex items-center justify-between w-full text-xs text-slate-300 mb-6 px-2 font-bold uppercase tracking-wider relative z-10 border-y border-white/10 py-3.5">
           <span>THỜI GIAN: <strong class="text-rose-400 font-black text-sm ml-1">${dur} GIÂY</strong></span>
-          <span>MỤC TIÊU: <strong class="text-emerald-400 font-black text-sm ml-1">${config.target || 'HOÀN THÀNH'}</strong></span>
+          <span>MỤC TIÊU: <strong class="text-emerald-400 font-black text-sm ml-1">${escapeHtml(config.target || 'HOÀN THÀNH')}</strong></span>
         </div>
 
         <button id="btn-start-minigame" class="w-full py-4.5 sm:py-5 rounded-2xl bg-gradient-to-r from-rose-600 via-red-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-black text-lg sm:text-xl shadow-[0_10px_35px_rgba(244,63,94,0.4)] border border-rose-400/40 active:scale-95 transition-all transform-gpu relative z-10 uppercase tracking-widest cursor-pointer group">
@@ -162,43 +191,22 @@
     const totalDur = (gameType === 'qte' || gameType === 'debate') ? (config.duration || 3.5) : (config.duration || 6);
     let bodyHTML = '';
 
-    if (gameType === 'evidence_scan') {
+    if (gameType === 'evidence_scan' || gameType === 'firewall' || gameType === 'cleaner') {
+      const gridMeta = {
+        evidence_scan: { textColor: 'text-sky-400', dotColor: 'bg-sky-400', header: 'RADAR QUÉT DỮ LIỆU', label: 'BẰNG CHỨNG THẬT', gridId: 'mg-evidence-grid', defaultTarget: 6, minH: 'min-h-[250px]' },
+        firewall: { textColor: 'text-emerald-400', dotColor: 'bg-rose-500', header: 'HỆ THỐNG ĐANG BỊ TẤN CÔNG', label: 'ĐÃ CHẶN SPAM', gridId: 'mg-firewall-grid', defaultTarget: 7, minH: 'min-h-[260px]' },
+        cleaner: { textColor: 'text-sky-400', dotColor: 'bg-sky-400', header: 'DIỆT TIN ĐỒN SIÊU TỐC', label: 'ĐÃ XÓA', gridId: 'mg-cleaner-grid', defaultTarget: 7, minH: 'min-h-[260px]' }
+      }[gameType];
       bodyHTML = `
         <div class="w-full max-w-xl animate__animated animate__fadeIn">
-          <div class="flex justify-between mb-3 text-sm uppercase tracking-widest text-sky-400 font-black">
-            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span> RADAR QUÉT DỮ LIỆU</span>
+          <div class="flex justify-between mb-3 text-sm uppercase tracking-widest ${gridMeta.textColor} font-black">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${gridMeta.dotColor} animate-ping"></span> ${gridMeta.header}</span>
             <span id="mg-timer" class="text-white text-xl font-black bg-black/60 px-3.5 py-1 rounded-xl border border-white/10">${totalDur}s</span>
           </div>
           <div class="flex justify-between items-center mb-4 bg-black/50 px-4 py-3 rounded-2xl border border-white/10 text-sm font-bold text-slate-200">
-            <span>BẰNG CHỨNG THẬT: <span id="mg-score" class="text-sky-400 font-black text-xl ml-1">0</span>/${config.target || 6}</span>
+            <span>${gridMeta.label}: <span id="mg-score" class="${gridMeta.textColor} font-black text-xl ml-1">0</span>/${escapeHtml(config.target || gridMeta.defaultTarget)}</span>
           </div>
-          <div id="mg-evidence-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-h-[250px] bg-black/40 p-4 rounded-3xl border border-white/10 content-start relative overflow-hidden"></div>
-        </div>`;
-    }
-    else if (gameType === 'firewall') {
-      bodyHTML = `
-        <div class="w-full max-w-xl animate__animated animate__fadeIn">
-          <div class="flex justify-between mb-3 text-sm uppercase tracking-widest text-emerald-400 font-black">
-            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> HỆ THỐNG ĐANG BỊ TẤN CÔNG</span>
-            <span id="mg-timer" class="text-white text-xl font-black bg-black/60 px-3.5 py-1 rounded-xl border border-white/10">${totalDur}s</span>
-          </div>
-          <div class="flex justify-between items-center mb-4 bg-black/50 px-4 py-3 rounded-2xl border border-white/10 text-sm font-bold text-slate-200">
-            <span>ĐÃ CHẶN SPAM: <span id="mg-score" class="text-emerald-400 font-black text-xl ml-1">0</span>/${config.target || 7}</span>
-          </div>
-          <div id="mg-firewall-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-h-[260px] bg-black/40 p-4 rounded-3xl border border-white/10 content-start"></div>
-        </div>`;
-    }
-    else if (gameType === 'cleaner') {
-      bodyHTML = `
-        <div class="w-full max-w-xl animate__animated animate__fadeIn">
-          <div class="flex justify-between mb-3 text-sm uppercase tracking-widest text-sky-400 font-black">
-            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span> DIỆT TIN ĐỒN SIÊU TỐC</span>
-            <span id="mg-timer" class="text-white text-xl font-black bg-black/60 px-3.5 py-1 rounded-xl border border-white/10">${totalDur}s</span>
-          </div>
-          <div class="flex justify-between items-center mb-4 bg-black/50 px-4 py-3 rounded-2xl border border-white/10 text-sm font-bold text-slate-200">
-            <span>ĐÃ XÓA: <span id="mg-score" class="text-sky-400 font-black text-xl ml-1">0</span>/${config.target || 7}</span>
-          </div>
-          <div id="mg-cleaner-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-h-[260px] bg-black/40 p-4 rounded-3xl border border-white/10 content-start"></div>
+          <div id="${gridMeta.gridId}" class="grid grid-cols-1 sm:grid-cols-2 gap-3 ${gridMeta.minH} bg-black/40 p-4 rounded-3xl border border-white/10 content-start relative overflow-hidden"></div>
         </div>`;
     }
     else if (gameType === 'timing') {
@@ -219,7 +227,7 @@
             <span class="text-slate-300 uppercase">BẰNG CHỨNG: <span id="mg-score" class="text-amber-400 text-xl font-black ml-1">0</span>/${config.target || 3}</span>
             <span id="mg-timing-feedback" class="text-xs font-black text-amber-400 h-5 uppercase"></span>
           </div>
-          <button id="mg-timing-btn" class="w-full py-6 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 text-slate-950 font-black text-2xl active:scale-95 transition-transform transform-gpu">BẤM GHI HÌNH</button>
+          <button id="mg-timing-btn" class="w-full py-6 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 text-slate-950 font-black text-2xl active:scale-95 transition-transform transform-gpu select-none touch-none">BẤM GHI HÌNH</button>
         </div>`;
     }
     else if (gameType === 'hold') {
@@ -256,14 +264,14 @@
             <!-- Kim chỉ thị ép xung GPU -->
             <div id="mg-balance-needle" class="absolute left-[50%] w-4 h-full bg-white shadow-[0_0_25px_#fff] rounded-full -translate-x-1/2 border-2 border-slate-900 pointer-events-none z-10 transform-gpu will-change-[left]"></div>
           </div>
-          <button id="mg-balance-btn" class="w-full py-12 rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-black text-3xl active:scale-95 transition-transform transform-gpu flex flex-col items-center select-none cursor-pointer">LÁI VỀ LÝ TRÍ</button>
+          <button id="mg-balance-btn" class="w-full py-12 rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-black text-3xl active:scale-95 transition-transform transform-gpu flex flex-col items-center select-none touch-none cursor-pointer">LÁI VỀ LÝ TRÍ</button>
         </div>`;
     }
     else if (gameType === 'qte' || gameType === 'debate') {
       const options = shuffleArray(config.qteOptions || []);
       let btnsHTML = options.map((opt) => `
-        <button data-correct="${opt.correct}" class="qte-option-btn relative w-full py-5 px-6 rounded-2xl bg-slate-900 border border-white/10 text-slate-100 active:scale-[0.98] text-left flex items-center justify-between font-extrabold text-lg transform-gpu transition-all">
-          <span class="pointer-events-none">${opt.text}</span>
+        <button data-correct="${Boolean(opt.correct)}" class="qte-option-btn relative w-full py-5 px-6 rounded-2xl bg-slate-900 border border-white/10 text-slate-100 active:scale-[0.98] text-left flex items-center justify-between font-extrabold text-lg transform-gpu transition-all select-none">
+          <span class="pointer-events-none">${escapeHtml(opt.text)}</span>
         </button>
       `).join('');
       bodyHTML = `
@@ -285,7 +293,7 @@
           <div class="h-5 w-full bg-black/60 rounded-full p-1 mb-6 overflow-hidden relative">
             <div id="mg-progress" class="absolute left-0 top-0 h-full w-full bg-gradient-to-r from-emerald-500 to-yellow-400 transform-gpu origin-left scale-x-0 will-change-transform"></div>
           </div>
-          <button id="mg-action-btn" class="w-full py-12 rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-black text-3xl active:scale-95 transition-transform transform-gpu flex flex-col items-center">BẤM ĐỂ CHẠY</button>
+          <button id="mg-action-btn" class="w-full py-12 rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-black text-3xl active:scale-95 transition-transform transform-gpu flex flex-col items-center select-none touch-none">BẤM ĐỂ CHẠY</button>
         </div>`;
     }
     else if (gameType === 'stealth') {
@@ -312,17 +320,19 @@
             <span>CHẮN ĐÒN BẢO VỆ</span>
             <span id="mg-timer" class="text-white text-xl bg-black/60 px-3.5 py-1 rounded-xl">${totalDur}s</span>
           </div>
+          <div class="flex justify-between items-center mb-4 bg-black/50 px-4 py-2.5 rounded-2xl border border-white/10 text-sm font-bold text-slate-200">
+            <span>ĐÃ CHẮN ĐƯỢC: <span id="mg-score" class="text-sky-400 font-black text-xl ml-1">0</span>/${escapeHtml(config.target || 6)}</span>
+          </div>
           <div class="grid grid-cols-3 gap-3 min-h-[220px]">
-            <button id="shield-0" class="shield-col w-full h-full rounded-2xl bg-black/40 border-2 border-white/10 flex flex-col items-center justify-center p-4 active:scale-95 cursor-pointer transform-gpu"><div class="shield-indicator w-12 h-12 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center font-black">[ ]</div></button>
-            <button id="shield-1" class="shield-col w-full h-full rounded-2xl bg-black/40 border-2 border-white/10 flex flex-col items-center justify-center p-4 active:scale-95 cursor-pointer transform-gpu"><div class="shield-indicator w-12 h-12 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center font-black">[ ]</div></button>
-            <button id="shield-2" class="shield-col w-full h-full rounded-2xl bg-black/40 border-2 border-white/10 flex flex-col items-center justify-center p-4 active:scale-95 cursor-pointer transform-gpu"><div class="shield-indicator w-12 h-12 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center font-black">[ ]</div></button>
+            <button id="shield-0" class="shield-col w-full h-full rounded-2xl bg-black/40 border-2 border-white/10 flex flex-col items-center justify-center p-4 active:scale-95 cursor-pointer transform-gpu select-none touch-none"><div class="shield-indicator w-12 h-12 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center font-black">[ ]</div></button>
+            <button id="shield-1" class="shield-col w-full h-full rounded-2xl bg-black/40 border-2 border-white/10 flex flex-col items-center justify-center p-4 active:scale-95 cursor-pointer transform-gpu select-none touch-none"><div class="shield-indicator w-12 h-12 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center font-black">[ ]</div></button>
+            <button id="shield-2" class="shield-col w-full h-full rounded-2xl bg-black/40 border-2 border-white/10 flex flex-col items-center justify-center p-4 active:scale-95 cursor-pointer transform-gpu select-none touch-none"><div class="shield-indicator w-12 h-12 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center font-black">[ ]</div></button>
           </div>
         </div>`;
     }
 
-    overlay.innerHTML = `<div class="relative w-full max-w-xl bg-slate-900/80 backdrop-blur-2xl border border-white/15 rounded-[32px] p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.9)] flex flex-col items-center text-center text-white z-10">${bodyHTML}</div>`;
+    overlay.innerHTML = `<div class="relative w-full max-w-xl max-h-[90dvh] overflow-y-auto custom-scrollbar bg-slate-900/80 backdrop-blur-2xl border border-white/15 rounded-[32px] p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.9)] flex flex-col items-center text-center text-white z-10">${bodyHTML}</div>`;
 
-    activeMinigame = { config, onComplete };
     minigameState = { 
       elapsed: 0, score: 0, completed: false, isHolding: false, 
       timingPos: 0, timingDir: 1, isAlert: false, balancePos: 50,
@@ -330,6 +340,20 @@
     };
 
     const timerEl = document.getElementById('mg-timer');
+    const needleEl = document.getElementById('mg-balance-needle');
+    const stealthBoxEl = document.getElementById('mg-stealth-box');
+    const stealthIconEl = document.getElementById('mg-stealth-icon');
+    const progEl = document.getElementById('mg-progress');
+    const stealthPercEl = document.getElementById('mg-stealth-percent');
+    const holdPercEl = document.getElementById('mg-hold-percent');
+    const timingCursorEl = document.getElementById('mg-timing-cursor');
+    const timingFeedbackEl = document.getElementById('mg-timing-feedback');
+    const shieldCols = [0, 1, 2].map(i => {
+      const col = document.getElementById(`shield-${i}`);
+      return col ? { col, indicator: col.querySelector('.shield-indicator') } : null;
+    });
+    const defaultTarget = gameType === 'timing' ? 3 : gameType === 'taptap' ? 30 : 6;
+    const effectiveTarget = config.target || defaultTarget;
 
     // ----------------------------------------------------
     // CƠ CHẾ ANIMATION LOOP (THAY THẾ INTERVAL BẰNG REQUEST_ANIMATION_FRAME)
@@ -337,7 +361,7 @@
     function gameLoop(currentTime) {
       if (!minigameState || minigameState.completed) return;
       if (!lastFrameTime) lastFrameTime = currentTime;
-      const dt = (currentTime - lastFrameTime) / 1000; // DeltaTime tính bằng Giây
+      const dt = Math.min(0.1, Math.max(0, (currentTime - lastFrameTime) / 1000)); // Clamp dt chống spike khi đổi tab
       lastFrameTime = currentTime;
 
       minigameState.elapsed += dt;
@@ -355,11 +379,9 @@
       // Xử lý Logic từng Game sử dụng GPU
       if (gameType === 'balance') {
         minigameState.balancePos = Math.max(0, minigameState.balancePos - (14.0 * dt)); // Tụt kim chuẩn xác theo khung hình
-        const needle = document.getElementById('mg-balance-needle');
-        if (needle) {
-          needle.style.left = `${minigameState.balancePos}%`;
-          if (minigameState.balancePos < 35) needle.style.backgroundColor = '#f43f5e';
-          else needle.style.backgroundColor = '#fff';
+        if (needleEl) {
+          needleEl.style.left = `${minigameState.balancePos}%`;
+          needleEl.style.backgroundColor = minigameState.balancePos < 35 ? '#f43f5e' : '#fff';
         }
         if (minigameState.balancePos <= 1) { minigameState.completed = true; finishGame(false); return; }
       }
@@ -368,21 +390,21 @@
         if (minigameState.elapsed - minigameState.lastAlertTime > 1.8 && minigameState.elapsed > 0.5) {
           minigameState.lastAlertTime = minigameState.elapsed;
           minigameState.isAlert = !minigameState.isAlert;
-          const box = document.getElementById('mg-stealth-box'); const icon = document.getElementById('mg-stealth-icon');
           if (minigameState.isAlert) {
             playSoundSafe('sfx_beep');
-            if(box) box.style.borderColor = '#f43f5e'; if(icon) { icon.textContent = "HUNG THỦ QUAY LẠI"; icon.style.color = '#f43f5e'; }
+            if (stealthBoxEl) stealthBoxEl.style.borderColor = '#f43f5e';
+            if (stealthIconEl) { stealthIconEl.textContent = "HUNG THỦ QUAY LẠI"; stealthIconEl.style.color = '#f43f5e'; }
           } else {
-            if(box) box.style.borderColor = '#10b981'; if(icon) { icon.textContent = "[ HƯỚNG KHÁC ]"; icon.style.color = '#10b981'; }
+            if (stealthBoxEl) stealthBoxEl.style.borderColor = '#10b981';
+            if (stealthIconEl) { stealthIconEl.textContent = "[ HƯỚNG KHÁC ]"; stealthIconEl.style.color = '#10b981'; }
           }
         }
         if (minigameState.isHolding) {
           if (minigameState.isAlert) { playSoundSafe('sfx_glitch'); minigameState.score = Math.max(0, minigameState.score - (80.0 * dt)); }
           else minigameState.score = Math.min(100, minigameState.score + (45.0 * dt));
         }
-        const prog = document.getElementById('mg-progress'); const perc = document.getElementById('mg-stealth-percent');
-        if (prog) prog.style.transform = `scaleX(${minigameState.score / 100})`; // Hardware Acceleration
-        if (perc) perc.textContent = `${Math.floor(minigameState.score)}%`;
+        if (progEl) progEl.style.transform = `scaleX(${minigameState.score / 100})`; // Hardware Acceleration
+        if (stealthPercEl) stealthPercEl.textContent = `${Math.floor(minigameState.score)}%`;
         if (minigameState.score >= 100) { minigameState.completed = true; finishGame(true); return; }
       }
 
@@ -391,13 +413,13 @@
           minigameState.lastShieldTime = minigameState.elapsed;
           const randCol = Math.floor(Math.random() * 3);
           for (let i = 0; i < 3; i++) {
-            const col = document.getElementById(`shield-${i}`); if (!col) continue;
+            const item = shieldCols[i]; if (!item) continue;
             if (i === randCol) {
-              col.setAttribute('data-active', 'true'); col.style.borderColor = '#f43f5e'; 
-              col.querySelector('.shield-indicator').style.backgroundColor = '#f43f5e'; col.querySelector('.shield-indicator').textContent = "CHẶN";
+              item.col.setAttribute('data-active', 'true'); item.col.style.borderColor = '#f43f5e'; 
+              if (item.indicator) { item.indicator.style.backgroundColor = '#f43f5e'; item.indicator.textContent = "CHẶN"; }
             } else {
-              col.setAttribute('data-active', 'false'); col.style.borderColor = 'rgba(255,255,255,0.1)';
-              col.querySelector('.shield-indicator').style.backgroundColor = '#1e293b'; col.querySelector('.shield-indicator').textContent = "[ ]";
+              item.col.setAttribute('data-active', 'false'); item.col.style.borderColor = 'rgba(255,255,255,0.1)';
+              if (item.indicator) { item.indicator.style.backgroundColor = '#1e293b'; item.indicator.textContent = "[ ]"; }
             }
           }
         }
@@ -405,16 +427,14 @@
 
       if (gameType === 'taptap' && minigameState.score > 0) {
         minigameState.score = Math.max(0, minigameState.score - (2.0 * dt));
-        const prog = document.getElementById('mg-progress');
-        if (prog) prog.style.transform = `scaleX(${Math.min(1, minigameState.score / (config.target || 30))})`; // Hardware Acceleration
+        if (progEl) progEl.style.transform = `scaleX(${Math.min(1, minigameState.score / effectiveTarget)})`; // Hardware Acceleration
       }
 
       if (gameType === 'hold') {
         if (minigameState.isHolding) minigameState.score = Math.min(100, minigameState.score + (30.0 * dt));
         else minigameState.score = Math.max(0, minigameState.score - (55.0 * dt));
-        const prog = document.getElementById('mg-progress'); const perc = document.getElementById('mg-hold-percent');
-        if (prog) prog.style.transform = `scaleX(${minigameState.score / 100})`; // Hardware Acceleration
-        if (perc) perc.textContent = `${Math.floor(minigameState.score)}%`;
+        if (progEl) progEl.style.transform = `scaleX(${minigameState.score / 100})`; // Hardware Acceleration
+        if (holdPercEl) holdPercEl.textContent = `${Math.floor(minigameState.score)}%`;
         if (minigameState.score >= 100) { minigameState.completed = true; finishGame(true); return; }
       }
 
@@ -422,15 +442,14 @@
         minigameState.timingPos += (minigameState.timingDir * 70.0 * dt);
         if (minigameState.timingPos >= 95) minigameState.timingDir = -1;
         if (minigameState.timingPos <= 0) minigameState.timingDir = 1;
-        const cursor = document.getElementById('mg-timing-cursor');
-        if (cursor) cursor.style.left = `${minigameState.timingPos}%`;
+        if (timingCursorEl) timingCursorEl.style.left = `${minigameState.timingPos}%`;
       }
 
       // Hết giờ
       if (remaining <= 0 && !minigameState.completed) {
         minigameState.completed = true;
         let isSuccess = false;
-        if (['taptap', 'cleaner', 'timing', 'shield', 'evidence_scan', 'firewall'].includes(gameType)) isSuccess = minigameState.score >= (config.target || 6);
+        if (['taptap', 'cleaner', 'timing', 'shield', 'evidence_scan', 'firewall'].includes(gameType)) isSuccess = minigameState.score >= effectiveTarget;
         else if (gameType === 'balance') isSuccess = minigameState.balancePos >= 35;
         finishGame(isSuccess); return;
       }
@@ -460,17 +479,17 @@
           if (btn.getAttribute('data-clicked')) return;
           btn.setAttribute('data-clicked', 'true');
           
-          if ((gameType === 'evidence_scan' && !isBad) || (gameType === 'firewall' && isBad) || gameType === 'cleaner') {
+          if ((gameType === 'evidence_scan' && !isBad) || ((gameType === 'firewall' || gameType === 'cleaner') && isBad)) {
             playSoundSafe('button'); minigameState.score++; if (scoreEl) scoreEl.textContent = minigameState.score;
-            btn.style.opacity = 0; setTimeout(() => btn.remove(), 100);
+            btn.style.opacity = 0; addSafeTimeout(() => btn.remove(), 100);
             if (minigameState.score >= target) { minigameState.completed = true; finishGame(true); }
           } else {
             playSoundSafe('fail'); minigameState.score = Math.max(0, minigameState.score - 1); if (scoreEl) scoreEl.textContent = minigameState.score;
-            btn.style.backgroundColor = '#f43f5e'; setTimeout(() => btn.remove(), 200);
+            btn.style.backgroundColor = '#f43f5e'; addSafeTimeout(() => btn.remove(), 200);
           }
         });
         grid.appendChild(btn);
-        setTimeout(() => { if (btn.parentNode === grid) btn.remove(); }, 1200);
+        addSafeTimeout(() => { if (btn.parentNode === grid) btn.remove(); }, 1200);
       }, 400);
     }
 
@@ -520,12 +539,15 @@
       });
     }
     else if (gameType === 'timing') {
-      const btn = document.getElementById('mg-timing-btn'); const scoreEl = document.getElementById('mg-score'); const target = config.target || 3;
+      const btn = document.getElementById('mg-timing-btn'); const scoreEl = document.getElementById('mg-score'); const target = effectiveTarget;
       if (btn) bindInstantTouch(btn, () => {
         playSoundSafe('button');
         if (minigameState.timingPos >= 41 && minigameState.timingPos <= 59) {
           minigameState.score++; if (scoreEl) scoreEl.textContent = minigameState.score;
+          if (timingFeedbackEl) { timingFeedbackEl.textContent = 'CHUẨN XÁC!'; timingFeedbackEl.className = 'text-xs font-black text-emerald-400 h-5 uppercase'; }
           if (minigameState.score >= target) { minigameState.completed = true; finishGame(true); }
+        } else {
+          if (timingFeedbackEl) { timingFeedbackEl.textContent = 'TRƯỢT RỒI!'; timingFeedbackEl.className = 'text-xs font-black text-rose-400 h-5 uppercase'; }
         }
       });
     }
@@ -549,7 +571,7 @@
       if (card) {
         card.style.transition = "all 0.3s"; card.style.borderColor = isSuccess ? "#10b981" : "#f43f5e"; card.style.boxShadow = isSuccess ? "0 0 90px rgba(16,185,129,0.8)" : "0 0 90px rgba(244,63,94,0.8)";
       }
-      setTimeout(() => {
+      addSafeTimeout(() => {
         closeMinigame();
         if (onComplete) {
           if (nextScene) onComplete(isSuccess, nextScene);

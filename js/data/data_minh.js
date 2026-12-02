@@ -924,7 +924,7 @@ const DATA_MINH = {
     "minh_5_thanh_cong": {
         charName: "MINH (Kết Quả Màn 5)",
         charColor: "text-emerald-400",
-        charSprite: "assets/characters/Char_4_Attack.webp",
+        charSprite: "assets/characters/Char_4_Happy.webp",
         charEmotion: "victory", 
         bgTheme: "border-indigo-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,
@@ -1305,7 +1305,7 @@ const DATA_MINH = {
     "minh_7_thanh_cong": {
         charName: "MINH (Kết Quả Cuối Cùng)",
         charColor: "text-emerald-400",
-        charSprite: "assets/characters/Char_4_Attack.webp",
+        charSprite: "assets/characters/Char_4_Happy.webp",
         charEmotion: "victory", 
         bgTheme: "border-indigo-500/80 bg-teal-950/90 animate__pulse",
         isResult: true,

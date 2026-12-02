@@ -135,23 +135,42 @@ function getSyncedGameStats() {
 // 0. CHẶN ĐA TAB (KHIÊN BẢO VỆ BĂNG THÔNG)
 // ==========================================
 const currentTabId = Math.random().toString(36).substring(2, 10);
+const tabCreatedAt = Date.now();
 const gameChannel = new BroadcastChannel('gockhuat_playtest_channel');
+let kickUnsubs = [];
+let connUnsubs = [];
+let visibilityListenerAttached = false;
+
+function clearPlaytestSession(shouldReload = false) {
+    try { localStorage.removeItem('PLAYTEST_SESSION'); } catch (e) {}
+    try { sessionStorage.removeItem(ANON_CODE_SESSION_KEY); } catch (e) {}
+    if (shouldReload) window.location.reload();
+}
+
+function lockDuplicateTab() {
+    document.body.innerHTML = `
+        <div class="h-[100dvh] w-full bg-slate-950 flex flex-col items-center justify-center p-6 text-center z-[9999] fixed inset-0">
+            <svg class="w-16 h-16 text-rose-500 mb-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            <h1 class="text-xl font-black text-rose-400 mb-2 uppercase tracking-widest">CẢNH BÁO TRUY CẬP ĐA TAB</h1>
+            <p class="text-slate-400 text-sm mb-6">Phiên thực nghiệm đang được mở ở một cửa sổ khác.<br>Kết nối tại cửa sổ này đã bị ngắt để bảo toàn dữ liệu.</p>
+            <p class="text-white text-xs font-bold bg-rose-950 border border-rose-500/50 px-5 py-3 rounded-xl uppercase tracking-wider">Vui lòng đóng cửa sổ này và quay lại tab ban đầu</p>
+        </div>
+    `;
+    if (window.db && window.fbGoOffline) window.fbGoOffline(window.db);
+    try { gameChannel.close(); } catch (e) {}
+}
 
 gameChannel.onmessage = (event) => {
-    if (event.data.type === 'PING') gameChannel.postMessage({ type: 'PONG', fromTab: currentTabId });
-    if (event.data.type === 'PONG') {
-        document.body.innerHTML = `
-            <div class="h-[100dvh] w-full bg-slate-950 flex flex-col items-center justify-center p-6 text-center z-[9999] fixed inset-0">
-                <svg class="w-16 h-16 text-rose-500 mb-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                <h1 class="text-xl font-black text-rose-400 mb-2 uppercase tracking-widest">CẢNH BÁO TRUY CẬP ĐA TAB</h1>
-                <p class="text-slate-400 text-sm mb-6">Phiên thực nghiệm đang được mở ở một cửa sổ khác.<br>Kết nối tại cửa sổ này đã bị ngắt để bảo toàn dữ liệu.</p>
-                <p class="text-white text-xs font-bold bg-rose-950 border border-rose-500/50 px-5 py-3 rounded-xl uppercase tracking-wider">Vui lòng đóng cửa sổ này và quay lại tab ban đầu</p>
-            </div>
-        `;
-        if (window.db && window.fbGoOffline) window.fbGoOffline(window.db);
+    const data = event.data || {};
+    if (data.fromTab === currentTabId) return;
+    if (data.type === 'PING') {
+        gameChannel.postMessage({ type: 'PONG', fromTab: currentTabId, createdAt: tabCreatedAt });
+    } else if (data.type === 'PONG') {
+        const otherIsOlder = data.createdAt < tabCreatedAt || (data.createdAt === tabCreatedAt && String(data.fromTab) < currentTabId);
+        if (otherIsOlder) lockDuplicateTab();
     }
 };
-gameChannel.postMessage({ type: 'PING', fromTab: currentTabId });
+gameChannel.postMessage({ type: 'PING', fromTab: currentTabId, createdAt: tabCreatedAt });
 
 // ==========================================
 // 1. TỰ ĐỘNG KHÔI PHỤC KHI F5
@@ -166,7 +185,7 @@ waitForFirebase(async () => {
 
         // Dọn sạch phiên cũ nếu vẫn còn lưu họ tên thật không đúng chuẩn GK-XXXX
         if (!parsedSession || !parsedSession.id || !ANON_CODE_REGEX.test(parsedSession.name || '')) {
-            localStorage.clear();
+            clearPlaytestSession(false);
             applyAnonCodeToInput(getOrCreateAnonCode());
             return;
         }
@@ -176,12 +195,15 @@ waitForFirebase(async () => {
             window.TestData.stats = { redoCount: 0, minigameWins: 0, minigameTotal: 0, currentLogicScore: 100 };
         }
         const playerRef = window.fbRef(window.db, `${window.TestData.sessionPath}/players/${window.TestData.id}`);
-        const snapshot = await window.fbGet(playerRef);
+        let snapshot = null;
+        try {
+            snapshot = await window.fbGet(playerRef);
+        } catch (err) {
+            return;
+        }
         
         if (!snapshot.exists()) {
-            localStorage.clear();
-            sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
-            window.location.reload();
+            clearPlaytestSession(true);
             return;
         }
 
@@ -218,9 +240,7 @@ waitForFirebase(async () => {
             clearBtn.className = "mt-3 text-[13px] sm:text-sm text-amber-400/80 hover:text-amber-400 underline font-bold tracking-wide active:scale-95 transition-transform";
             clearBtn.innerText = "Đổi mã phòng / Tạo mã mới";
             clearBtn.onclick = function() {
-                localStorage.clear();
-                sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
-                window.location.reload();
+                clearPlaytestSession(true);
             };
             mainBtn.parentElement.appendChild(clearBtn);
         }
@@ -234,68 +254,75 @@ waitForFirebase(async () => {
 
 function startKickListener() {
     if (!window.TestData || !window.TestData.id || typeof window.fbOnValue !== 'function') return;
+    while (kickUnsubs.length) {
+        const unsub = kickUnsubs.pop();
+        if (typeof unsub === 'function') unsub();
+    }
     
     const playerRef = window.fbRef(window.db, `${window.TestData.sessionPath}/players/${window.TestData.id}`);
-    window.fbOnValue(playerRef, (snapshot) => {
+    kickUnsubs.push(window.fbOnValue(playerRef, (snapshot) => {
         if (!snapshot.exists()) {
             alert("Phiên chơi của bạn đã được giáo viên đưa ra khỏi phòng thực nghiệm.");
-            localStorage.clear();
-            sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
-            window.location.reload();
+            clearPlaytestSession(true);
             return;
         }
         // Nhận cờ isPinned từ Admin để bật/tắt luồng phát sóng Minigame tốc độ cao
         window.TestData.isPinnedByAdmin = !!(snapshot.val()?.liveStatus?.isPinned);
-    });
+    }));
 
     const roomStatusRef = window.fbRef(window.db, `${window.TestData.sessionPath}/status`);
-    window.fbOnValue(roomStatusRef, (snapshot) => {
+    kickUnsubs.push(window.fbOnValue(roomStatusRef, (snapshot) => {
         if (snapshot.val() === 'closed') {
             alert("Giáo viên đã đóng phòng thực nghiệm. Cảm ơn bạn đã tham gia!");
-            localStorage.clear();
-            sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
-            window.location.reload();
+            clearPlaytestSession(true);
         }
-    });
+    }));
 }
 
 function startConnectionManager() {
     if (!window.TestData || !window.TestData.id || !window.db) return;
+    while (connUnsubs.length) {
+        const unsub = connUnsubs.pop();
+        if (typeof unsub === 'function') unsub();
+    }
 
     const offsetRef = window.fbRef(window.db, ".info/serverTimeOffset");
-    window.fbOnValue(offsetRef, (snap) => { window.TestData.timeOffset = snap.val() || 0; });
+    connUnsubs.push(window.fbOnValue(offsetRef, (snap) => { window.TestData.timeOffset = snap.val() || 0; }));
 
     const playerRef = window.fbRef(window.db, `${window.TestData.sessionPath}/players/${window.TestData.id}`);
 
     const connectedRef = window.fbRef(window.db, ".info/connected");
-    window.fbOnValue(connectedRef, (snap) => {
+    connUnsubs.push(window.fbOnValue(connectedRef, (snap) => {
         if (snap.val() === true) {
             window.fbOnDisconnect(playerRef).update({
                 'liveStatus/currentScene': 'Gián đoạn (Mất mạng)',
                 'liveStatus/isOnline': false
-            });
+            }).catch(() => {});
             const savedScene = window.TestData.currentScene || 'menu';
             window.fbUpdate(playerRef, {
                 'liveStatus/currentScene': savedScene,
                 'liveStatus/isOnline': true
-            });
+            }).catch(() => {});
         }
-    });
+    }));
 
     // GRACE PERIOD 5 GIÂY: Chống báo mất kết nối giả khi điện thoại hiện thông báo ngắn
-    document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === 'hidden') {
-            clearTimeout(visibilityDisconnectTimer);
-            visibilityDisconnectTimer = setTimeout(() => {
-                if (document.visibilityState === 'hidden' && window.db) {
-                    window.fbGoOffline(window.db);
-                }
-            }, 5000);
-        } else {
-            clearTimeout(visibilityDisconnectTimer);
-            if (window.db) window.fbGoOnline(window.db);
-        }
-    });
+    if (!visibilityListenerAttached) {
+        visibilityListenerAttached = true;
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === 'hidden') {
+                clearTimeout(visibilityDisconnectTimer);
+                visibilityDisconnectTimer = setTimeout(() => {
+                    if (document.visibilityState === 'hidden' && window.db) {
+                        window.fbGoOffline(window.db);
+                    }
+                }, 5000);
+            } else {
+                clearTimeout(visibilityDisconnectTimer);
+                if (window.db) window.fbGoOnline(window.db);
+            }
+        });
+    }
 }
 
 // ==========================================
@@ -307,21 +334,25 @@ window.startTestSession = async function() {
 
     if (window.TestData && window.TestData.id && localStorage.getItem('PLAYTEST_SESSION')) {
         if (!ANON_CODE_REGEX.test(window.TestData.name || '')) {
-            localStorage.clear();
-            sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
-            window.location.reload();
+            clearPlaytestSession(true);
             return;
         }
-        const roomRef = window.fbRef(window.db, `sessions/${window.TestData.roomCode}`);
-        const snapshot = await window.fbGet(roomRef);
-        
-        if (!snapshot.exists() || snapshot.val().status !== 'active') {
-            alert("Phòng thực nghiệm này đã đóng. Vui lòng nhập mã phòng mới.");
-            localStorage.clear();
-            sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
-            window.location.reload();
+        isStartingSession = true;
+        try {
+            const roomRef = window.fbRef(window.db, `sessions/${window.TestData.roomCode}`);
+            const snapshot = await window.fbGet(roomRef);
+            
+            if (!snapshot.exists() || snapshot.val().status !== 'active') {
+                alert("Phòng thực nghiệm này đã đóng. Vui lòng nhập mã phòng mới.");
+                clearPlaytestSession(true);
+                return;
+            }
+        } catch (err) {
+            isStartingSession = false;
+            alert("Không thể kết nối tới máy chủ. Vui lòng kiểm tra mạng và thử lại.");
             return;
         }
+        isStartingSession = false;
         
         startConnectionManager();
         window.TestData.lastLogTime = window.getServerTime();
@@ -378,7 +409,8 @@ window.startTestSession = async function() {
     sessionStorage.setItem(ANON_CODE_SESSION_KEY, anonCode);
     applyAnonCodeToInput(anonCode);
 
-    localStorage.clear();
+    clearPlaytestSession(false);
+    sessionStorage.setItem(ANON_CODE_SESSION_KEY, anonCode);
     window.TestData.sessionPath = `sessions/${roomCode}`;
     window.TestData.roomCode = roomCode;
     window.TestData.stats = { redoCount: 0, minigameWins: 0, minigameTotal: 0, currentLogicScore: 100 };
@@ -410,12 +442,12 @@ window.startTestSession = async function() {
                 currentDialog: 'Đang ở màn hình chọn nhân vật...',
                 currentOptions: []
             }
-        });
+        }).catch(() => {});
 
         window.fbOnDisconnect(playerRef).update({
             'liveStatus/currentScene': 'Gián đoạn (Mất mạng)',
             'liveStatus/isOnline': false
-        });
+        }).catch(() => {});
 
         startKickListener();
         window.lockStudentScreen();
@@ -531,7 +563,7 @@ function pushMinigameLiveState(extraData = {}, forcePush = false) {
     };
 
     const playerRef = window.fbRef(window.db, `${window.TestData.sessionPath}/players/${window.TestData.id}`);
-    window.fbUpdate(playerRef, { 'liveStatus/minigameData': payload });
+    window.fbUpdate(playerRef, { 'liveStatus/minigameData': payload }).catch(() => {});
 }
 
 function startMGTelemetry() {
@@ -576,10 +608,9 @@ function syncSceneToFirebase(sceneId) {
             'liveStatus/currentScene': 'Đã hoàn thành',
             'liveStatus/isOnline': true,
             'liveStatus/minigameData': null
-        });
+        }).catch(() => {});
         window.trackAction("Hoàn thành vòng chơi");
-        localStorage.clear();
-        sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
+        clearPlaytestSession(false);
         return;
     }
 
@@ -692,22 +723,25 @@ function hookGameFunctions() {
 
     if (typeof window.startRole === 'function') {
         const originalStartRole = window.startRole;
-        window.startRole = function(role, sceneToLoad) {
+        window.startRole = function(role, sceneToLoad, isResume) {
             if (window.TestData && window.TestData.id) {
                 window.TestData.role = role;
                 window.TestData.lastClickedOption = '';
-                window.TestData.stats = { redoCount: 0, minigameWins: 0, minigameTotal: 0, currentLogicScore: 100 };
-                visitedScenes.clear();
+                if (!isResume) {
+                    window.TestData.stats = { redoCount: 0, minigameWins: 0, minigameTotal: 0, currentLogicScore: 100 };
+                    if (window.GameStats) window.GameStats.redoCount = 0;
+                    visitedScenes.clear();
+                }
                 getSyncedGameStats();
 
                 const playerRef = window.fbRef(window.db, `${window.TestData.sessionPath}/players/${window.TestData.id}`);
-                window.fbUpdate(playerRef, { role: role, gameStats: getSyncedGameStats() });
+                window.fbUpdate(playerRef, { role: role, gameStats: getSyncedGameStats() }).catch(() => {});
                 localStorage.setItem('PLAYTEST_SESSION', JSON.stringify(window.TestData));
                 window.trackAction(`Chọn nhân vật: ${role.toUpperCase()}`);
             }
             const res = originalStartRole.apply(this, arguments);
             const firstScene = sceneToLoad || `${role}_man_1`;
-            setTimeout(() => syncSceneToFirebase(window.TestData.currentScene && window.TestData.currentScene !== 'menu' ? window.TestData.currentScene : firstScene), 50);
+            syncSceneToFirebase(window.TestData.currentScene && window.TestData.currentScene !== 'menu' ? window.TestData.currentScene : firstScene);
             return res;
         };
     }

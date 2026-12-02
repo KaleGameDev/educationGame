@@ -7,8 +7,22 @@ const SAVE_KEY_PREFIX = 'bao_luc_hoc_duong_save_';
 let currentPlayingRole = '';
 let typewriterTimeout = null;
 let transitionTimer = null;
+let flashTimer = null;
+let presentationTimers = [];
+let audioInitialized = false;
 let activeMobileCardIndex = 0;
 const DEFAULT_BG = "https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1932&auto=format&fit=crop";
+
+function safeStorageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+function safeStorageSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+function safeStorageRemove(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+function clearPendingTimers() {
+    if (transitionTimer) { clearTimeout(transitionTimer); transitionTimer = null; }
+    if (typewriterTimeout) { clearTimeout(typewriterTimeout); typewriterTimeout = null; }
+    if (flashTimer) { clearTimeout(flashTimer); flashTimer = null; }
+    while (presentationTimers.length) clearTimeout(presentationTimers.pop());
+}
 
 window.GameStats = { redoCount: 0, minigameWins: 0, minigameTotal: 0 };
 
@@ -42,6 +56,8 @@ document.addEventListener('DOMContentLoaded', () => { preloadAllAudio(); createF
 
 function unlockAudio() { if (window.GameAudio) window.GameAudio.unlockAudio(); }
 function initGlobalAudio() { 
+    if (audioInitialized) return;
+    audioInitialized = true;
     unlockAudio(); 
     setTimeout(() => {
         if (!currentPlayingRole || (mainMenuScreen && !mainMenuScreen.classList.contains('hidden')) || (roleScreen && !roleScreen.classList.contains('hidden'))) {
@@ -77,15 +93,19 @@ function createFireflies() {
 }
 
 function typeWriter(element, text, index = 0, speed = 12) {
+    if (!element) return;
+    const str = String(text || '');
     if (index === 0) {
+        if (typewriterTimeout) clearTimeout(typewriterTimeout);
         element.textContent = ''; 
         element.classList.add('typing-cursor');
     }
-    if (index < text.length) {
-        element.appendChild(document.createTextNode(text.charAt(index)));
-        typewriterTimeout = setTimeout(() => typeWriter(element, text, index + 1, speed), speed);
+    if (index < str.length) {
+        element.textContent = str.slice(0, index + 1);
+        typewriterTimeout = setTimeout(() => typeWriter(element, str, index + 1, speed), speed);
     } else {
         element.classList.remove('typing-cursor');
+        typewriterTimeout = null;
     }
 }
 
@@ -156,20 +176,20 @@ function applyScenePresentation(data) {
         gameScreen.classList.remove('scene-transition-enter', 'scene-transition-active');
         void gameScreen.offsetWidth;
         gameScreen.classList.add('scene-transition-active');
-        setTimeout(() => gameScreen.classList.add('scene-transition-enter'), 20);
+        presentationTimers.push(setTimeout(() => gameScreen.classList.add('scene-transition-enter'), 20));
     }
 
     if (dialogueContainer) {
         dialogueContainer.classList.remove('scene-transition-enter', 'scene-transition-active');
         void dialogueContainer.offsetWidth;
         dialogueContainer.classList.add('scene-transition-active');
-        setTimeout(() => dialogueContainer.classList.add('scene-transition-enter'), 20);
+        presentationTimers.push(setTimeout(() => dialogueContainer.classList.add('scene-transition-enter'), 20));
     }
 }
 
 function startGame() {
     playSound('button'); initGlobalAudio(); 
-    setTimeout(() => { startBGM('bgm_normal'); }, 150);
+    startBGM('bgm_normal');
     if (mainMenuScreen) { mainMenuScreen.classList.add('hidden'); mainMenuScreen.classList.remove('flex'); }
     if (mainHeader) { mainHeader.classList.remove('hidden'); mainHeader.classList.add('flex'); }
     if (roleScreen) { roleScreen.classList.remove('hidden'); roleScreen.classList.add('flex', 'animate__fadeIn'); }
@@ -192,7 +212,7 @@ function closeConfirmModal() {
 
 function checkSaveAndStart(role) {
     playSound('button');
-    const savedScene = localStorage.getItem(SAVE_KEY_PREFIX + role);
+    const savedScene = safeStorageGet(SAVE_KEY_PREFIX + role);
     const startScene = role + '_man_1';
 
     if (savedScene && savedScene !== startScene) {
@@ -206,21 +226,24 @@ function checkSaveAndStart(role) {
 
             btnResume.onclick = () => {
                 playSound('button'); saveModal.classList.add('hidden'); saveModal.classList.remove('flex');
-                startRole(role, savedScene);
+                startRole(role, savedScene, true);
             };
             btnRestart.onclick = () => {
                 playSound('button'); saveModal.classList.add('hidden'); saveModal.classList.remove('flex');
-                localStorage.removeItem(SAVE_KEY_PREFIX + role); startRole(role, startScene);
+                safeStorageRemove(SAVE_KEY_PREFIX + role); startRole(role, startScene, false);
             };
         }
     } else {
-        startRole(role, startScene);
+        startRole(role, startScene, false);
     }
 }
 
-function startRole(role, sceneToLoad) {
+function startRole(role, sceneToLoad, isResume = false) {
+    const isSameRoleResume = isResume && currentPlayingRole === role;
     currentPlayingRole = role;
-    window.GameStats = { redoCount: 0, minigameWins: 0, minigameTotal: 0 };
+    if (!isSameRoleResume) {
+        window.GameStats = { redoCount: 0, minigameWins: 0, minigameTotal: 0 };
+    }
     
     stopAmbient();
     startBGM('bgm_normal');
@@ -244,8 +267,7 @@ function startRole(role, sceneToLoad) {
 
 function resetGame() {
     closeConfirmModal();
-    if (transitionTimer) clearTimeout(transitionTimer); 
-    if (typewriterTimeout) clearTimeout(typewriterTimeout);
+    clearPendingTimers();
     
     stopAllAudio();
 
@@ -260,27 +282,38 @@ function resetGame() {
         topNavTitle.innerText = "CHỌN NHÂN VẬT"; topNavTitle.className = "text-[14px] sm:text-lg md:text-2xl font-black tracking-widest text-white uppercase truncate drop-shadow-md transition-colors duration-300"; topNavSub.innerText = "Giáo dục về vấn nạn bạo lực học đường";
     }
     gameScreen.className = "hidden w-full h-full shrink-0 flex-col md:flex-row items-stretch md:items-center justify-between md:gap-6 lg:gap-10 transition-opacity duration-300 min-h-0 relative mt-0";
-    activeMobileCardIndex = 0; updateMobileDots();
+    
+    activeMobileCardIndex = 0;
+    const cards = [
+        document.getElementById('card-mai'), document.getElementById('card-minh'),
+        document.getElementById('card-linh'), document.getElementById('card-nam')
+    ];
+    cards.forEach((card, index) => {
+        if (!card) return;
+        card.classList.remove('animate__fadeIn');
+        if (index === 0) { card.classList.remove('hidden'); card.classList.add('flex'); }
+        else { card.classList.add('hidden'); card.classList.remove('flex'); }
+    });
+    updateMobileDots();
 
     startBGM('bgm_normal');
 }
 
 function loadScene(sceneId) {
-    if (transitionTimer) clearTimeout(transitionTimer);
-    if (typewriterTimeout) clearTimeout(typewriterTimeout);
+    clearPendingTimers();
     if (resultOverlay) { resultOverlay.classList.add('hidden'); resultOverlay.classList.remove('flex', 'animate__fadeIn'); }
 
     stopAmbient();
 
     if (sceneId === 'RESET_GAME') {
-        localStorage.removeItem(SAVE_KEY_PREFIX + currentPlayingRole);
+        safeStorageRemove(SAVE_KEY_PREFIX + currentPlayingRole);
         if (window.ReportCardEngine && window.ReportCardEngine.showReportCard) {
             window.ReportCardEngine.showReportCard(
                 currentPlayingRole,
                 () => { 
                     stopAllAudio();
                     startBGM('bgm_normal'); 
-                    startRole(currentPlayingRole, currentPlayingRole + '_man_1'); 
+                    startRole(currentPlayingRole, currentPlayingRole + '_man_1', false); 
                 },
                 () => { resetGame(); }
             );
@@ -294,7 +327,7 @@ function loadScene(sceneId) {
     if (!data) return;
 
     if (sceneId.includes('_man_') && !data.isResult) {
-        localStorage.setItem(SAVE_KEY_PREFIX + currentPlayingRole, sceneId);
+        safeStorageSet(SAVE_KEY_PREFIX + currentPlayingRole, sceneId);
     }
 
     // HỘP THOẠI CO GIÃN THÔNG MINH (h-auto max-h-[66dvh]): Ôm sát nội dung, nhường 35-45% phía trên cho Nhân vật
@@ -348,7 +381,8 @@ function loadScene(sceneId) {
     }
 
     let normalChoices = []; let specialChoices = [];
-    data.choices.forEach(choice => {
+    const choicesList = Array.isArray(data.choices) ? data.choices : [];
+    choicesList.forEach(choice => {
         if (choice.isUndo || choice.nextScene === 'RESET_GAME') { specialChoices.push(choice); } 
         else { normalChoices.push(choice); }
     });
@@ -368,11 +402,13 @@ function loadScene(sceneId) {
             btn.className += " relative overflow-hidden w-full bg-gradient-to-r from-amber-600 via-orange-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-slate-950 font-black p-3.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-300 shadow-[0_10px_25px_rgba(245,158,11,0.3)] active:scale-[0.98] text-[14px] sm:text-lg md:text-xl flex items-center justify-center gap-2 group shrink-0 transform-gpu border border-yellow-400/40";
             btn.innerHTML = `
                 <svg class="w-5 h-5 sm:w-6 sm:h-6 transform group-hover:-rotate-45 transition-transform duration-300 shrink-0 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
-                <span class="drop-shadow-sm relative z-10">${cleanText}</span>
+                <span class="drop-shadow-sm relative z-10"></span>
             `;
+            btn.querySelector('span').textContent = cleanText;
         } else {
             btn.className += " relative overflow-hidden w-full text-left bg-slate-800/85 backdrop-blur-md hover:bg-slate-700/90 border border-slate-600/60 hover:border-emerald-400/60 text-slate-100 p-3.5 sm:p-4 rounded-2xl transition-all duration-300 shadow-[0_4px_15px_rgba(0,0,0,0.25)] active:scale-[0.98] text-[13.5px] sm:text-base md:text-lg font-medium flex items-center justify-between group leading-snug shrink-0 transform-gpu";
-            btn.innerHTML = `<span class="pr-3 drop-shadow-md relative z-10">${choice.text}</span><svg class="w-4 h-4 text-slate-400 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all duration-300 shrink-0 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>`;
+            btn.innerHTML = `<span class="pr-3 drop-shadow-md relative z-10"></span><svg class="w-4 h-4 text-slate-400 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all duration-300 shrink-0 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>`;
+            btn.querySelector('span').textContent = choice.text;
         }
         
         btn.onclick = (e) => {
@@ -380,7 +416,9 @@ function loadScene(sceneId) {
             allBtns.forEach(b => b.style.pointerEvents = 'none');
 
             if (cinematicFlash) {
-                cinematicFlash.style.opacity = '0.15'; setTimeout(() => { cinematicFlash.style.opacity = '0'; }, 200);
+                if (flashTimer) clearTimeout(flashTimer);
+                cinematicFlash.style.opacity = '0.15';
+                flashTimer = setTimeout(() => { cinematicFlash.style.opacity = '0'; flashTimer = null; }, 200);
             }
 
             const rect = btn.getBoundingClientRect();
@@ -403,7 +441,7 @@ function loadScene(sceneId) {
                 else { playSound('fail'); charSpriteEl.classList.add('anim-char-fail'); }
             } else { playSound('progress'); charSpriteEl.classList.add('anim-char-progress'); }
 
-            setTimeout(() => { loadScene(choice.nextScene); }, 350); 
+            transitionTimer = setTimeout(() => { loadScene(choice.nextScene); }, 350); 
         };
         choicesBoxEl.appendChild(btn);
     });
@@ -452,22 +490,25 @@ function showResultOverlay(data) {
         resultImg.parentElement.style.display = 'flex';
     }
 
-    resultDesc.innerText = ""; storyTextEl.classList.remove('typing-cursor');
+    resultDesc.innerText = ""; resultDesc.classList.remove('typing-cursor'); storyTextEl.classList.remove('typing-cursor');
     typeWriter(resultDesc, data.story, 0, 15);
     resultChoicesBox.innerHTML = '';
     
-    data.choices.forEach(choice => {
+    const resultChoices = Array.isArray(data.choices) ? data.choices : [];
+    resultChoices.forEach(choice => {
         const btn = document.createElement('button');
         if (choice.isUndo) {
             let cleanText = choice.text.replace(/^[↺↩]\s*/, '');
             btn.className = "w-full bg-gradient-to-r from-amber-600 via-orange-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-slate-950 font-black p-3.5 sm:p-5 rounded-xl sm:rounded-2xl transition-all duration-200 shadow-[0_10px_25px_rgba(245,158,11,0.3)] active:scale-[0.98] text-[14.5px] sm:text-lg md:text-xl flex items-center justify-center gap-2 group border border-yellow-400/40 transform-gpu";
             btn.innerHTML = `
                 <svg class="w-5 h-5 sm:w-6 sm:h-6 transform group-hover:-rotate-45 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
-                <span class="drop-shadow-sm">${cleanText}</span>
+                <span class="drop-shadow-sm"></span>
             `;
+            btn.querySelector('span').textContent = cleanText;
         } else {
             btn.className = "w-full text-center bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black p-3 sm:p-5 rounded-xl sm:rounded-2xl transition-colors duration-200 shadow-[0_10px_25px_rgba(16,185,129,0.3)] active:scale-[0.98] text-[13.5px] sm:text-lg md:text-xl flex items-center justify-center gap-2 group border border-emerald-400/30 transform-gpu";
-            btn.innerHTML = `<span class="drop-shadow-sm">${choice.text}</span><svg class="w-5 h-5 sm:w-6 sm:h-6 transform group-hover:translate-x-2 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`;
+            btn.innerHTML = `<span class="drop-shadow-sm"></span><svg class="w-5 h-5 sm:w-6 sm:h-6 transform group-hover:translate-x-2 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`;
+            btn.querySelector('span').textContent = choice.text;
         }
         btn.onclick = () => {
             if (choice.isUndo) window.GameStats.redoCount++; 

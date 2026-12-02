@@ -105,9 +105,7 @@
         document.getElementById('rc-stat-logic').textContent = `${finalLogic}%`;
         document.getElementById('rc-stat-defense').textContent = `${finalDefense}%`;
         
-        const totalGames = stats.minigameTotal > 0 ? stats.minigameTotal : 6;
-        const wonGames = stats.minigameTotal > 0 ? stats.minigameWins : 6;
-        document.getElementById('rc-stat-games').textContent = `${wonGames}/${totalGames} ★`;
+        document.getElementById('rc-stat-games').textContent = stats.minigameTotal > 0 ? `${stats.minigameWins}/${stats.minigameTotal} ★` : 'Hoàn thành ★';
 
         document.getElementById('rc-psych-note').textContent = `"${data.note}"`;
 
@@ -207,7 +205,7 @@
         const overlay = document.getElementById('report-card-overlay');
         if (!overlay) return;
         overlay.classList.remove('opacity-100'); overlay.classList.add('opacity-0');
-        setTimeout(() => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }, 400);
+        setTimeout(() => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }, 500);
     }
 
     function showToast(message) {
@@ -216,7 +214,8 @@
         
         const toast = document.createElement('div');
         toast.className = "rc-toast bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.8)] border border-emerald-300/40 flex items-center gap-2 transform-gpu";
-        toast.innerHTML = `<span>★</span><span>${message}</span>`;
+        toast.innerHTML = `<span>★</span><span class="rc-toast-msg"></span>`;
+        toast.querySelector('.rc-toast-msg').textContent = message;
         document.body.appendChild(toast);
         setTimeout(() => toast.remove(), 3500);
     }

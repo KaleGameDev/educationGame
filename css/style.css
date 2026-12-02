@@ -127,7 +127,7 @@
     0% { transform: scale(1) translateZ(0); }
     100% { transform: scale(1.05) translateY(6px) translateZ(0); }
 }
-.char-cinematic-zoom { animation: cinematicSlowZoom 10s cubic-ease-out forwards; will-change: transform; }
+.char-cinematic-zoom { animation: cinematicSlowZoom 10s ease-out forwards; will-change: transform; }
 
 .filter-depressed { filter: saturate(65%) brightness(88%) contrast(105%) hue-rotate(-5deg); transition: filter 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
 

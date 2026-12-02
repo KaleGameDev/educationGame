@@ -57,13 +57,17 @@
         if (isUnlocked) return;
         isUnlocked = true;
         for (const key in audioPool) {
+            if (key === currentBgmKey || key === currentAmbKey) continue;
             const audio = audioPool[key];
+            if (!audio.paused) continue;
             audio.volume = 0;
             const playPromise = audio.play();
             if (playPromise !== undefined) {
                 playPromise.then(() => {
-                    audio.pause();
-                    audio.currentTime = 0;
+                    if (key !== currentBgmKey && key !== currentAmbKey) {
+                        audio.pause();
+                        audio.currentTime = 0;
+                    }
                 }).catch(() => {});
             }
         }
@@ -96,6 +100,7 @@
     function fadeInAndPlay(audio, targetVolume = 0.6, duration = 800) {
         if (!audio) return;
         if (audio._fader) clearInterval(audio._fader);
+        audio._targetVolume = targetVolume;
 
         if (isMuted) {
             audio.volume = 0;
@@ -107,8 +112,14 @@
         const playPromise = audio.play();
         if (playPromise !== undefined) {
             playPromise.then(() => {
+                if (isMuted) { audio.volume = 0; return; }
                 const step = targetVolume / (duration / 50);
                 audio._fader = setInterval(() => {
+                    if (isMuted) {
+                        clearInterval(audio._fader);
+                        delete audio._fader;
+                        return;
+                    }
                     if (audio.volume + step < targetVolume) {
                         audio.volume += step;
                     } else {
@@ -249,16 +260,25 @@
         // Tắt luôn các luồng đang phát nếu Mute
         if (isMuted) {
             for (const key in audioPool) {
+                if (audioPool[key]._fader) { clearInterval(audioPool[key]._fader); delete audioPool[key]._fader; }
                 audioPool[key].pause();
             }
         } else {
-            if (currentBgmKey && audioPool[currentBgmKey]) audioPool[currentBgmKey].play().catch(() => {});
-            if (currentAmbKey && audioPool[currentAmbKey]) audioPool[currentAmbKey].play().catch(() => {});
+            if (currentBgmKey && audioPool[currentBgmKey]) {
+                const bgm = audioPool[currentBgmKey];
+                bgm.volume = bgm._targetVolume ?? 0.55;
+                bgm.play().catch(() => {});
+            }
+            if (currentAmbKey && audioPool[currentAmbKey]) {
+                const amb = audioPool[currentAmbKey];
+                amb.volume = amb._targetVolume ?? (currentAmbKey === 'sfx_heartbeat' ? 0.55 : 0.35);
+                amb.play().catch(() => {});
+            }
         }
 
         const iconOn = document.getElementById('icon-vol-on');
         const iconOff = document.getElementById('icon-vol-off');
-        const btnAudio = document.getElementById('btn-toggle-audio');
+        const btnAudio = document.getElementById('btn-audio-toggle');
 
         if (iconOn && iconOff) {
             if (isMuted) {

@@ -33,6 +33,20 @@ function cleanText(str) {
         .trim();
 }
 
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function escapeSpreadsheetCell(val) {
+    const s = String(val ?? '');
+    return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+}
+
 function isPlayerOffline(p) {
     if (!p) return false;
     const sceneId = p.liveStatus?.currentScene || p.currentScene || '';
@@ -51,8 +65,10 @@ function getImmediateIdleHTML(p, now) {
     }
     let lastTime = p.liveStatus?.lastClickedAt || p.timeTracking?.startTime || now;
     if (p.actionLogs) {
-        const logs = Object.values(p.actionLogs).sort((a, b) => b.timestamp - a.timestamp);
-        if (logs.length > 0 && logs[0].timestamp > lastTime) lastTime = logs[0].timestamp;
+        for (const k in p.actionLogs) {
+            const ts = p.actionLogs[k]?.timestamp;
+            if (ts && ts > lastTime) lastTime = ts;
+        }
     }
     const idleSec = Math.max(0, Math.floor((now - lastTime) / 1000));
     if (idleSec < 6) return `<span class="text-emerald-400 font-bold">ĐANG THAO TÁC (${idleSec}S)</span>`;
@@ -147,20 +163,21 @@ function renderRoomHistoryModal() {
     }
 
     body.innerHTML = history.map(item => {
+        const safeCode = escapeHtml(item.code);
         const isCurrent = item.code === currentRoomCode && !isDemoMode;
         const timeStr = new Date(item.createdAt).toLocaleString('vi-VN');
         return `
             <div class="p-3 rounded-xl bg-slate-950 border ${isCurrent ? 'border-amber-500/60' : 'border-slate-800'} flex items-center justify-between gap-3">
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="text-base font-black font-mono ${isCurrent ? 'text-amber-400' : 'text-white'} tracking-widest">${item.code}</span>
+                        <span class="text-base font-black font-mono ${isCurrent ? 'text-amber-400' : 'text-white'} tracking-widest">${safeCode}</span>
                         ${isCurrent ? '<span class="px-2 py-0.5 text-[9px] font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded uppercase">Đang mở</span>' : ''}
                     </div>
-                    <div class="text-[10px] text-slate-500 font-mono mt-0.5">Khởi tạo: ${timeStr}</div>
+                    <div class="text-[10px] text-slate-500 font-mono mt-0.5">Khởi tạo: ${escapeHtml(timeStr)}</div>
                 </div>
                 <div class="flex items-center gap-2">
-                    ${!isCurrent ? `<button onclick="switchToHistoryRoom('${item.code}')" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-lg font-bold text-[11px] transition-colors">Vào Lại Phòng</button>` : ''}
-                    <button onclick="forceDeleteSpecificRoom('${item.code}')" class="px-2.5 py-1.5 bg-rose-950 hover:bg-rose-600 text-rose-400 hover:text-white rounded-lg font-bold text-[11px] border border-rose-800 transition-colors">Xóa</button>
+                    ${!isCurrent ? `<button onclick="switchToHistoryRoom('${safeCode}')" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-lg font-bold text-[11px] transition-colors">Vào Lại Phòng</button>` : ''}
+                    <button onclick="forceDeleteSpecificRoom('${safeCode}')" class="px-2.5 py-1.5 bg-rose-950 hover:bg-rose-600 text-rose-400 hover:text-white rounded-lg font-bold text-[11px] border border-rose-800 transition-colors">Xóa</button>
                 </div>
             </div>`;
     }).join('');
@@ -182,15 +199,15 @@ window.switchToHistoryRoom = function(code) {
             removeRoomFromHistory(code);
             renderRoomHistoryModal();
         }
-    });
+    }).catch(() => alert("Không thể kết nối tới Firebase để chuyển phòng."));
 };
 
 window.forceDeleteSpecificRoom = function(code) {
     if (!confirm(`Xác nhận đóng và xóa vĩnh viễn phòng [${code}] khỏi Firebase?`)) return;
     const rRef = window.fbRef(window.db, `sessions/${code}`);
     window.fbUpdate(rRef, { status: 'closed' }).then(() => {
-        setTimeout(() => window.fbRemove(rRef), 800);
-    });
+        setTimeout(() => window.fbRemove(rRef).catch(() => {}), 800);
+    }).catch(() => {});
     removeRoomFromHistory(code);
     if (code === currentRoomCode) {
         currentRoomCode = '';
@@ -283,6 +300,7 @@ function startSmoothInterpolationLoop() {
         const dt = Math.min(0.1, (now - lastTick) / 1000);
         lastTick = now;
 
+        if (!document.hidden && pinnedPlayers.length > 0) {
         pinnedPlayers.forEach(id => {
             const p = allStudentsData[id];
             const mg = p?.liveStatus?.minigameData;
@@ -325,6 +343,7 @@ function startSmoothInterpolationLoop() {
                 if (barEl) barEl.style.width = `${sim.progress}%`;
             }
         });
+        }
 
         requestAnimationFrame(step);
     }
@@ -336,6 +355,7 @@ function startSmoothInterpolationLoop() {
 // 4. BỘ ĐẾM THỜI GIAN THỰC & TỰ ĐỘNG GHIM MỖI GIÂY
 // ==========================================
 setInterval(() => {
+    if (document.hidden) return;
     const now = Date.now() + timeOffset;
 
     const clockEl = document.getElementById('broadcast-clock');
@@ -865,27 +885,39 @@ function showRoomBadge(code) {
     if (bRoom) bRoom.textContent = code;
 }
 
-window.createNewRoom = function() {
+let lastBackupSaveTime = 0;
+
+window.createNewRoom = async function() {
     if (isDemoMode) window.toggleDemoMode();
     if (currentRoomCode) {
         if (!confirm(`Phòng [${currentRoomCode}] đang hoạt động. Bạn có muốn đóng phòng hiện tại để tạo phòng mới không?`)) return;
         const oldCode = currentRoomCode;
         const oldRef = window.fbRef(window.db, `sessions/${oldCode}`);
-        window.fbUpdate(oldRef, { status: 'closed' }).then(() => setTimeout(() => window.fbRemove(oldRef), 1200));
+        window.fbUpdate(oldRef, { status: 'closed' }).then(() => setTimeout(() => window.fbRemove(oldRef).catch(() => {}), 1200)).catch(() => {});
         removeRoomFromHistory(oldCode);
     }
 
-    currentRoomCode = Math.floor(10000 + Math.random() * 90000).toString();
-    syncRoomCodeToURLAndStorage(currentRoomCode);
+    let candidate = '';
+    for (let attempt = 0; attempt < 5; attempt++) {
+        candidate = Math.floor(10000 + Math.random() * 90000).toString();
+        try {
+            const snap = await window.fbGet(window.fbRef(window.db, `sessions/${candidate}`));
+            if (!snap.exists() || snap.val()?.status === 'closed') break;
+        } catch (e) {
+            break;
+        }
+    }
 
-    const roomRef = window.fbRef(window.db, `sessions/${currentRoomCode}`);
+    const roomRef = window.fbRef(window.db, `sessions/${candidate}`);
     window.fbSet(roomRef, { status: 'active', createdAt: Date.now() + timeOffset }).then(() => {
+        currentRoomCode = candidate;
+        syncRoomCodeToURLAndStorage(currentRoomCode);
         pinnedPlayers = [];
         allStudentsData = {};
         savePinnedToStorage();
         showRoomBadge(currentRoomCode);
         listenToRoom(currentRoomCode);
-    });
+    }).catch(() => alert("Không thể tạo phòng mới trên Firebase. Vui lòng kiểm tra kết nối."));
 };
 
 window.joinExistingRoom = function() {
@@ -972,7 +1004,11 @@ function listenToRoom(code) {
                 }
             }
             allStudentsData = data;
-            try { localStorage.setItem('ADMIN_LAST_BACKUP', JSON.stringify({ room: code, time: Date.now(), data: allStudentsData })); } catch (e) {}
+            const nowTs = Date.now();
+            if (nowTs - lastBackupSaveTime > 10000) {
+                lastBackupSaveTime = nowTs;
+                try { localStorage.setItem('ADMIN_LAST_BACKUP', JSON.stringify({ room: code, time: nowTs, data: allStudentsData })); } catch (e) {}
+            }
             updateTelemetryHUD();
             renderDashboard();
             if (inspectedPlayerId && allStudentsData[inspectedPlayerId]) {
@@ -986,6 +1022,8 @@ function listenToRoom(code) {
             updateTelemetryHUD();
             renderEmptyState();
         }
+    }, (err) => {
+        console.warn('Lỗi lắng nghe dữ liệu phòng:', err);
     });
 }
 
@@ -997,7 +1035,7 @@ window.closeSession = function() {
         const closingCode = currentRoomCode;
         const roomRef = window.fbRef(window.db, `sessions/${closingCode}`);
         window.fbUpdate(roomRef, { status: 'closed' }).then(() => {
-            setTimeout(() => window.fbRemove(roomRef), 1500);
+            setTimeout(() => window.fbRemove(roomRef).catch(() => {}), 1500);
             if (unsubscribeListener) unsubscribeListener();
             removeRoomFromHistory(closingCode);
             localStorage.removeItem(`ADMIN_PINNED_${closingCode}`);
@@ -1007,7 +1045,7 @@ window.closeSession = function() {
             document.getElementById('room-code-display').classList.remove('flex');
             updateTelemetryHUD();
             renderEmptyState();
-        });
+        }).catch(() => alert("Không thể đóng phòng trên Firebase."));
     }
 };
 
@@ -1269,8 +1307,14 @@ function renderEmptyState() {
 function calculateProgress(sceneId, isFinished) {
     if (isFinished || sceneId === 'Đã hoàn thành') return 100;
     if (!sceneId || sceneId === 'menu') return 0;
+    const subMatch = sceneId.match(/_(\d+)_(\d+)/);
+    if (subMatch) {
+        const man = parseInt(subMatch[1], 10);
+        const step = parseInt(subMatch[2], 10);
+        return Math.min(95, Math.floor((((man - 1) + Math.min(step, 3) / 3) / 7) * 100));
+    }
     const match = sceneId.match(/(\d+)/);
-    if (match) return Math.min(95, Math.floor((parseInt(match[0]) / 7) * 100));
+    if (match) return Math.min(95, Math.floor((parseInt(match[0], 10) / 7) * 100));
     return 15;
 }
 
@@ -1344,9 +1388,9 @@ function renderDashboard() {
         else if (roleKey.includes('nam')) { defaultSprite = 'assets/characters/Char_3.webp'; charTitle = "NHÂN VẬT: NAM"; roleBadge = "Người chứng kiến can thiệp"; }
         else if (roleKey.includes('minh')) { defaultSprite = 'assets/characters/Char_4.webp'; charTitle = "NHÂN VẬT: MINH"; roleBadge = "Nam nạn nhân phản kháng"; }
 
-        const charSprite = activeLive?.charSprite || defaultSprite;
-        const sceneHeader = cleanText(activeLive?.charName || `${charTitle} (${sceneId})`);
-        const dialogText = cleanText(activeLive?.currentDialog || '');
+        const charSprite = escapeHtml(activeLive?.charSprite || defaultSprite);
+        const sceneHeader = escapeHtml(cleanText(activeLive?.charName || `${charTitle} (${sceneId})`));
+        const dialogText = escapeHtml(cleanText(activeLive?.currentDialog || ''));
         const choices = activeLive?.currentOptions || [];
 
         // Cỡ chữ động: To rõ khi ghi hình, sắc nét khi ở bảng điều khiển
@@ -1504,17 +1548,19 @@ function renderDashboard() {
             gridPinned.appendChild(trackCard);
         }
 
+        const safeId = escapeHtml(id);
+        const safeName = escapeHtml(p.name || 'Ẩn danh');
         const glowClass = isOffline ? 'border-rose-600 pulse-alert' : (mgData?.active ? 'phone-mg-glow' : 'border-slate-800 phone-active-glow');
         trackCard.setAttribute('data-render-mode', renderMode);
         trackCard.className = `relative flex flex-col bg-slate-950 border-[4px] ${glowClass} rounded-[28px] overflow-hidden ${phoneSizeClass} mx-auto transition-all duration-300`;
         trackCard.innerHTML = `
             <div class="bg-slate-900 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between z-30 shrink-0">
-                <div class="flex items-center gap-2 min-w-0 cursor-pointer" onclick="openInspector('${id}')">
+                <div class="flex items-center gap-2 min-w-0 cursor-pointer" onclick="openInspector('${safeId}')">
                     <span class="w-2.5 h-2.5 rounded-full ${isOffline ? 'bg-rose-500 animate-ping' : 'bg-emerald-400'} shrink-0"></span>
-                    <span class="text-xs sm:text-[13px] font-black text-white truncate hover:text-sky-400 transition-colors">${p.name || 'Ẩn danh'}</span>
+                    <span class="text-xs sm:text-[13px] font-black text-white truncate hover:text-sky-400 transition-colors">${safeName}</span>
                     <span class="text-[11px] font-mono text-sky-400 font-bold">${progressPercent}%</span>
                 </div>
-                <button onclick="togglePin('${id}')" class="${isRecordMode ? 'hidden' : ''} text-slate-400 hover:text-rose-400 p-1 rounded transition-colors" title="Gỡ ghim">
+                <button onclick="togglePin('${safeId}')" class="${isRecordMode ? 'hidden' : ''} text-slate-400 hover:text-rose-400 p-1 rounded transition-colors" title="Gỡ ghim">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
@@ -1523,7 +1569,7 @@ function renderDashboard() {
             </div>
             <div class="bg-slate-950 px-4 py-2 border-t border-slate-800 z-30 flex justify-between items-center shrink-0">
                 <span class="text-[10px] text-slate-400 font-mono font-bold uppercase">LÝ TRÍ: <strong class="text-emerald-400">${p.gameStats?.currentLogicScore ?? 100}%</strong></span>
-                <span id="idle-timer-${id}" class="text-[10px] text-right font-mono">${getImmediateIdleHTML(p, now)}</span>
+                <span id="idle-timer-${safeId}" class="text-[10px] text-right font-mono">${getImmediateIdleHTML(p, now)}</span>
             </div>
         `;
 
@@ -1567,26 +1613,30 @@ function renderDashboard() {
             statusDot = 'bg-amber-400';
         }
 
+        const safeId = escapeHtml(id);
+        const safeName = escapeHtml(p.name || 'Ẩn danh');
+        const safeStatus = escapeHtml(statusLabel);
+        const safeRole = escapeHtml(p.role || 'CHƯA CHỌN');
         const card = document.createElement('div');
         card.className = `p-3.5 rounded-xl border ${cardBorder} flex flex-col gap-2.5 transition-all hover:border-slate-600`;
         card.innerHTML = `
             <div class="flex justify-between items-start gap-2">
-                <div class="min-w-0 cursor-pointer flex-1" onclick="openInspector('${id}')">
+                <div class="min-w-0 cursor-pointer flex-1" onclick="openInspector('${safeId}')">
                     <div class="flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full ${statusDot} shrink-0"></span>
-                        <span class="font-black text-sm text-white truncate hover:text-sky-400 transition-colors">${p.name || 'Ẩn danh'}</span>
+                        <span class="font-black text-sm text-white truncate hover:text-sky-400 transition-colors">${safeName}</span>
                         ${isPinned ? '<span class="text-[8px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5 rounded uppercase">ĐANG GHIM</span>' : ''}
                     </div>
-                    <div class="text-[10px] font-mono ${isOffline ? 'text-rose-400 font-bold' : 'text-slate-400'} truncate mt-1">${statusLabel}</div>
+                    <div class="text-[10px] font-mono ${isOffline ? 'text-rose-400 font-bold' : 'text-slate-400'} truncate mt-1">${safeStatus}</div>
                 </div>
                 <div class="flex gap-1.5 shrink-0">
-                    <button onclick="openInspector('${id}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-[10px] font-mono border border-slate-700" title="Xem nhật ký hành vi">CHI TIẾT</button>
-                    <button onclick="togglePin('${id}')" class="px-2 py-1 ${isPinned ? 'bg-amber-500 text-slate-950 font-black' : 'bg-slate-800 text-sky-400 hover:bg-sky-600 hover:text-white'} rounded text-[10px] font-mono border border-slate-700 transition-colors">${isPinned ? 'BỎ GHIM' : 'GHIM'}</button>
-                    <button onclick="kickPlayer('${id}')" class="px-2 py-1 bg-rose-950/80 text-rose-400 hover:bg-rose-600 hover:text-white rounded text-[10px] font-mono border border-rose-900 transition-colors" title="Xóa thiết bị">XÓA</button>
+                    <button onclick="openInspector('${safeId}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-[10px] font-mono border border-slate-700" title="Xem nhật ký hành vi">CHI TIẾT</button>
+                    <button onclick="togglePin('${safeId}')" class="px-2 py-1 ${isPinned ? 'bg-amber-500 text-slate-950 font-black' : 'bg-slate-800 text-sky-400 hover:bg-sky-600 hover:text-white'} rounded text-[10px] font-mono border border-slate-700 transition-colors">${isPinned ? 'BỎ GHIM' : 'GHIM'}</button>
+                    <button onclick="kickPlayer('${safeId}')" class="px-2 py-1 bg-rose-950/80 text-rose-400 hover:bg-rose-600 hover:text-white rounded text-[10px] font-mono border border-rose-900 transition-colors" title="Xóa thiết bị">XÓA</button>
                 </div>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px] font-mono">
-                <span class="px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800 uppercase">VAI: ${p.role || 'CHƯA CHỌN'}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800 uppercase">VAI: ${safeRole}</span>
                 <div class="flex items-center gap-3">
                     <span>ĐỔI Ý: <strong class="text-amber-400">${p.gameStats?.redoCount || 0}</strong></span>
                     <span>LÝ TRÍ: <strong class="text-emerald-400">${p.gameStats?.currentLogicScore ?? 100}%</strong></span>
@@ -1630,8 +1680,8 @@ function renderInspectorContent(id) {
         return `
             <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 flex items-start justify-between gap-3">
                 <div>
-                    <span class="text-[10px] font-mono text-slate-500 mr-2">[${timeStr}]</span>
-                    <span class="text-slate-200 font-medium">${cleanText(l.action)}</span>
+                    <span class="text-[10px] font-mono text-slate-500 mr-2">[${escapeHtml(timeStr)}]</span>
+                    <span class="text-slate-200 font-medium">${escapeHtml(cleanText(l.action))}</span>
                 </div>
                 <span class="px-2 py-0.5 rounded font-mono text-[10px] shrink-0 ${isSlow ? 'bg-rose-950 text-rose-400 border border-rose-500/40' : (isImpulsive ? 'bg-amber-950 text-amber-400 border border-amber-500/40' : 'bg-slate-900 text-slate-400')}">
                     ${l.duration || 0}s
@@ -1647,7 +1697,7 @@ function renderInspectorContent(id) {
             </div>
             <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
                 <div class="text-[9px] text-slate-500 uppercase">CẢNH HIỆN TẠI</div>
-                <div class="text-xs font-black text-sky-400 mt-1 truncate">${p.liveStatus?.currentScene || p.currentScene || 'menu'}</div>
+                <div class="text-xs font-black text-sky-400 mt-1 truncate">${escapeHtml(p.liveStatus?.currentScene || p.currentScene || 'menu')}</div>
             </div>
             <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
                 <div class="text-[9px] text-slate-500 uppercase">ĐIỂM LÝ TRÍ</div>
@@ -1715,15 +1765,17 @@ function downloadCSVFallback(overviewRows, fileNameBase) {
     const headers = Object.keys(overviewRows[0]);
     const csvLines = [
         headers.join(','),
-        ...overviewRows.map(row => headers.map(h => `"${String(row[h] ?? '').replace(/"/g, '""')}"`).join(','))
+        ...overviewRows.map(row => headers.map(h => `"${escapeSpreadsheetCell(row[h] ?? '').replace(/"/g, '""')}"`).join(','))
     ];
     const blob = new Blob(["\uFEFF" + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
+    link.href = url;
     link.download = `${fileNameBase}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 window.exportExcel = function(isAutoBackup = false) {
@@ -1768,11 +1820,11 @@ window.exportExcel = function(isAutoBackup = false) {
         if (!p.isFinished) { const dropScene = p.liveStatus?.currentScene || p.currentScene || "menu"; dropOffScenes[dropScene] = (dropOffScenes[dropScene] || 0) + 1; }
 
         overviewRows.push({
-            "ID Phiên": id,
-            "Mã Người Chơi": p.name || "Ẩn danh",
-            "Tuyến Nhân Vật": role,
+            "ID Phiên": escapeSpreadsheetCell(id),
+            "Mã Người Chơi": escapeSpreadsheetCell(p.name || "Ẩn danh"),
+            "Tuyến Nhân Vật": escapeSpreadsheetCell(role),
             "Trạng Thái": p.isFinished ? "Đã hoàn thành" : (isPlayerOffline(p) ? "Mất kết nối" : "Đang xử lý"),
-            "Cảnh Hiện Tại": p.liveStatus?.currentScene || p.currentScene || "menu",
+            "Cảnh Hiện Tại": escapeSpreadsheetCell(p.liveStatus?.currentScene || p.currentScene || "menu"),
             "Thời Gian Chơi (Giây)": playtimeSec > 0 ? playtimeSec.toFixed(0) : "Chưa xong",
             "Số Lần Đổi Ý (Undo)": p.gameStats?.redoCount || 0,
             "Thắng Minigame": `${p.gameStats?.minigameWins || 0} / ${p.gameStats?.minigameTotal || 0}`,
@@ -1785,7 +1837,7 @@ window.exportExcel = function(isAutoBackup = false) {
             const logsArray = Object.values(p.actionLogs).sort((a, b) => a.timestamp - b.timestamp);
             logsArray.forEach(log => {
                 const cleanAct = cleanText(log.action);
-                actionLogRows.push({ "Mã Người Chơi": p.name || "Ẩn danh", "ID Phiên": id, "Thời Gian": new Date(log.timestamp).toLocaleString('vi-VN'), "Đắn Đo (Giây)": log.duration || 0, "Lựa Chọn": cleanAct });
+                actionLogRows.push({ "Mã Người Chơi": escapeSpreadsheetCell(p.name || "Ẩn danh"), "ID Phiên": escapeSpreadsheetCell(id), "Thời Gian": new Date(log.timestamp).toLocaleString('vi-VN'), "Đắn Đo (Giây)": log.duration || 0, "Lựa Chọn": escapeSpreadsheetCell(cleanAct) });
                 if (cleanAct && !cleanAct.includes("Hệ thống:") && !cleanAct.includes("Bắt đầu Minigame")) {
                     if (!actionStats[cleanAct]) actionStats[cleanAct] = { count: 0, totalTime: 0 };
                     actionStats[cleanAct].count += 1; actionStats[cleanAct].totalTime += (log.duration || 0);
