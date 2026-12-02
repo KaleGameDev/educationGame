@@ -1,6 +1,6 @@
 // ==========================================
-// ADMIN DASHBOARD ENGINE - V20 MASTER BROADCAST EDITION
-// URL Room Persistence | Auto Zombie-Room Reaper | Responsive Broadcast Phone UI
+// ADMIN DASHBOARD ENGINE - V21 ANONYMOUS BROADCAST EDITION
+// Anonymous GK-XXXX Sync | URL Room Persistence | Auto Zombie-Room Reaper | Responsive Broadcast Phone UI
 // ==========================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -418,11 +418,11 @@ function runSmartAutoPin(now) {
 }
 
 // ==========================================
-// 5. CHẾ ĐỘ DEMO 4 MÁY ẢO TỰ ĐỘNG
+// 5. CHẾ ĐỘ DEMO 4 MÁY ẢO TỰ ĐỘNG (MÃ ẨN DANH GK-XXXX)
 // ==========================================
 const DEMO_SCENARIOS = {
     'demo_mai': {
-        name: 'Nguyễn Ngọc Mai - 9A1',
+        name: 'GK-7K4M',
         role: 'mai',
         scenes: [
             {
@@ -478,7 +478,7 @@ const DEMO_SCENARIOS = {
         ]
     },
     'demo_minh': {
-        name: 'Trần Hoàng Minh - 9A2',
+        name: 'GK-3P9R',
         role: 'minh',
         scenes: [
             {
@@ -509,7 +509,7 @@ const DEMO_SCENARIOS = {
         ]
     },
     'demo_linh': {
-        name: 'Lê Phương Linh - 9A1',
+        name: 'GK-8W2N',
         role: 'linh',
         scenes: [
             {
@@ -540,7 +540,7 @@ const DEMO_SCENARIOS = {
         ]
     },
     'demo_nam': {
-        name: 'Phạm Quốc Nam - 9A3',
+        name: 'GK-5T6X',
         role: 'nam',
         scenes: [
             {
@@ -1030,7 +1030,7 @@ function updateTelemetryHUD() {
         if (p.actionLogs) {
             Object.values(p.actionLogs).forEach(log => {
                 if (!latestLog || log.timestamp > latestLog.timestamp) {
-                    latestLog = { ...log, studentName: p.name || 'Học sinh', role: (p.role || '').toUpperCase() };
+                    latestLog = { ...log, studentName: p.name || 'Ẩn danh', role: (p.role || '').toUpperCase() };
                 }
             });
         }
@@ -1318,6 +1318,7 @@ function renderDashboard() {
 
         let renderMode = 'scene';
         if (isOffline) renderMode = 'offline';
+        else if (p.isFinished) renderMode = 'finished';
         else if (sceneId === 'menu' && !p.role) renderMode = 'lobby';
         else if (mgData && mgData.active) renderMode = `mg-${mgData.status}-${mgData.type}`;
         else if (resultData) renderMode = `result-${sceneId}-${isRecordMode ? 'rec' : 'norm'}`;
@@ -1356,7 +1357,16 @@ function renderDashboard() {
         const resTitleFont = isRecordMode ? 'text-sm' : 'text-xs';
 
         let screenContent = '';
-        if (p.isFinished) {
+        if (isOffline) {
+            screenContent = `
+                <div class="flex-1 flex flex-col items-center justify-center bg-rose-950/20 p-6 text-center scene-transition">
+                    <div class="w-14 h-14 rounded-full bg-rose-500/10 border border-rose-500/40 flex items-center justify-center mb-3.5 text-rose-500">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 5.658a9 9 0 01-2.167-9.238m7.824 2.167a1 1 0 111.414 1.414m-1.414-1.414L3 3"></path></svg>
+                    </div>
+                    <div class="text-sm font-black text-rose-400 uppercase tracking-widest mb-1.5">MẤT TÍN HIỆU KẾT NỐI</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Người chơi đã thoát trình duyệt, chuyển tab quá 5 giây hoặc mất kết nối mạng.</p>
+                </div>`;
+        } else if (p.isFinished) {
             screenContent = `
                 <div class="flex-1 flex flex-col items-center justify-between bg-slate-950 p-4 text-center scene-transition">
                     <span class="px-3 py-1 rounded-full text-[9.5px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/40">CHỨNG NHẬN HOÀN THÀNH</span>
@@ -1370,22 +1380,12 @@ function renderDashboard() {
                         <div><div class="text-[9px] text-slate-400">THẮNG MINIGAME</div><div class="font-black text-sky-400 mt-0.5">${p.gameStats?.minigameWins || 0}/${p.gameStats?.minigameTotal || 0}</div></div>
                     </div>
                 </div>`;
-        }
-        if (isOffline) {
-            screenContent = `
-                <div class="flex-1 flex flex-col items-center justify-center bg-rose-950/20 p-6 text-center scene-transition">
-                    <div class="w-14 h-14 rounded-full bg-rose-500/10 border border-rose-500/40 flex items-center justify-center mb-3.5 text-rose-500">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 5.658a9 9 0 01-2.167-9.238m7.824 2.167a1 1 0 111.414 1.414m-1.414-1.414L3 3"></path></svg>
-                    </div>
-                    <div class="text-sm font-black text-rose-400 uppercase tracking-widest mb-1.5">MẤT TÍN HIỆU KẾT NỐI</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Học sinh đã thoát trình duyệt, chuyển tab quá 5 giây hoặc mất kết nối mạng.</p>
-                </div>`;
         } else if (sceneId === 'menu' && !p.role) {
             screenContent = `
                 <div class="flex-1 flex flex-col items-center justify-center p-6 text-center text-slate-500 scene-transition">
                     <div class="w-11 h-11 rounded-full border-2 border-slate-700 border-t-sky-400 animate-spin mb-3.5"></div>
                     <div class="text-xs font-mono font-bold uppercase tracking-widest text-slate-300">ĐANG Ở SẢNH CHỜ</div>
-                    <p class="text-[11px] text-slate-500 mt-1">Học sinh đang xem màn hình chọn nhân vật...</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Người chơi đang xem màn hình chọn nhân vật...</p>
                 </div>`;
         } else if (mgData && mgData.active) {
             if (mgData.status === 'intro') {
@@ -1400,7 +1400,7 @@ function renderDashboard() {
                                 <span>CHỈ TIÊU: <strong class="text-emerald-400">${mgData.target || 'HOÀN THÀNH'}</strong></span>
                             </div>
                             <div class="w-full py-3 rounded-xl bg-slate-800 text-amber-400 font-mono font-bold text-[11px] uppercase tracking-widest">
-                                HỌC SINH ĐANG ĐỌC HƯỚNG DẪN...
+                                NGƯỜI CHƠI ĐANG ĐỌC HƯỚNG DẪN...
                             </div>
                         </div>
                     </div>`;
@@ -1511,7 +1511,7 @@ function renderDashboard() {
             <div class="bg-slate-900 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between z-30 shrink-0">
                 <div class="flex items-center gap-2 min-w-0 cursor-pointer" onclick="openInspector('${id}')">
                     <span class="w-2.5 h-2.5 rounded-full ${isOffline ? 'bg-rose-500 animate-ping' : 'bg-emerald-400'} shrink-0"></span>
-                    <span class="text-xs sm:text-[13px] font-black text-white truncate hover:text-sky-400 transition-colors">${p.name || 'Học sinh'}</span>
+                    <span class="text-xs sm:text-[13px] font-black text-white truncate hover:text-sky-400 transition-colors">${p.name || 'Ẩn danh'}</span>
                     <span class="text-[11px] font-mono text-sky-400 font-bold">${progressPercent}%</span>
                 </div>
                 <button onclick="togglePin('${id}')" class="${isRecordMode ? 'hidden' : ''} text-slate-400 hover:text-rose-400 p-1 rounded transition-colors" title="Gỡ ghim">
@@ -1536,7 +1536,7 @@ function renderDashboard() {
         gridPinned.innerHTML = `<div class="col-span-full flex flex-col items-center justify-center p-8 border border-dashed border-slate-800 rounded-xl bg-slate-950/40 text-slate-500 font-mono text-xs uppercase tracking-widest">CHƯA CÓ THIẾT BỊ ĐƯỢC GHIM THEO DÕI</div>`;
     }
 
-    // 2. RENDER DANH SÁCH 30 HỌC SINH BÊN DƯỚI
+    // 2. RENDER DANH SÁCH 30 THIẾT BỊ BÊN DƯỚI
     for (const id of studentIds) {
         const p = allStudentsData[id];
         const sceneId = p.liveStatus?.currentScene || p.currentScene || 'menu';
@@ -1574,7 +1574,7 @@ function renderDashboard() {
                 <div class="min-w-0 cursor-pointer flex-1" onclick="openInspector('${id}')">
                     <div class="flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full ${statusDot} shrink-0"></span>
-                        <span class="font-black text-sm text-white truncate hover:text-sky-400 transition-colors">${p.name || 'Vô danh'}</span>
+                        <span class="font-black text-sm text-white truncate hover:text-sky-400 transition-colors">${p.name || 'Ẩn danh'}</span>
                         ${isPinned ? '<span class="text-[8px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5 rounded uppercase">ĐANG GHIM</span>' : ''}
                     </div>
                     <div class="text-[10px] font-mono ${isOffline ? 'text-rose-400 font-bold' : 'text-slate-400'} truncate mt-1">${statusLabel}</div>
@@ -1599,7 +1599,7 @@ function renderDashboard() {
 }
 
 // ==========================================
-// 11. HỒ SƠ HÀNH VI TRỰC TIẾP (STUDENT INSPECTOR MODAL)
+// 11. HỒ SƠ HÀNH VI TRỰC TIẾP (PLAYER INSPECTOR MODAL)
 // ==========================================
 window.openInspector = function(id) {
     inspectedPlayerId = id;
@@ -1619,7 +1619,7 @@ window.closeInspector = function() {
 function renderInspectorContent(id) {
     const p = allStudentsData[id];
     if (!p) return;
-    document.getElementById('inspector-name').textContent = `${p.name || 'Học sinh'} — Tuyến: ${(p.role || 'Chưa chọn').toUpperCase()}`;
+    document.getElementById('inspector-name').textContent = `${p.name || 'Ẩn danh'} — Tuyến: ${(p.role || 'Chưa chọn').toUpperCase()}`;
     const body = document.getElementById('inspector-body');
 
     const logs = p.actionLogs ? Object.values(p.actionLogs).sort((a, b) => b.timestamp - a.timestamp) : [];
@@ -1693,7 +1693,7 @@ window.togglePin = function(id) {
 };
 
 window.kickPlayer = function(id) {
-    const studentName = allStudentsData[id]?.name || "Học sinh này";
+    const studentName = allStudentsData[id]?.name || "Người chơi này";
     if (isDemoMode) {
         delete allStudentsData[id];
         pinnedPlayers = pinnedPlayers.filter(pId => pId !== id);
@@ -1738,7 +1738,7 @@ window.exportExcel = function(isAutoBackup = false) {
     }
 
     if (Object.keys(sourceData).length === 0) {
-        if (!isAutoBackup) alert("Chưa có dữ liệu học sinh để xuất báo cáo.");
+        if (!isAutoBackup) alert("Chưa có dữ liệu người chơi để xuất báo cáo.");
         return;
     }
 
@@ -1768,8 +1768,8 @@ window.exportExcel = function(isAutoBackup = false) {
         if (!p.isFinished) { const dropScene = p.liveStatus?.currentScene || p.currentScene || "menu"; dropOffScenes[dropScene] = (dropOffScenes[dropScene] || 0) + 1; }
 
         overviewRows.push({
-            "Mã HS (ID)": id,
-            "Họ Tên": p.name || "",
+            "ID Phiên": id,
+            "Mã Người Chơi": p.name || "Ẩn danh",
             "Tuyến Nhân Vật": role,
             "Trạng Thái": p.isFinished ? "Đã hoàn thành" : (isPlayerOffline(p) ? "Mất kết nối" : "Đang xử lý"),
             "Cảnh Hiện Tại": p.liveStatus?.currentScene || p.currentScene || "menu",
@@ -1785,7 +1785,7 @@ window.exportExcel = function(isAutoBackup = false) {
             const logsArray = Object.values(p.actionLogs).sort((a, b) => a.timestamp - b.timestamp);
             logsArray.forEach(log => {
                 const cleanAct = cleanText(log.action);
-                actionLogRows.push({ "Họ Tên": p.name || "Vô danh", "ID": id, "Thời Gian": new Date(log.timestamp).toLocaleString('vi-VN'), "Đắn Đo (Giây)": log.duration || 0, "Lựa Chọn": cleanAct });
+                actionLogRows.push({ "Mã Người Chơi": p.name || "Ẩn danh", "ID Phiên": id, "Thời Gian": new Date(log.timestamp).toLocaleString('vi-VN'), "Đắn Đo (Giây)": log.duration || 0, "Lựa Chọn": cleanAct });
                 if (cleanAct && !cleanAct.includes("Hệ thống:") && !cleanAct.includes("Bắt đầu Minigame")) {
                     if (!actionStats[cleanAct]) actionStats[cleanAct] = { count: 0, totalTime: 0 };
                     actionStats[cleanAct].count += 1; actionStats[cleanAct].totalTime += (log.duration || 0);
@@ -1806,7 +1806,7 @@ window.exportExcel = function(isAutoBackup = false) {
     let dropOffArr = Object.keys(dropOffScenes).map(key => ({ scene: key, count: dropOffScenes[key] })).sort((a, b) => b.count - a.count).slice(0, 5);
 
     analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "=== 1. TỔNG QUAN THỰC NGHIỆM ===", "KẾT QUẢ": "", "GHI CHÚ": "" });
-    analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "Tổng học sinh tham gia", "KẾT QUẢ": totalPlayers, "GHI CHÚ": "" });
+    analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "Tổng người chơi tham gia", "KẾT QUẢ": totalPlayers, "GHI CHÚ": "" });
     analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "Tỉ lệ hoàn thành", "KẾT QUẢ": `${completionRate}% (${finishedPlayers}/${totalPlayers})`, "GHI CHÚ": "" });
     analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "Điểm Lý trí trung bình", "KẾT QUẢ": `${totalPlayers ? (totalLogic / totalPlayers).toFixed(1) : 0}%`, "GHI CHÚ": "" });
     analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "Số lần Đổi ý trung bình", "KẾT QUẢ": `${totalPlayers ? (totalRedo / totalPlayers).toFixed(1) : 0} lần/người`, "GHI CHÚ": "" });
@@ -1818,7 +1818,7 @@ window.exportExcel = function(isAutoBackup = false) {
     analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "Hoàn thành Chậm nhất", "KẾT QUẢ": `${slowestTime} giây`, "GHI CHÚ": "" });
     analysisRows.push({});
     analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "=== 3. PHÂN BỔ TUYẾN NHÂN VẬT ===", "KẾT QUẢ": "Số lượng", "GHI CHÚ": "Lý trí TB & Undo TB" });
-    for (const [r, stats] of Object.entries(roleStats)) { let pct = ((stats.count/totalPlayers)*100).toFixed(1); let avgL = stats.count > 0 ? (stats.logic / stats.count).toFixed(1) : 0; let avgR = stats.count > 0 ? (stats.redo / stats.count).toFixed(1) : 0; analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": `Nhân vật: ${r}`, "KẾT QUẢ": `${stats.count} HS (${pct}%)`, "GHI CHÚ": `Lý trí: ${avgL}% | Đổi ý: ${avgR}` }); }
+    for (const [r, stats] of Object.entries(roleStats)) { let pct = ((stats.count/totalPlayers)*100).toFixed(1); let avgL = stats.count > 0 ? (stats.logic / stats.count).toFixed(1) : 0; let avgR = stats.count > 0 ? (stats.redo / stats.count).toFixed(1) : 0; analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": `Nhân vật: ${r}`, "KẾT QUẢ": `${stats.count} lượt (${pct}%)`, "GHI CHÚ": `Lý trí: ${avgL}% | Đổi ý: ${avgR}` }); }
     analysisRows.push({});
     analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "=== 4. CÁC QUYẾT ĐỊNH ĐẮN ĐO NHẤT ===", "KẾT QUẢ": "Thời gian TB", "GHI CHÚ": "" });
     topHesitant.forEach((item, index) => { analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": `Top ${index + 1}. ${item.action}`, "KẾT QUẢ": `${item.avgTime} giây`, "GHI CHÚ": `${item.count} lượt chọn` }); });
@@ -1826,8 +1826,8 @@ window.exportExcel = function(isAutoBackup = false) {
     analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "=== 5. PHẢN XẠ BỐC ĐỒNG (< 1.5 GIÂY) ===", "KẾT QUẢ": "Số lượt", "GHI CHÚ": "" });
     impulsiveArr.forEach((item, index) => { analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": `Top ${index + 1}. ${item.action}`, "KẾT QUẢ": `${item.count} lượt`, "GHI CHÚ": "" }); });
     analysisRows.push({});
-    analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "=== 6. ĐIỂM NÓNG NGƯNG TRỆ / BỎ CUỘC ===", "KẾT QUẢ": "Số HS", "GHI CHÚ": "" });
-    dropOffArr.forEach((item, index) => { analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": `Top ${index + 1}. Cảnh: ${item.scene}`, "KẾT QUẢ": `${item.count} HS`, "GHI CHÚ": "" }); });
+    analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": "=== 6. ĐIỂM NÓNG NGƯNG TRỆ / BỎ CUỘC ===", "KẾT QUẢ": "Số người chơi", "GHI CHÚ": "" });
+    dropOffArr.forEach((item, index) => { analysisRows.push({ "HẠNG MỤC PHÂN TÍCH": `Top ${index + 1}. Cảnh: ${item.scene}`, "KẾT QUẢ": `${item.count} người chơi`, "GHI CHÚ": "" }); });
 
     let fileBase = `Bao_Cao_Thuc_Nghiem_${isDemoMode ? 'DEMO' : (currentRoomCode || 'Offline')}`;
     if (isAutoBackup) fileBase = `AUTO_BACKUP_` + fileBase;
@@ -1835,8 +1835,8 @@ window.exportExcel = function(isAutoBackup = false) {
     try {
         if (typeof XLSX === 'undefined') throw new Error("CDN SheetJS bị chặn");
         const workbook = XLSX.utils.book_new();
-        const wsOverview = XLSX.utils.json_to_sheet(overviewRows); wsOverview['!cols'] = [{wch:15}, {wch:25}, {wch:15}, {wch:18}, {wch:20}, {wch:18}, {wch:15}, {wch:15}, {wch:15}, {wch:22}, {wch:22}]; XLSX.utils.book_append_sheet(workbook, wsOverview, "Tổng quan");
-        if (actionLogRows.length > 0) { const wsLogs = XLSX.utils.json_to_sheet(actionLogRows); wsLogs['!cols'] = [{wch:25}, {wch:15}, {wch:22}, {wch:15}, {wch:75}]; XLSX.utils.book_append_sheet(workbook, wsLogs, "Nhật ký hành vi"); }
+        const wsOverview = XLSX.utils.json_to_sheet(overviewRows); wsOverview['!cols'] = [{wch:22}, {wch:18}, {wch:15}, {wch:18}, {wch:20}, {wch:18}, {wch:15}, {wch:15}, {wch:15}, {wch:22}, {wch:22}]; XLSX.utils.book_append_sheet(workbook, wsOverview, "Tổng quan");
+        if (actionLogRows.length > 0) { const wsLogs = XLSX.utils.json_to_sheet(actionLogRows); wsLogs['!cols'] = [{wch:18}, {wch:22}, {wch:22}, {wch:15}, {wch:75}]; XLSX.utils.book_append_sheet(workbook, wsLogs, "Nhật ký hành vi"); }
         const wsAnalysis = XLSX.utils.json_to_sheet(analysisRows); wsAnalysis['!cols'] = [{wch:75}, {wch:20}, {wch:35}]; XLSX.utils.book_append_sheet(workbook, wsAnalysis, "Phân Tích");
         XLSX.writeFile(workbook, `${fileBase}.xlsx`);
     } catch (err) {

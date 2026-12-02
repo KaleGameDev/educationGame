@@ -1,9 +1,14 @@
 // ==========================================
-// HỆ THỐNG TRACKING & TELEMETRY ENGINE (V19 MASTER RELEASE)
-// On-Demand Pinned Telemetry | Real-time Logic Score | 5s Grace Period | Firebase Rules Compliant
+// HỆ THỐNG TRACKING & TELEMETRY ENGINE (V21 ANONYMOUS ID RELEASE)
+// Auto GK-XXXX Code | Room Collision Check | On-Demand Pinned Telemetry | Firebase Rules Compliant
 // ==========================================
 
+const ANON_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 ký tự (bỏ 0, O, 1, I)
+const ANON_CODE_REGEX = /^GK-[A-HJ-NP-Z2-9]{4}$/;
+const ANON_CODE_SESSION_KEY = 'PLAYTEST_ANON_CODE';
+
 var isGameHooked = false;
+var isStartingSession = false;
 var mgTelemetryTimer = null;
 var currentMGConfig = null;
 var isStudentHoldingMG = false;
@@ -20,6 +25,54 @@ window.TestData = {
     isPinnedByAdmin: false,
     stats: { redoCount: 0, minigameWins: 0, minigameTotal: 0, currentLogicScore: 100 }
 };
+
+function generateAnonCode() {
+    let suffix = '';
+    if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        const bytes = new Uint8Array(4);
+        window.crypto.getRandomValues(bytes);
+        for (let i = 0; i < 4; i++) {
+            suffix += ANON_CODE_ALPHABET[bytes[i] % ANON_CODE_ALPHABET.length];
+        }
+    } else {
+        for (let i = 0; i < 4; i++) {
+            suffix += ANON_CODE_ALPHABET[Math.floor(Math.random() * ANON_CODE_ALPHABET.length)];
+        }
+    }
+    return `GK-${suffix}`;
+}
+
+function getOrCreateAnonCode() {
+    const cached = sessionStorage.getItem(ANON_CODE_SESSION_KEY);
+    if (cached && ANON_CODE_REGEX.test(cached)) return cached;
+    const fresh = generateAnonCode();
+    sessionStorage.setItem(ANON_CODE_SESSION_KEY, fresh);
+    return fresh;
+}
+
+function applyAnonCodeToInput(code) {
+    const nameInput = document.getElementById('student-name-input');
+    if (nameInput) {
+        nameInput.value = code;
+        nameInput.readOnly = true;
+    }
+}
+
+window.regenerateStudentCode = function() {
+    if (window.TestData && window.TestData.id && localStorage.getItem('PLAYTEST_SESSION')) return;
+    const current = sessionStorage.getItem(ANON_CODE_SESSION_KEY);
+    let nextCode = generateAnonCode();
+    let tries = 0;
+    while (nextCode === current && tries < 5) {
+        nextCode = generateAnonCode();
+        tries++;
+    }
+    sessionStorage.setItem(ANON_CODE_SESSION_KEY, nextCode);
+    applyAnonCodeToInput(nextCode);
+};
+
+// Điền sẵn mã ẩn danh ngay khi trang vừa tải
+applyAnonCodeToInput(getOrCreateAnonCode());
 
 window.getServerTime = function() {
     return Date.now() + (window.TestData.timeOffset || 0);
@@ -108,7 +161,17 @@ waitForFirebase(async () => {
 
     const savedSession = localStorage.getItem('PLAYTEST_SESSION');
     if (savedSession) {
-        window.TestData = JSON.parse(savedSession);
+        let parsedSession = null;
+        try { parsedSession = JSON.parse(savedSession); } catch (e) {}
+
+        // Dọn sạch phiên cũ nếu vẫn còn lưu họ tên thật không đúng chuẩn GK-XXXX
+        if (!parsedSession || !parsedSession.id || !ANON_CODE_REGEX.test(parsedSession.name || '')) {
+            localStorage.clear();
+            applyAnonCodeToInput(getOrCreateAnonCode());
+            return;
+        }
+
+        window.TestData = parsedSession;
         if (!window.TestData.stats) {
             window.TestData.stats = { redoCount: 0, minigameWins: 0, minigameTotal: 0, currentLogicScore: 100 };
         }
@@ -117,6 +180,7 @@ waitForFirebase(async () => {
         
         if (!snapshot.exists()) {
             localStorage.clear();
+            sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
             window.location.reload();
             return;
         }
@@ -139,19 +203,25 @@ waitForFirebase(async () => {
 
         const nameInput = document.getElementById('student-name-input');
         const roomInput = document.getElementById('room-code-input');
+        const regenBtn = document.getElementById('btn-regen-code');
         const mainBtn = document.querySelector('button[onclick="startTestSession()"]');
         const btnText = mainBtn ? mainBtn.querySelector('span') : null;
         
         if (nameInput) { nameInput.value = window.TestData.name; nameInput.disabled = true; nameInput.classList.add('opacity-70'); }
         if (roomInput) { roomInput.value = window.TestData.roomCode; roomInput.disabled = true; roomInput.classList.add('opacity-70'); }
+        if (regenBtn) { regenBtn.classList.add('hidden'); regenBtn.disabled = true; }
         if (btnText) btnText.innerText = "TIẾP TỤC CHƠI";
         
         if (mainBtn && mainBtn.parentElement && !document.getElementById('btn-clear-session')) {
             const clearBtn = document.createElement('button');
             clearBtn.id = 'btn-clear-session';
             clearBtn.className = "mt-3 text-[13px] sm:text-sm text-amber-400/80 hover:text-amber-400 underline font-bold tracking-wide active:scale-95 transition-transform";
-            clearBtn.innerText = "Đổi mã phòng / Nhập lại thông tin";
-            clearBtn.onclick = function() { localStorage.clear(); window.location.reload(); };
+            clearBtn.innerText = "Đổi mã phòng / Tạo mã mới";
+            clearBtn.onclick = function() {
+                localStorage.clear();
+                sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
+                window.location.reload();
+            };
             mainBtn.parentElement.appendChild(clearBtn);
         }
 
@@ -168,8 +238,9 @@ function startKickListener() {
     const playerRef = window.fbRef(window.db, `${window.TestData.sessionPath}/players/${window.TestData.id}`);
     window.fbOnValue(playerRef, (snapshot) => {
         if (!snapshot.exists()) {
-            alert("Tài khoản của bạn đã được giáo viên đưa ra khỏi phòng thực nghiệm.");
+            alert("Phiên chơi của bạn đã được giáo viên đưa ra khỏi phòng thực nghiệm.");
             localStorage.clear();
+            sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
             window.location.reload();
             return;
         }
@@ -182,6 +253,7 @@ function startKickListener() {
         if (snapshot.val() === 'closed') {
             alert("Giáo viên đã đóng phòng thực nghiệm. Cảm ơn bạn đã tham gia!");
             localStorage.clear();
+            sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
             window.location.reload();
         }
     });
@@ -230,15 +302,23 @@ function startConnectionManager() {
 // 2. KHỞI TẠO PHIÊN CHƠI MỚI
 // ==========================================
 window.startTestSession = async function() {
+    if (isStartingSession) return;
     hookGameFunctions();
 
     if (window.TestData && window.TestData.id && localStorage.getItem('PLAYTEST_SESSION')) {
+        if (!ANON_CODE_REGEX.test(window.TestData.name || '')) {
+            localStorage.clear();
+            sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
+            window.location.reload();
+            return;
+        }
         const roomRef = window.fbRef(window.db, `sessions/${window.TestData.roomCode}`);
         const snapshot = await window.fbGet(roomRef);
         
         if (!snapshot.exists() || snapshot.val().status !== 'active') {
             alert("Phòng thực nghiệm này đã đóng. Vui lòng nhập mã phòng mới.");
             localStorage.clear();
+            sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
             window.location.reload();
             return;
         }
@@ -250,27 +330,54 @@ window.startTestSession = async function() {
         return;
     }
 
-    const roomCode = document.getElementById('room-code-input').value.trim();
-    const rawName = document.getElementById('student-name-input').value.trim();
-    const cleanName = rawName.substring(0, 75);
+    const roomCode = (document.getElementById('room-code-input')?.value || '').trim();
+    let anonCode = (document.getElementById('student-name-input')?.value || '').trim().toUpperCase();
     
     if (!/^[0-9]{5}$/.test(roomCode)) {
         alert("Vui lòng nhập Mã Phòng hợp lệ gồm đúng 5 chữ số.");
         return;
     }
-    if (cleanName.length < 2) {
-        alert("Vui lòng nhập đầy đủ Họ Tên (khuyến khích kèm Lớp, VD: Nguyễn An - 9A1).");
+
+    // Bảo mật tuyệt đối: không chấp nhận bất kỳ chuỗi nào ngoài định dạng GK-XXXX
+    if (!ANON_CODE_REGEX.test(anonCode)) {
+        anonCode = getOrCreateAnonCode();
+        applyAnonCodeToInput(anonCode);
+        alert("Mã người chơi được hệ thống tự cấp theo định dạng bảo mật GK-XXXX. Vui lòng nhấn VÀO GAME lần nữa.");
         return;
     }
 
-    const roomRef = window.fbRef(window.db, `sessions/${roomCode}`);
-    const snapshot = await window.fbGet(roomRef);
+    isStartingSession = true;
+    let snapshot = null;
+    try {
+        const roomRef = window.fbRef(window.db, `sessions/${roomCode}`);
+        snapshot = await window.fbGet(roomRef);
+    } catch (err) {
+        isStartingSession = false;
+        alert("Không thể kết nối tới máy chủ. Vui lòng kiểm tra mạng và thử lại.");
+        return;
+    }
 
-    if (!snapshot.exists() || snapshot.val().status !== 'active') {
+    const roomVal = snapshot.val();
+    if (!snapshot.exists() || !roomVal || roomVal.status !== 'active') {
+        isStartingSession = false;
         alert("Mã phòng không tồn tại hoặc giáo viên đã đóng phòng.");
         return;
     }
-    
+
+    // Kiểm tra chống trùng mã GK-XXXX trong cùng phòng thực nghiệm
+    const existingNames = new Set(
+        Object.values(roomVal.players || {})
+            .map(p => (p && p.name ? String(p.name).toUpperCase() : ''))
+            .filter(Boolean)
+    );
+    let collisionTries = 0;
+    while (existingNames.has(anonCode) && collisionTries < 20) {
+        anonCode = generateAnonCode();
+        collisionTries++;
+    }
+    sessionStorage.setItem(ANON_CODE_SESSION_KEY, anonCode);
+    applyAnonCodeToInput(anonCode);
+
     localStorage.clear();
     window.TestData.sessionPath = `sessions/${roomCode}`;
     window.TestData.roomCode = roomCode;
@@ -280,7 +387,7 @@ window.startTestSession = async function() {
 
     setTimeout(() => {
         window.TestData.id = 'hs_' + window.getServerTime() + '_' + Math.random().toString(36).substring(2, 5);
-        window.TestData.name = cleanName;
+        window.TestData.name = anonCode;
         window.TestData.currentScene = 'menu';
         window.TestData.lastLogTime = window.getServerTime();
         
@@ -312,6 +419,7 @@ window.startTestSession = async function() {
 
         startKickListener();
         window.lockStudentScreen();
+        isStartingSession = false;
         
         if (typeof window.startGame === 'function') window.startGame();
     }, 200);
@@ -471,6 +579,7 @@ function syncSceneToFirebase(sceneId) {
         });
         window.trackAction("Hoàn thành vòng chơi");
         localStorage.clear();
+        sessionStorage.removeItem(ANON_CODE_SESSION_KEY);
         return;
     }
 

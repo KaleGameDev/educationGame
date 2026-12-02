@@ -54,15 +54,32 @@
                     </p>
                 </div>
 
-                <!-- Khu vực nhập Mã Phòng & Họ Tên -->
+                <!-- Khu vực nhập Mã Phòng & Mã Ẩn Danh Tự Động -->
                 <div class="flex flex-col items-center gap-3.5 sm:gap-4 relative z-10 animate__animated animate__fadeInUp animate__delay-1s w-full max-w-sm mx-auto">
                     <input type="text" id="room-code-input" inputmode="numeric" maxlength="5" placeholder="Mã Phòng 5 Số (VD: 12345)" 
-                        onkeydown="if(event.key==='Enter') document.getElementById('student-name-input').focus()"
+                        onkeydown="if(event.key==='Enter') startTestSession()"
                         class="w-full px-5 py-3.5 sm:py-4 rounded-xl bg-black/65 border-2 border-[#b45309] text-[#fef3c7] font-bold text-center text-lg sm:text-xl placeholder-slate-400 focus:outline-none focus:border-[#fcd34d] shadow-[0_0_15px_rgba(180,83,9,0.5)] tracking-widest uppercase">
                     
-                    <input type="text" id="student-name-input" maxlength="60" placeholder="Họ Tên - Lớp (VD: Nguyễn An - 9A1)" 
-                        onkeydown="if(event.key==='Enter') startTestSession()"
-                        class="w-full px-5 py-3.5 sm:py-4 rounded-xl bg-black/65 border-2 border-[#b45309] text-[#fef3c7] font-bold text-center text-base sm:text-lg placeholder-slate-400 focus:outline-none focus:border-[#fcd34d] shadow-[0_0_15px_rgba(180,83,9,0.5)]">
+                    <div class="w-full flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between px-1">
+                            <span class="text-[11px] font-bold text-[#fcd34d]/90 uppercase tracking-wider">Mã người chơi ẩn danh</span>
+                            <span class="text-[10px] font-semibold text-emerald-400/90 uppercase tracking-wider">Tự động bảo mật</span>
+                        </div>
+                        <div class="w-full flex items-stretch gap-2">
+                            <input type="text" id="student-name-input" readonly maxlength="7" placeholder="Đang tạo mã..." 
+                                onpaste="return false;"
+                                onkeydown="if(event.key==='Enter') startTestSession()"
+                                class="flex-1 min-w-0 px-4 py-3.5 sm:py-4 rounded-xl bg-black/75 border-2 border-[#b45309]/80 text-[#fcd34d] font-black text-center text-lg sm:text-xl tracking-[0.2em] uppercase cursor-default focus:outline-none focus:border-[#fcd34d] shadow-[0_0_15px_rgba(180,83,9,0.4)]">
+                            <button type="button" id="btn-regen-code" onclick="regenerateStudentCode()" title="Tạo mã ngẫu nhiên mới"
+                                class="px-3.5 sm:px-4 rounded-xl bg-black/75 hover:bg-[#92400e] text-[#fef3c7] text-xs sm:text-sm font-bold border-2 border-[#b45309]/80 transition-colors active:scale-95 flex items-center justify-center gap-1.5 shrink-0 shadow-[0_0_15px_rgba(180,83,9,0.3)]">
+                                <svg class="w-4 h-4 text-[#fcd34d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                <span>Đổi mã</span>
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-[#fef3c7]/75 text-center leading-snug px-1">
+                            Hệ thống tự cấp mã ngẫu nhiên (không thu thập họ tên, lớp) để bảo mật thông tin người chơi.
+                        </p>
+                    </div>
                     
                     <button onclick="startTestSession()" class="group w-full relative px-10 py-3.5 sm:py-4 bg-gradient-to-b from-[#92400e] to-[#451a03] border-2 border-[#b45309] rounded-xl font-black text-lg sm:text-xl text-[#fef3c7] shadow-[0_15px_30px_rgba(0,0,0,0.8)] transform hover:-translate-y-1 transition-transform duration-300 overflow-hidden active:scale-95 flex items-center justify-center gap-3 transform-gpu">
                         <div class="absolute inset-0 bg-white/10 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out"></div>
@@ -426,6 +443,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="js/report_card.js?v=20"></script>
     <script src="js/main.js?v=20"></script>
-    <script type="module" src="js/tracking.js?v=20"></script>
+    <script type="module" src="js/tracking.js?v=21"></script>
 </body>
 </html>
